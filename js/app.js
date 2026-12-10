@@ -4,13 +4,27 @@ import intervals from './topics/intervals.js';
 import scale from './topics/scale.js';
 import chords from './topics/chords.js';
 import keys from './topics/keys.js';
+import minor from './topics/minor.js';
 import transpose from './topics/transpose.js';
+import rhythm from './topics/rhythm.js';
 import { mountQuiz } from './quiz.js';
 import { getPref, setPref } from './store.js';
 import { rand } from './theory.js';
-import { t as tr, lang, setLang } from './i18n.js';
+import { t as tr, lang, setLang, isDe } from './i18n.js';
+import { setGermanNotes } from './notenames.js';
 
-const TOPICS = [fretboardTopic, intervals, scale, chords, keys, transpose];
+const TOPICS = [fretboardTopic, intervals, scale, chords, keys, minor, transpose, rhythm];
+
+// Planned topics, shown as a list on the home screen (details in ROADMAP.md)
+const LATER = () => [
+  tr('Pentatonic scales & blues', 'Pentatonik & Blues'),
+  tr('Circle of 5ths', 'Quintenzirkel'),
+  tr('Arpeggios', 'Arpeggien'),
+  tr('Modes', 'Modi (Kirchentonarten)'),
+  tr('Modulation & substitution', 'Modulation & Substitution'),
+  tr('Chord ear training', 'Gehörbildung für Akkorde'),
+  tr('Reading notation', 'Noten lesen'),
+];
 const app = document.getElementById('app');
 const byId = id => TOPICS.find(t => t.id === id);
 
@@ -37,6 +51,7 @@ app.addEventListener('click', e => {
   const langBtn = e.target.closest('[data-lang]');
   if (langBtn && langBtn.dataset.lang !== lang()) {
     setLang(langBtn.dataset.lang);
+    setGermanNotes(app, isDe());
     const y = window.scrollY;
     render();
     window.scrollTo(0, y);
@@ -65,6 +80,7 @@ function home() {
 <div class="hero"><h1>${tr('Guitar Theory', 'Gitarrentheorie')}</h1><p>${tr('Read the theory, then switch to Learn mode to practise it. Work through the topics in order.', 'Lies die Theorie und übe sie dann im Modus „Üben“. Arbeite die Themen der Reihe nach durch.')}</p></div>
 <div class="topic-list">${TOPICS.map((t, i) => `<a class="topic-card" href="#/t/${t.id}"><div class="topic-num">${i + 1}</div><div class="topic-body"><div class="topic-title">${t.title}</div><div class="topic-blurb">${t.blurb}</div></div></a>`).join('')}</div>
 <a class="btn block mixed" href="#/mixed">🎲 ${tr('Mixed quiz (all topics)', 'Gemischtes Quiz (alle Themen)')}</a>
+<section class="later"><h2>${tr('Later', 'Später')}</h2><ul>${LATER().map(x => `<li>${x}</li>`).join('')}</ul></section>
 </main>`;
 }
 
@@ -90,9 +106,9 @@ function topic(t) {
       const learn = body.querySelector('#learn');
       if (tab === 'explore') t.explore(learn);
       else mountQuiz(learn, () => rand(t.questions)());
-      body.querySelectorAll('[data-t]').forEach(b => (b.onclick = () => { tab = b.dataset.t; setPref(`tab:${t.id}`, tab); render(); }));
+      body.querySelectorAll('#tab [data-t]').forEach(b => (b.onclick = () => { tab = b.dataset.t; setPref(`tab:${t.id}`, tab); render(); }));
     }
-    app.querySelectorAll('[data-m]').forEach(b => (b.onclick = () => setMode(b.dataset.m)));
+    app.querySelectorAll('#mode [data-m]').forEach(b => (b.onclick = () => setMode(b.dataset.m)));
   };
   const setMode = m => {
     mode = m;
@@ -105,7 +121,7 @@ function topic(t) {
 
 function mixed() {
   document.title = `${tr('Mixed quiz', 'Gemischtes Quiz')} · ${tr('Guitar Theory', 'Gitarrentheorie')}`;
-  app.innerHTML = `${topbar(`🎲 ${tr('Mixed quiz', 'Gemischtes Quiz')}`)}<main><p class="muted small" style="margin-top:14px">${tr('Questions from all six topics.', 'Fragen aus allen sechs Themen.')}</p><div id="learn"></div></main>`;
+  app.innerHTML = `${topbar(`🎲 ${tr('Mixed quiz', 'Gemischtes Quiz')}`)}<main><p class="muted small" style="margin-top:14px">${tr('Questions from all topics.', 'Fragen aus allen Themen.')}</p><div id="learn"></div></main>`;
   mountQuiz(document.getElementById('learn'), () => {
     const t = rand(TOPICS);
     const q = rand(t.questions)();
@@ -130,6 +146,7 @@ function route() {
 
 window.addEventListener('hashchange', route);
 setLang(lang());
+setGermanNotes(app, isDe()); // German note names (H, B, Fis …) in the German version
 route();
 
 // Offline support when served over https (e.g. GitHub Pages)

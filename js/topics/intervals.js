@@ -1,6 +1,6 @@
 import { fretboard, strip } from '../svg.js';
-import { INTERVALS, KEYS, intervalNote, pc, rand, randInt, shuffle } from '../theory.js';
-import { playInterval } from '../audio.js';
+import { INTERVALS, KEYS, LETTERS, intervalNote, pc, rand, randInt, shuffle, spell } from '../theory.js';
+import { playChord, playInterval } from '../audio.js';
 import { t, isDe } from '../i18n.js';
 
 const EAR_SET = [3, 4, 5, 7, 9, 12, 10, 2];
@@ -23,6 +23,46 @@ const ivFeel = iv => t(iv.feel, iv.feelDe);
 const ivNameLow = iv => t(iv.name.toLowerCase(), iv.nameDe.replace(/^(Große|Kleine|Reine)/, m => m.toLowerCase()));
 const fretsEn = n => (n === 1 ? '1 fret' : `${n} frets`);
 const fretsDe = n => (n === 1 ? '1 Bund' : `${n} Bünde`);
+
+// ---- Interval quality and number
+// Code = quality letter + number: P perfect, M major, m minor, A augmented, d diminished (e.g. 'A2', 'd5').
+const NUM_EN = ['', 'unison', '2nd', '3rd', '4th', '5th', '6th', '7th', 'octave'];
+const NUM_DE = ['', 'Prime', 'Sekunde', 'Terz', 'Quarte', 'Quinte', 'Sexte', 'Septime', 'Oktave'];
+const Q_EN = { P: 'perfect', M: 'major', m: 'minor', A: 'augmented', d: 'diminished' };
+// All German interval nouns are feminine: nominative and genitive (after "der") adjective forms
+const Q_DE = { P: 'reine', M: 'große', m: 'kleine', A: 'übermäßige', d: 'verminderte' };
+const Q_DE_GEN = { P: 'reinen', M: 'großen', m: 'kleinen', A: 'übermäßigen', d: 'verminderten' };
+const PERFECT_NUMS = [1, 4, 5, 8];
+const BASE_SIZE = [0, 0, 2, 4, 5, 7, 9, 11, 12]; // perfect or major size per number
+const FLIP = { P: 'P', M: 'm', m: 'M', A: 'd', d: 'A' };
+// Degree labels for the inversion picker, as on the interval line
+const DEG = { P1: '1', m2: '♭2', M2: '2', A2: '♯2', m3: '♭3', M3: '3', P4: '4', A4: '♯4', d5: '♭5', P5: '5', A5: '♯5', m6: '♭6', M6: '6', d7: '𝄫7', m7: '♭7', M7: 'maj7', P8: '8' };
+const INV_PICK = Object.keys(DEG);
+// Enharmonic pairs: [frets, common name, other name]
+const ENH = [[1, 'm2', 'A1'], [3, 'm3', 'A2'], [6, 'A4', 'd5'], [8, 'm6', 'A5'], [9, 'M6', 'd7']];
+
+function ivq(code) {
+  const q = code[0];
+  const num = +code.slice(1);
+  const shift = { P: 0, M: 0, m: -1, A: 1, d: PERFECT_NUMS.includes(num) ? -1 : -2 }[q];
+  return { code, q, num, semis: BASE_SIZE[num] + shift };
+}
+const invert = iv => ivq(FLIP[iv.q] + (9 - iv.num));
+// Upper note of the interval above root, spelled with the right letter
+const upperNote = (root, iv) => spell(root, iv.semis % 12, (iv.num - 1) % 7);
+const pairOf = (root, iv) => `${root}–${upperNote(root, iv)}`;
+// Keep a note pair on one line in narrow table cells
+const nw = s => `<span style="white-space:nowrap">${s}</span>`;
+const hasDouble = s => /[𝄪𝄫]/u.test(s);
+const bare = iv => iv.q === 'P' && (iv.num === 1 || iv.num === 8);
+const nmEn = iv => (bare(iv) ? NUM_EN[iv.num] : `${Q_EN[iv.q]} ${NUM_EN[iv.num]}`);
+const nmDe = iv => (bare(iv) ? NUM_DE[iv.num] : `${Q_DE[iv.q]} ${NUM_DE[iv.num]}`);
+const nmDeGen = iv => (bare(iv) ? `der ${NUM_DE[iv.num]}` : `der ${Q_DE_GEN[iv.q]} ${NUM_DE[iv.num]}`);
+const cap = s => s[0].toUpperCase() + s.slice(1);
+const nm = iv => t(nmEn(iv), nmDe(iv)); // inside a sentence
+const Nm = iv => cap(nm(iv)); // as an option or heading
+const an = s => (/^[aeio]/.test(s) ? 'an' : 'a');
+const flipText = q => (q === 'P' ? t('perfect stays perfect', 'rein bleibt rein') : q === 'A' || q === 'd' ? t('augmented ↔ diminished', 'übermäßig ↔ vermindert') : t('major ↔ minor', 'groß ↔ klein'));
 
 function intervalStrip(root) {
   return strip(
@@ -77,7 +117,81 @@ ${INTERVALS.map(iv => `<tr><td>${iv.semis}</td><td><strong>${iv.short}</strong><
 <ul>${Object.entries(SONGS).map(([s, [en]]) => `<li><strong>${INTERVALS[s].name}</strong>: ${en}</li>`).join('')}</ul>
 
 <h2>Numbers above 8</h2>
-<p>9, 11 and 13 are 2, 4 and 6 one octave higher. They appear in chord names: <strong>Cadd9</strong> = C major + D.</p>`;
+<p>9, 11 and 13 are 2, 4 and 6 one octave higher. They appear in chord names: <strong>Cadd9</strong> = C major + D.</p>
+
+<h2>Quality and number</h2>
+<p>Every interval name has two parts: a <strong>quality</strong> and a <strong>number</strong>.</p>
+<ul>
+  <li><strong>Number:</strong> count the letter names from the lower note to the upper note, both included. C–E is a 3rd (C D E). C–G is a 5th (C D E F G). Sharps and flats do not change the number: C–E♭ and C♯–E are 3rds as well.</li>
+  <li><strong>Quality:</strong> the exact size in frets.</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>Quality</th><th>Numbers</th><th>Size</th><th>From C</th></tr>
+<tr><td><strong>Perfect</strong></td><td>${nw('1 4 5 8')}</td><td>as in the major scale</td><td>${nw('C–F')}, ${nw('C–G')}</td></tr>
+<tr><td><strong>Major</strong></td><td>${nw('2 3 6 7')}</td><td>as in the major scale</td><td>${nw('C–E')}, ${nw('C–A')}</td></tr>
+<tr><td><strong>Minor</strong></td><td>${nw('2 3 6 7')}</td><td>major − 1 fret</td><td>${nw('C–E♭')}, ${nw('C–A♭')}</td></tr>
+<tr><td><strong>Augmented</strong></td><td>all</td><td>perfect or major + 1 fret</td><td>${nw('C–D♯')}, ${nw('C–G♯')}</td></tr>
+<tr><td><strong>Diminished</strong></td><td>all</td><td>perfect or minor − 1 fret</td><td>${nw('C–G♭')}, ${nw('C–B𝄫')}</td></tr>
+</table></div>
+<p>Counted from the root of a major scale, every scale note is a perfect or major interval. That is why the interval line shows the major-scale notes without ♭ or ♯: 2, 3, 4, 5, 6, maj7.</p>
+
+<h2>Enharmonic intervals</h2>
+<p>D♯ and E♭ are the same fret with two names: they are <strong>enharmonic</strong>. Intervals work the same way. The fret distance gives the size, the letters give the name.</p>
+<div class="table-wrap"><table>
+<tr><th>Frets</th><th>Name</th><th>Other name</th></tr>
+${ENH.map(([n, a, b]) => `<tr><td>${n}</td><td>${cap(nmEn(ivq(a)))} ${nw(`(${pairOf('C', ivq(a))})`)}</td><td>${cap(nmEn(ivq(b)))} ${nw(`(${pairOf('C', ivq(b))})`)}</td></tr>`).join('')}
+</table></div>
+<p>The other names are not mistakes. They appear when a chord or scale needs a particular letter:</p>
+<ul>
+  <li><strong>♯5 in C+</strong> (C augmented: C – E – G♯): a chord stacked in 3rds needs a G as its 5th, so C–G♯ is an augmented 5th, not a minor 6th.</li>
+  <li><strong>♯2 in harmonic minor:</strong> A harmonic minor is A B C D E F G♯. F–G♯ is an augmented 2nd: 3 frets between neighbouring letters. This step gives the scale its typical sound.</li>
+  <li><strong>𝄫7 in a diminished 7th chord</strong> (C°7: C – E♭ – G♭ – B𝄫): the 7th must be a B, so C–B𝄫 is a diminished 7th. It sounds like a major 6th (C–A).</li>
+  <li><strong>Tritone:</strong> in G7, B up to F is a diminished 5th (B C D E F). F up to B is an augmented 4th (F G A B).</li>
+</ul>
+
+<h2>Inverting intervals</h2>
+<p>To <strong>invert</strong> an interval, move the lower note up an octave. C–E (C below, E above) becomes E–C (E below, C above). Together the two intervals make one octave.</p>
+<ul>
+  <li><strong>Numbers add up to 9:</strong> 2nd ↔ 7th, 3rd ↔ 6th, 4th ↔ 5th, unison ↔ octave.</li>
+  <li><strong>Quality flips:</strong> major ↔ minor, augmented ↔ diminished. Perfect stays perfect.</li>
+  <li><strong>Frets add up to 12.</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>Interval</th><th>Frets</th><th>Inversion</th><th>Frets</th></tr>
+${invRows().map(([root, iv, inv]) => `<tr><td><strong>${nw(pairOf(root, iv))}</strong> ${nmEn(iv)}</td><td>${iv.semis}</td><td><strong>${nw(`${upperNote(root, iv)}–${root}`)}</strong> ${nmEn(inv)}</td><td>${inv.semis}</td></tr>`).join('')}
+</table></div>
+<p><strong>On the fretboard:</strong> an interval up and its inversion down reach the same note name. From C on the A string (fret 3), G is a 5th up on the D string (fret 5) and a 4th down on the low E string (fret 3). Use the one closer to your hand.</p>
+<figure class="figure">${inversionBoard()}<figcaption>Root C (red). G a 5th up and a 4th down (green)</figcaption></figure>
+<div class="tip"><strong>Finding the 6th:</strong> a major 6th up gives the same note name as a minor 3rd down. From C, A is a major 6th up or 3 frets down.</div>
+
+<h2>Melodic and harmonic intervals</h2>
+<p>A <strong>melodic interval</strong> plays the two notes one after the other, as in a melody, a sung line or a solo. A <strong>harmonic interval</strong> plays them together, as in a chord or a double stop. The name and the size stay the same.</p>
+<div class="tip"><strong>Ear training:</strong> for harmonic intervals, listen for the colour of the whole sound, not for two separate notes. In Explore, “Together only” plays both notes at once.</div>
+<ul>
+  <li><strong>3rds and 6ths:</strong> sweet, the notes blend</li>
+  <li><strong>2nds and 7ths:</strong> the notes rub, the sound is rough</li>
+  <li><strong>4ths and 5ths:</strong> open, hollow</li>
+  <li><strong>Tritone:</strong> restless</li>
+  <li><strong>Octave:</strong> almost one note</li>
+</ul>`;
+}
+
+// Inversion table rows: [root, interval, inversion]
+function invRows() {
+  return [['C', 'M3'], ['C', 'm3'], ['C', 'P5'], ['C', 'm7'], ['C', 'M7'], ['F', 'A4'], ['C', 'A2']].map(([r, c]) => [r, ivq(c), invert(ivq(c))]);
+}
+
+// Root C on the A string; G a 5th up (D string) and a 4th down (low E string)
+function inversionBoard() {
+  return fretboard({
+    from: 1,
+    to: 6,
+    dots: [
+      { string: 1, fret: 3, label: '1', tone: 'root' },
+      { string: 2, fret: 5, label: '5', tone: 'accent' },
+      { string: 0, fret: 3, label: '5', tone: 'accent' },
+    ],
+  });
 }
 
 function readDe() {
@@ -123,26 +237,100 @@ ${INTERVALS.map(iv => `<tr><td>${iv.semis}</td><td><strong>${iv.short}</strong><
 <ul>${Object.entries(SONGS).map(([s, [, de]]) => `<li><strong>${INTERVALS[s].nameDe}</strong>: ${de}</li>`).join('')}</ul>
 
 <h2>Zahlen über 8</h2>
-<p>9, 11 und 13 sind 2, 4 und 6 eine Oktave höher (None, Undezime, Tredezime). Sie kommen in Akkordnamen vor: <strong>Cadd9</strong> = C-Dur + D.</p>`;
+<p>9, 11 und 13 sind 2, 4 und 6 eine Oktave höher (None, Undezime, Tredezime). Sie kommen in Akkordnamen vor: <strong>Cadd9</strong> = C-Dur + D.</p>
+
+<h2>Qualität und Zahl</h2>
+<p>Jeder Intervallname hat zwei Teile: eine <strong>Qualität</strong> und eine <strong>Zahl</strong>.</p>
+<ul>
+  <li><strong>Zahl:</strong> Zähle die Tonbuchstaben vom unteren bis zum oberen Ton, beide mitgezählt. C–E ist eine Terz (C D E). C–G ist eine Quinte (C D E F G). Kreuze und b ändern die Zahl nicht: C–E♭ und C♯–E sind ebenfalls Terzen.</li>
+  <li><strong>Qualität:</strong> die genaue Größe in Bünden.</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>Qualität</th><th>Zahlen</th><th>Größe</th><th>Von C aus</th></tr>
+<tr><td><strong>Rein</strong></td><td>${nw('1 4 5 8')}</td><td>wie in der Durtonleiter</td><td>${nw('C–F')}, ${nw('C–G')}</td></tr>
+<tr><td><strong>Groß</strong></td><td>${nw('2 3 6 7')}</td><td>wie in der Durtonleiter</td><td>${nw('C–E')}, ${nw('C–A')}</td></tr>
+<tr><td><strong>Klein</strong></td><td>${nw('2 3 6 7')}</td><td>groß − 1 Bund</td><td>${nw('C–E♭')}, ${nw('C–A♭')}</td></tr>
+<tr><td><strong>Übermäßig</strong></td><td>alle</td><td>rein oder groß + 1 Bund</td><td>${nw('C–D♯')}, ${nw('C–G♯')}</td></tr>
+<tr><td><strong>Vermindert</strong></td><td>alle</td><td>rein oder klein − 1 Bund</td><td>${nw('C–G♭')}, ${nw('C–B𝄫')}</td></tr>
+</table></div>
+<p>Vom Grundton einer Durtonleiter aus gezählt ist jeder Tonleiterton ein reines oder großes Intervall. Deshalb stehen die Töne der Durtonleiter in der Intervallreihe ohne ♭ oder ♯: 2, 3, 4, 5, 6, maj7.</p>
+
+<h2>Enharmonische Intervalle</h2>
+<p>D♯ und E♭ liegen im selben Bund und haben zwei Namen: Sie sind <strong>enharmonisch</strong> gleich. Bei Intervallen ist es genauso. Der Bundabstand bestimmt die Größe, die Buchstaben bestimmen den Namen.</p>
+<div class="table-wrap"><table>
+<tr><th>Bünde</th><th>Name</th><th>Anderer Name</th></tr>
+${ENH.map(([n, a, b]) => `<tr><td>${n}</td><td>${cap(nmDe(ivq(a)))} ${nw(`(${pairOf('C', ivq(a))})`)}</td><td>${cap(nmDe(ivq(b)))} ${nw(`(${pairOf('C', ivq(b))})`)}</td></tr>`).join('')}
+</table></div>
+<p>Die anderen Namen sind keine Fehler. Sie kommen vor, wenn ein Akkord oder eine Tonleiter einen bestimmten Buchstaben braucht:</p>
+<ul>
+  <li><strong>♯5 in C+</strong> (C übermäßig: C – E – G♯): Ein Akkord aus geschichteten Terzen braucht ein G als Quinte. C–G♯ ist deshalb eine übermäßige Quinte, keine kleine Sexte.</li>
+  <li><strong>♯2 in harmonischem Moll:</strong> Harmonisches a-Moll ist A B C D E F G♯. F–G♯ ist eine übermäßige Sekunde: 3 Bünde zwischen benachbarten Buchstaben. Dieser Schritt prägt den typischen Klang der Tonleiter.</li>
+  <li><strong>𝄫7 im verminderten Septakkord</strong> (C°7: C – E♭ – G♭ – B𝄫): Die Septime muss ein B sein. C–B𝄫 ist deshalb eine verminderte Septime. Sie klingt wie eine große Sexte (C–A).</li>
+  <li><strong>Tritonus:</strong> In G7 ist B aufwärts bis F eine verminderte Quinte (B C D E F). F aufwärts bis B ist eine übermäßige Quarte (F G A B).</li>
+</ul>
+
+<h2>Intervalle umkehren</h2>
+<p>Bei der <strong>Umkehrung</strong> eines Intervalls wandert der untere Ton eine Oktave nach oben. Aus C–E (C unten, E oben) wird E–C (E unten, C oben). Zusammen ergeben die beiden Intervalle eine Oktave, deshalb heißen sie auch Komplementärintervalle.</p>
+<ul>
+  <li><strong>Die Zahlen ergeben zusammen 9:</strong> Sekunde ↔ Septime, Terz ↔ Sexte, Quarte ↔ Quinte, Prime ↔ Oktave.</li>
+  <li><strong>Die Qualität kippt:</strong> groß ↔ klein, übermäßig ↔ vermindert. Rein bleibt rein.</li>
+  <li><strong>Die Bünde ergeben zusammen 12.</strong></li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>Intervall</th><th>Bünde</th><th>Umkehrung</th><th>Bünde</th></tr>
+${invRows().map(([root, iv, inv]) => `<tr><td><strong>${nw(pairOf(root, iv))}</strong> ${nmDe(iv)}</td><td>${iv.semis}</td><td><strong>${nw(`${upperNote(root, iv)}–${root}`)}</strong> ${nmDe(inv)}</td><td>${inv.semis}</td></tr>`).join('')}
+</table></div>
+<p><strong>Auf dem Griffbrett:</strong> Ein Intervall aufwärts und seine Umkehrung abwärts führen zum selben Tonnamen. Von C auf der A-Saite (3. Bund) liegt G eine Quinte höher auf der D-Saite (5. Bund) und eine Quarte tiefer auf der tiefen E-Saite (3. Bund). Nimm die Lage, die näher an deiner Hand liegt.</p>
+<figure class="figure">${inversionBoard()}<figcaption>Grundton C (rot). G eine Quinte höher und eine Quarte tiefer (grün)</figcaption></figure>
+<div class="tip"><strong>Die Sexte finden:</strong> Eine große Sexte aufwärts führt zum selben Tonnamen wie eine kleine Terz abwärts. Von C aus liegt A eine große Sexte höher oder 3 Bünde tiefer.</div>
+
+<h2>Melodische und harmonische Intervalle</h2>
+<p>Bei einem <strong>melodischen Intervall</strong> erklingen die zwei Töne nacheinander, wie in einer Melodie, einer gesungenen Linie oder einem Solo. Bei einem <strong>harmonischen Intervall</strong> erklingen sie zusammen, wie in einem Akkord oder einem Doppelgriff. Name und Größe bleiben gleich.</p>
+<div class="tip"><strong>Gehörbildung:</strong> Achte bei harmonischen Intervallen auf die Farbe des Gesamtklangs, nicht auf zwei einzelne Töne. Unter „Entdecken“ spielt „Nur zusammen“ beide Töne gleichzeitig.</div>
+<ul>
+  <li><strong>Terzen und Sexten:</strong> süß, die Töne verschmelzen</li>
+  <li><strong>Sekunden und Septimen:</strong> die Töne reiben sich, der Klang ist rau</li>
+  <li><strong>Quarten und Quinten:</strong> offen, hohl</li>
+  <li><strong>Tritonus:</strong> unruhig</li>
+  <li><strong>Oktave:</strong> fast ein einziger Ton</li>
+</ul>`;
 }
 
 function explore(el) {
   let root = 'C';
   let sel = 7;
+  let together = false; // true: both notes at once only (harmonic interval)
+  let invCode = 'M3';
+  const sound = (a, b) => (together ? playChord([a, b]) : playInterval(a, b));
   const render = () => {
     const iv = INTERVALS[sel];
+    const x = ivq(invCode);
+    const y = invert(x);
+    const hi = upperNote(root, x);
     el.innerHTML = `
-<p class="muted small">${t('Pick a root, then tap an interval to hear it: first one note after the other, then both together.', 'Wähle einen Grundton und tippe dann auf ein Intervall, um es zu hören: erst die Töne nacheinander, dann beide zusammen.')}</p>
+<p class="muted small">${together ? t('Pick a root, then tap an interval to hear both notes together.', 'Wähle einen Grundton und tippe dann auf ein Intervall, um beide Töne zusammen zu hören.') : t('Pick a root, then tap an interval to hear it: first one note after the other, then both together.', 'Wähle einen Grundton und tippe dann auf ein Intervall, um es zu hören: erst die Töne nacheinander, dann beide zusammen.')}</p>
 <div class="control"><div class="control-label">${t('Root', 'Grundton')}</div><div class="chips">${KEYS.map(k => `<button class="chip ${k === root ? 'active' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
+<div class="seg small" id="sound"><button class="${!together ? 'active' : ''}" data-snd="0">${t('Apart, then together', 'Nacheinander, dann zusammen')}</button><button class="${together ? 'active' : ''}" data-snd="1">${t('Together only', 'Nur zusammen')}</button></div>
 <div class="grid-cards">${INTERVALS.map((v, i) => `<button class="mini ${i === sel ? 'maj' : ''}" data-i="${i}"><div class="k">${v.short}</div><div class="v">${intervalNote(root, v)}</div><div class="s">${t(fretsEn(v.semis), fretsDe(v.semis))}</div></button>`).join('')}</div>
-<div class="out"><div class="big">${root} → ${intervalNote(root, iv)}</div><div><strong>${ivName(iv)}</strong> · ${t(fretsEn(iv.semis), fretsDe(iv.semis))} · <span class="muted">${ivFeel(iv)}</span></div>${SONGS[iv.semis] ? `<div class="muted small">${t('Sounds like', 'Klingt wie')}: ${song(iv.semis)}</div>` : ''}</div>`;
+<div class="out"><div class="big">${root} → ${intervalNote(root, iv)}</div><div><strong>${ivName(iv)}</strong> · ${t(fretsEn(iv.semis), fretsDe(iv.semis))} · <span class="muted">${ivFeel(iv)}</span></div>${SONGS[iv.semis] ? `<div class="muted small">${t('Sounds like', 'Klingt wie')}: ${song(iv.semis)}</div>` : ''}</div>
+<h3>${t('Inversion', 'Umkehrung')}</h3>
+<p class="muted small">${t('Pick an interval from the root. Its inversion moves the lower note up an octave.', 'Wähle ein Intervall vom Grundton aus. Bei der Umkehrung wandert der untere Ton eine Oktave nach oben.')}</p>
+<div class="control"><div class="control-label">${t('Interval from', 'Intervall von')} ${root}</div><div class="chips">${INV_PICK.map(c => `<button class="chip ${c === invCode ? 'active' : ''}" data-v="${c}">${DEG[c]}</button>`).join('')}</div></div>
+<div class="out"><div class="big">${root} → ${hi}</div><div><strong>${Nm(x)}</strong> · ${t(fretsEn(x.semis), fretsDe(x.semis))}</div>
+<div class="big" style="margin-top:10px">${hi} → ${root}</div><div><strong>${Nm(y)}</strong> · ${t(fretsEn(y.semis), fretsDe(y.semis))}</div>
+<div class="muted small" style="margin-top:8px">${x.num} + ${y.num} = 9 · ${x.semis} + ${y.semis} = 12 ${t('frets', 'Bünde')} · ${flipText(x.q)}</div></div>
+<div class="row"><button class="btn secondary" id="play-iv">▶ ${root} → ${hi}</button><button class="btn secondary" id="play-inv">▶ ${hi} → ${root}</button></div>`;
+    const base = 48 + pc(root);
     el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { root = b.dataset.k; render(); }));
+    el.querySelectorAll('[data-snd]').forEach(b => (b.onclick = () => { together = b.dataset.snd === '1'; render(); }));
     el.querySelectorAll('[data-i]').forEach(b => (b.onclick = () => {
       sel = +b.dataset.i;
-      const base = 48 + pc(root);
-      playInterval(base, base + INTERVALS[sel].semis);
+      sound(base, base + INTERVALS[sel].semis);
       render();
     }));
+    el.querySelectorAll('[data-v]').forEach(b => (b.onclick = () => { invCode = b.dataset.v; render(); }));
+    el.querySelector('#play-iv').onclick = () => sound(base, base + x.semis);
+    el.querySelector('#play-inv').onclick = () => sound(base + x.semis, base + 12);
   };
   render();
 }
@@ -247,11 +435,134 @@ function qQuality() {
   };
 }
 
+// ---- Questions: quality, enharmonics, inversion, harmonic hearing
+const QUIZ_CODES = ['m2', 'M2', 'A2', 'm3', 'M3', 'P4', 'A4', 'd5', 'P5', 'A5', 'm6', 'M6', 'd7', 'm7', 'M7'];
+const ALL_CODES = [...QUIZ_CODES, 'A1', 'd4'];
+
+// Fill a set of interval names up to 4 from random codes
+function fillNames(opts) {
+  while (opts.size < 4) opts.add(Nm(ivq(rand(QUIZ_CODES))));
+  return [...opts];
+}
+
+function qInvName() {
+  const iv = ivq(rand(QUIZ_CODES));
+  const inv = invert(iv);
+  const opts = new Set([Nm(inv), Nm(iv)]);
+  // Number right, quality not flipped
+  const sameNum = ALL_CODES.map(ivq).filter(x => x.num === inv.num && x.code !== inv.code);
+  opts.add(Nm(rand(sameNum)));
+  const root = rand(['C', 'G', 'D', 'A', 'E', 'F'].filter(r => !hasDouble(upperNote(r, iv))));
+  const hi = upperNote(root, iv);
+  return {
+    kind: 'choice',
+    prompt: t(`What is the inversion of ${an(nmEn(iv))} <strong>${nmEn(iv)}</strong>?`, `Was ist die Umkehrung ${nmDeGen(iv).replace(/^der /, 'der <strong>')}</strong>?`),
+    options: fillNames(opts),
+    answer: Nm(inv),
+    cols: 1,
+    explain: t(
+      `Numbers add up to 9: ${iv.num} → ${inv.num}. Quality: ${flipText(iv.q)}. ${root}–${hi} becomes ${hi}–${root}, ${fretsEn(iv.semis)} → ${fretsEn(inv.semis)}.`,
+      `Die Zahlen ergeben 9: ${iv.num} → ${inv.num}. Qualität: ${flipText(iv.q)}. Aus ${root}–${hi} wird ${hi}–${root}, ${fretsDe(iv.semis)} → ${fretsDe(inv.semis)}.`
+    ),
+  };
+}
+
+function qInvFrets() {
+  const iv = ivq(rand(QUIZ_CODES));
+  const inv = invert(iv);
+  const answer = `${inv.semis}`;
+  const opts = new Set([answer, `${iv.semis}`]);
+  while (opts.size < 4) opts.add(`${randInt(1, 11)}`);
+  return {
+    kind: 'choice',
+    prompt: t(
+      `${cap(an(nmEn(iv)))} <strong>${nmEn(iv)}</strong> is ${fretsEn(iv.semis)}. How many frets is its inversion?`,
+      `Eine <strong>${nmDe(iv)}</strong> umfasst ${fretsDe(iv.semis)}. Wie viele Bünde umfasst ihre Umkehrung?`
+    ),
+    options: [...opts],
+    answer,
+    explain: t(`12 − ${iv.semis} = ${inv.semis}: ${an(nmEn(inv))} ${nmEn(inv)}.`, `12 − ${iv.semis} = ${inv.semis}: eine ${nmDe(inv)}.`),
+  };
+}
+
+// Augmented or diminished interval from a spelled pair: the letters decide the name
+const SPELLED = { A2: 'm3', A4: 'd5', d5: 'A4', A5: 'm6', d7: 'M6' }; // code → enharmonic partner
+
+function qSpelled() {
+  const code = rand(Object.keys(SPELLED));
+  const iv = ivq(code);
+  const partner = ivq(SPELLED[code]);
+  const root = rand(KEYS.filter(r => !hasDouble(upperNote(r, iv)) && !hasDouble(upperNote(r, partner))));
+  const hi = upperNote(root, iv);
+  const letters = Array.from({ length: iv.num }, (_, i) => LETTERS[(LETTERS.indexOf(root[0]) + i) % 7]).join(' ');
+  const opts = new Set([Nm(iv), Nm(partner)]);
+  shuffle(ALL_CODES.map(ivq).filter(x => x.num === iv.num && x.code !== code)).forEach(x => opts.size < 3 && opts.add(Nm(x)));
+  // Size of the perfect/major (augmented) or perfect/minor (diminished) interval it grows from
+  const from = ivq((PERFECT_NUMS.includes(iv.num) ? 'P' : iv.q === 'A' ? 'M' : 'm') + iv.num);
+  return {
+    kind: 'choice',
+    prompt: t(`Name the interval <strong>${root}–${hi}</strong> (${hi} above ${root}).`, `Wie heißt das Intervall <strong>${root}–${hi}</strong> (${hi} über ${root})?`),
+    options: fillNames(opts),
+    answer: Nm(iv),
+    cols: 1,
+    explain: t(
+      `${iv.num} letters (${letters}): a ${NUM_EN[iv.num]}. ${cap(fretsEn(iv.semis))} is 1 fret ${iv.q === 'A' ? 'more' : 'less'} than ${an(nmEn(from))} ${nmEn(from)}: ${nmEn(iv)}. Same frets as the ${nmEn(partner)} ${pairOf(root, partner)}.`,
+      `${iv.num} Buchstaben (${letters}): eine ${NUM_DE[iv.num]}. ${cap(fretsDe(iv.semis))} sind 1 Bund ${iv.q === 'A' ? 'mehr' : 'weniger'} als eine ${nmDe(from)}: ${nmDe(iv)}. Gleiche Bünde wie die ${nmDe(partner)} ${pairOf(root, partner)}.`
+    ),
+  };
+}
+
+// Pairs of names that do not share a size, as distractors
+const FALSE_PAIRS = [['M2', 'm3'], ['P4', 'A4'], ['m6', 'M6'], ['d5', 'P5'], ['M3', 'A2']];
+const pairText = ([a, b]) => `${Nm(ivq(a))} / ${nm(ivq(b))}`;
+
+function qShared() {
+  const [n, a, b] = rand(ENH);
+  const others = [...ENH.filter(e => e[0] !== n).map(e => [e[1], e[2]]), ...FALSE_PAIRS];
+  const answer = pairText([a, b]);
+  return {
+    kind: 'choice',
+    prompt: t(`Which two interval names both mean <strong>${fretsEn(n)}</strong>?`, `Welche zwei Intervallnamen bedeuten beide <strong>${fretsDe(n)}</strong>?`),
+    options: [answer, ...shuffle(others).slice(0, 3).map(pairText)],
+    answer,
+    cols: 1,
+    explain: t(
+      `${cap(fretsEn(n))}: ${pairOf('C', ivq(a))} is ${an(nmEn(ivq(a)))} ${nmEn(ivq(a))}, ${pairOf('C', ivq(b))} is ${an(nmEn(ivq(b)))} ${nmEn(ivq(b))}. The letters decide the name.`,
+      `${cap(fretsDe(n))}: ${pairOf('C', ivq(a))} ist eine ${nmDe(ivq(a))}, ${pairOf('C', ivq(b))} ist eine ${nmDe(ivq(b))}. Die Buchstaben bestimmen den Namen.`
+    ),
+  };
+}
+
+// Colour of a harmonic interval by size
+function colour(semis) {
+  if ([3, 4, 8, 9].includes(semis)) return t('3rds and 6ths sound sweet, the notes blend', 'Terzen und Sexten klingen süß, die Töne verschmelzen');
+  if ([1, 2, 10, 11].includes(semis)) return t('2nds and 7ths rub, the sound is rough', 'Sekunden und Septimen reiben sich, der Klang ist rau');
+  if ([5, 7].includes(semis)) return t('4ths and 5ths sound open and hollow', 'Quarten und Quinten klingen offen und hohl');
+  if (semis === 6) return t('the tritone sounds restless', 'der Tritonus klingt unruhig');
+  return t('the octave sounds almost like one note', 'die Oktave klingt fast wie ein einziger Ton');
+}
+
+function qEarHarm() {
+  const semis = rand(EAR_SET);
+  const iv = INTERVALS[semis];
+  const base = randInt(45, 57);
+  const pool = shuffle(EAR_SET.filter(s => s !== semis)).slice(0, 3);
+  return {
+    kind: 'choice',
+    prompt: t('Ear training: both notes sound together. Which interval is it?', 'Gehörbildung: Beide Töne klingen zusammen. Welches Intervall ist es?'),
+    play: () => playChord([base, base + semis]),
+    options: [ivName(iv), ...pool.map(s => ivName(INTERVALS[s]))],
+    answer: ivName(iv),
+    cols: 1,
+    explain: `${ivName(iv)}: ${colour(semis)}.`,
+  };
+}
+
 export default {
   id: 'intervals',
   get title() { return t('Intervals', 'Intervalle'); },
   get blurb() { return t('The 1 – ♭2 … 8 line, names, shapes and ear training', 'Die Reihe 1 – ♭2 … 8, Namen, Griffe und Gehörbildung'); },
   read,
   explore,
-  questions: [qNoteOf, qNoteOf, qFrets, qName, qEar, qEar, qShape, qQuality],
+  questions: [qNoteOf, qNoteOf, qFrets, qName, qEar, qEar, qShape, qQuality, qInvName, qInvFrets, qSpelled, qSpelled, qShared, qEarHarm, qEarHarm],
 };

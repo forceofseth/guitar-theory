@@ -10,11 +10,15 @@ Switches at the top: **EN | DE** sets the language (English or German), **☀︎
 ## Topics
 
 1. Fretboard notes: root strings E & A, landmarks, octave shapes
-2. Intervals: the 1 – ♭2 … 8 line, names, shapes, ear training
-3. Major scale: W-W-H-W-W-W-H, any key, Pattern 1
-4. Chord building: stacking 3rds, major/minor/diminished, 7th and 6 chords
+2. Intervals: the 1 – ♭2 … 8 line, names, shapes, ear training, augmented/diminished, inversion
+3. Major scale: W-W-H-W-W-W-H, any key, Patterns 1–5 and CAGED
+4. Chord building: stacking 3rds, triads, 7th and 6 chords, sus/add9/9/dim7, inversions, slash chords
 5. Keys & Roman numerals: I ii iii IV V vi vii°, 7th versions, fretboard shortcut
-6. Transposing: songs as numbers, capo, transposer tool
+6. Minor keys: natural, harmonic and melodic minor, i ii° III iv v VI VII, finding the key
+7. Transposing: songs as numbers, capo, transposer tool
+8. Rhythm & strumming: time signatures, note values, counting, strumming patterns, metronome
+
+Planned topics are listed under “Later” on the home screen; see `ROADMAP.md`.
 
 ## Tech
 

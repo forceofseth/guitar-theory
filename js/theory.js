@@ -76,8 +76,21 @@ export const CHORD_TYPES = {
   maj7: { label: 'Major 7', labelDe: 'Großer Durseptakkord', suffix: 'maj7', semis: [0, 4, 7, 11], steps: [0, 2, 4, 6], degrees: ['1', '3', '5', 'maj7'] },
   m7: { label: 'Minor 7', labelDe: 'Kleiner Mollseptakkord', suffix: 'm7', semis: [0, 3, 7, 10], steps: [0, 2, 4, 6], degrees: ['1', '♭3', '5', '♭7'] },
   6: { label: 'Major 6', labelDe: 'Dur mit Sexte', suffix: '6', semis: [0, 4, 7, 9], steps: [0, 2, 4, 5], degrees: ['1', '3', '5', '6'] },
+  aug: { label: 'Augmented', labelDe: 'Übermäßig', suffix: '+', semis: [0, 4, 8], steps: [0, 2, 4], degrees: ['1', '3', '♯5'] },
+  5: { label: 'Power chord', labelDe: 'Powerchord', suffix: '5', semis: [0, 7], steps: [0, 4], degrees: ['1', '5'] },
+  sus2: { label: 'Sus2', labelDe: 'Sus2', suffix: 'sus2', semis: [0, 2, 7], steps: [0, 1, 4], degrees: ['1', '2', '5'] },
+  sus4: { label: 'Sus4', labelDe: 'Sus4', suffix: 'sus4', semis: [0, 5, 7], steps: [0, 3, 4], degrees: ['1', '4', '5'] },
+  add9: { label: 'Add9', labelDe: 'Add9', suffix: 'add9', semis: [0, 4, 7, 14], steps: [0, 2, 4, 8], degrees: ['1', '3', '5', '9'] },
+  9: { label: 'Dominant 9', labelDe: 'Dominantnonenakkord', suffix: '9', semis: [0, 4, 7, 10, 14], steps: [0, 2, 4, 6, 8], degrees: ['1', '3', '5', '♭7', '9'] },
+  dim7: { label: 'Diminished 7', labelDe: 'Verminderter Septakkord', suffix: '°7', semis: [0, 3, 6, 9], steps: [0, 2, 4, 6], degrees: ['1', '♭3', '♭5', '𝄫7'] },
+  mMaj7: { label: 'Minor-major 7', labelDe: 'Moll mit großer Septime', suffix: 'm(maj7)', semis: [0, 3, 7, 11], steps: [0, 2, 4, 6], degrees: ['1', '♭3', '5', 'maj7'] },
   m7b5: { label: 'Half-diminished', labelDe: 'Halbvermindert', suffix: 'm7♭5', semis: [0, 3, 6, 10], steps: [0, 2, 4, 6], degrees: ['1', '♭3', '♭5', '♭7'] },
 };
+
+// Display order for chord types (object key order puts the numeric keys 5, 6, 7, 9 first).
+export const CHORD_ORDER = ['maj', 'm', 'dim', 'aug', '5', 'sus2', 'sus4', '7', 'maj7', 'm7', '6', 'add9', '9', 'm7b5', 'dim7', 'mMaj7'];
+// The chord types taught first (topic 4, part 1); the rest are in "More chords".
+export const BASIC_CHORDS = ['maj', 'm', 'dim', '7', 'maj7', 'm7', '6', 'm7b5'];
 
 export function chordNotes(root, type) {
   const t = CHORD_TYPES[type];
@@ -98,6 +111,44 @@ export function keyChords(key) {
     seventh: root + CHORD_TYPES[SEVENTH_QUALITY[i]].suffix,
     seventhType: SEVENTH_QUALITY[i],
   }));
+}
+
+// Minor scales and minor keys. Numerals are counted from the minor key's own root.
+export const MINOR_SEMIS = [0, 2, 3, 5, 7, 8, 10]; // natural minor (Aeolian)
+export const HARMONIC_MINOR_SEMIS = [0, 2, 3, 5, 7, 8, 11];
+export const MELODIC_MINOR_SEMIS = [0, 2, 3, 5, 7, 9, 11]; // ascending form
+export const MINOR_KEYS = ['A', 'E', 'B', 'F♯', 'C♯', 'G♯', 'D♯', 'D', 'G', 'C', 'F', 'B♭'];
+export const MINOR_NUMERALS = ['i', 'ii°', 'III', 'iv', 'v', 'VI', 'VII'];
+export const MINOR_TRIAD_QUALITY = ['m', 'dim', 'maj', 'm', 'm', 'maj', 'maj'];
+export const MINOR_SEVENTH_QUALITY = ['m7', 'm7b5', 'maj7', 'm7', 'm7', 'maj7', '7'];
+
+export function minorScale(root, semis = MINOR_SEMIS) {
+  return semis.map((s, i) => spell(root, s, i));
+}
+
+// Chords of a minor key. harmonicV: the v chord becomes major V (and V7), as in harmonic minor.
+export function minorKeyChords(key, harmonicV = false) {
+  const scale = minorScale(key);
+  return scale.map((root, i) => {
+    const major5 = harmonicV && i === 4;
+    const triadType = major5 ? 'maj' : MINOR_TRIAD_QUALITY[i];
+    const seventhType = major5 ? '7' : MINOR_SEVENTH_QUALITY[i];
+    return {
+      numeral: major5 ? 'V' : MINOR_NUMERALS[i],
+      root,
+      triad: root + CHORD_TYPES[triadType].suffix,
+      triadType,
+      seventh: root + CHORD_TYPES[seventhType].suffix,
+      seventhType,
+    };
+  });
+}
+
+export function relativeMinor(majorKey) {
+  return spell(majorKey, 9, 5);
+}
+export function relativeMajor(minorKey) {
+  return spell(minorKey, 3, 2);
 }
 
 export function chordForNumeral(key, numeral) {
@@ -152,6 +203,44 @@ export function pattern1(key) {
     }
   }
   return { rootFret: r, dots };
+}
+
+// The five major scale patterns, transcribed in G from the lesson sheet
+// "The Major Scale – 5 Patterns" (anyonecanplayguitar.co.uk). Frets per string, low E .. high E.
+// Pattern 1 also has F♯ on low E fret 2, as pattern1() does (the sheet leaves it out).
+const PATTERNS_IN_G = {
+  1: [[2, 3, 5], [2, 3, 5], [2, 4, 5], [2, 4, 5], [3, 5], [2, 3, 5]],
+  2: [[5, 7, 8], [5, 7], [4, 5, 7], [4, 5, 7], [5, 7, 8], [5, 7, 8]],
+  3: [[7, 8, 10], [7, 9, 10], [7, 9, 10], [7, 9], [7, 8, 10], [7, 8, 10]],
+  4: [[10, 12], [9, 10, 12], [9, 10, 12], [9, 11, 12], [10, 12, 13], [10, 12]],
+  5: [[12, 14, 15], [12, 14, 15], [12, 14], [11, 12, 14], [12, 13, 15], [12, 14, 15]],
+};
+// CAGED: the open chord shape each pattern surrounds, and the strings that carry its roots
+export const PATTERN_SHAPES = { 1: 'E', 2: 'D', 3: 'C', 4: 'A', 5: 'G' };
+export const PATTERN_ROOT_STRINGS = { 1: [0, 2, 5], 2: [2, 4], 3: [1, 4], 4: [1, 3], 5: [0, 3, 5] };
+
+// Pattern n (1-5) of a major key, in the lowest position with no negative frets (always within 0-15).
+// dots: {string, fret, degree, finger?}; finger only for pattern 1 (same as pattern1()).
+export function majorPattern(key, n) {
+  const shape = PATTERNS_IN_G[n];
+  const low = Math.min(...shape.flat());
+  let d = (pc(key) - pc('G') + 12) % 12;
+  while (low + d - 12 >= 0) d -= 12;
+  while (low + d < 0) d += 12;
+  const rootPc = pc(key);
+  const r = 3 + d; // root fret on low E for pattern 1 in this octave
+  const dots = [];
+  shape.forEach((frets, s) => {
+    for (const f0 of frets) {
+      const fret = f0 + d;
+      const degree = MAJOR_SEMIS.indexOf((fretPc(s, fret) - rootPc + 12) % 12) + 1;
+      const dot = { string: s, fret, degree };
+      if (n === 1) dot.finger = fret - r + 2;
+      dots.push(dot);
+    }
+  });
+  const fretsUsed = dots.map(x => x.fret);
+  return { n, from: Math.min(...fretsUsed), to: Math.max(...fretsUsed), dots };
 }
 
 // Capo suggestion: open-friendly shape keys

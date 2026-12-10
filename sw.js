@@ -1,5 +1,5 @@
 // Offline cache: serve from cache, refresh in the background.
-const CACHE = 'guitar-theory-v8';
+const CACHE = 'guitar-theory-v9';
 const FILES = [
   './',
   './index.html',
@@ -11,12 +11,15 @@ const FILES = [
   './js/store.js',
   './js/quiz.js',
   './js/i18n.js',
+  './js/notenames.js',
   './js/topics/fretboard.js',
   './js/topics/intervals.js',
   './js/topics/scale.js',
   './js/topics/chords.js',
   './js/topics/keys.js',
+  './js/topics/minor.js',
   './js/topics/transpose.js',
+  './js/topics/rhythm.js',
   './manifest.webmanifest',
   './icon.svg',
   './icon-180.png',

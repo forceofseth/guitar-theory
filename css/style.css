@@ -243,3 +243,8 @@ svg .gap.h { fill: var(--root); }
 .next { margin-top: 12px; }
 .play { background: var(--card-2); color: var(--text); }
 
+/* Home: planned topics */
+.later { margin-top: 32px; }
+.later h2 { font-size: 15px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 0 0 8px; }
+.later ul { margin: 0; padding-left: 20px; color: var(--muted); }
+.later li { padding: 3px 0; }

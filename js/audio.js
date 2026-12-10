@@ -16,7 +16,11 @@ const freq = midi => 440 * Math.pow(2, (midi - 69) / 12);
 function pluck(midi, when, dur = 1.6, gain = 0.22) {
   const c = ac();
   if (!c) return;
-  const t = c.currentTime + when;
+  pluckAbs(c, midi, c.currentTime + when, dur, gain);
+}
+
+// Pluck starting at absolute context time t.
+function pluckAbs(c, midi, t, dur, gain) {
   const out = c.createGain();
   out.gain.setValueAtTime(0.0001, t);
   out.gain.exponentialRampToValueAtTime(gain, t + 0.008);
@@ -60,4 +64,39 @@ export function playInterval(a, b) {
   pluck(b, 0.6, 1.1);
   pluck(a, 1.35, 1.6, 0.16);
   pluck(b, 1.35, 1.6, 0.16);
+}
+
+// ---- Timed playback (metronome, strumming). Times are absolute AudioContext seconds.
+
+// Current audio clock in seconds (creates/resumes the context), or null without Web Audio.
+export function audioNow() {
+  const c = ac();
+  return c ? c.currentTime : null;
+}
+
+// Metronome click at time `at`; accent = higher and louder (beat 1).
+export function clickAt(at, accent = false) {
+  const c = ac();
+  if (!c) return;
+  const o = c.createOscillator();
+  const g = c.createGain();
+  o.type = 'square';
+  o.frequency.value = accent ? 1760 : 1175;
+  g.gain.setValueAtTime(0.0001, at);
+  g.gain.exponentialRampToValueAtTime(accent ? 0.22 : 0.12, at + 0.002);
+  g.gain.exponentialRampToValueAtTime(0.0001, at + 0.05);
+  o.connect(g);
+  g.connect(c.destination);
+  o.start(at);
+  o.stop(at + 0.06);
+}
+
+// One strum at time `at`. midis low to high. dir 'D' = low→high, 'U' = high→low on the top 4 strings, quieter.
+// dur = how long the strings ring (the next strum cuts them off on a real guitar).
+export function strumAt(midis, at, dir = 'D', { dur = 1.2, gain = 0.15, spread = 0.012 } = {}) {
+  const c = ac();
+  if (!c) return;
+  const notes = dir === 'U' ? midis.slice(-4).reverse() : midis;
+  const g = dir === 'U' ? gain * 0.7 : gain;
+  notes.forEach((m, i) => pluckAbs(c, m, at + i * spread, dur, g));
 }

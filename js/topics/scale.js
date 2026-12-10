@@ -1,5 +1,5 @@
 import { fretboard, strip } from '../svg.js';
-import { KEYS, majorScale, pc, pattern1, fretMidi, fretOf, MAJOR_SEMIS, rand, randInt, shuffle, plainName } from '../theory.js';
+import { KEYS, majorScale, pc, pattern1, fretMidi, fretOf, MAJOR_SEMIS, rand, randInt, shuffle, plainName, majorPattern, PATTERN_SHAPES, PATTERN_ROOT_STRINGS, fretPc } from '../theory.js';
 import { playMelody } from '../audio.js';
 import { t, isDe } from '../i18n.js';
 
@@ -28,11 +28,106 @@ export function pattern1Board(key, labelMode = 'degree') {
   });
 }
 
+// Patterns 1-5 (majorPattern). Fingering exists for Pattern 1 only.
+const dotLabel = (d, key, labelMode) => (labelMode === 'note' ? majorScale(key)[d.degree - 1] : labelMode === 'finger' && d.finger !== undefined ? (d.fret === 0 ? '0' : d.finger) : d.degree);
+
+export function patternBoard(key, n, labelMode = 'degree') {
+  const p = majorPattern(key, n);
+  return fretboard({
+    from: Math.max(0, p.from - 1),
+    to: p.to + 1,
+    dots: p.dots.map(d => ({ ...d, label: dotLabel(d, key, labelMode), tone: d.degree === 1 ? 'root' : 'normal' })),
+  });
+}
+
+// Whole neck (frets 0-15): pattern n solid, the other scale notes dashed
+function neckBoard(key, n, labelMode = 'degree') {
+  const p = majorPattern(key, n);
+  const rootPc = pc(key);
+  const dots = [];
+  for (let s = 0; s < 6; s++) {
+    for (let f = 0; f <= 15; f++) {
+      const deg = MAJOR_SEMIS.indexOf((fretPc(s, f) - rootPc + 12) % 12) + 1;
+      if (!deg) continue;
+      const inP = p.dots.find(d => d.string === s && d.fret === f);
+      const d = inP || { string: s, fret: f, degree: deg };
+      dots.push({ ...d, label: dotLabel(d, key, inP ? labelMode : labelMode === 'finger' ? 'degree' : labelMode), tone: inP ? (deg === 1 ? 'root' : 'normal') : 'ghost' });
+    }
+  }
+  return fretboard({ from: 0, to: 15, dots, fretWidth: 26 });
+}
+
+const STRING_EN = ['low E', 'A', 'D', 'G', 'B', 'high E'];
+const STRING_DE = ['tiefen E', 'A', 'D', 'G', 'B', 'hohen E']; // dative: „auf der tiefen E-Saite“
+// Lowest fret of each pattern, counted from the Pattern 1 root on the low E
+const PATTERN_START = { 1: -1, 2: 1, 3: 4, 4: 6, 5: 8 };
+const rootStringsEn = n => PATTERN_ROOT_STRINGS[n].map(s => STRING_EN[s]).join(', ').replace(/, ([^,]*)$/, ' and $1');
+const rootStringsDe = n => PATTERN_ROOT_STRINGS[n].map(s => `${STRING_DE[s]}-`).join(', ').replace(/, ([^,]*)$/, ' und $1').replace(/-$/, '-Saite');
+
 function oneString(key) {
   const f0 = fretOf(0, pc(key));
   const scale = majorScale(key);
   const dots = MAJOR_SEMIS.concat([12]).map((s, i) => ({ string: 0, fret: f0 + s, label: i === 7 ? scale[0] : scale[i], tone: i % 7 === 0 ? 'root' : 'normal' }));
   return fretboard({ from: f0 === 0 ? 0 : f0 - 1 < 1 ? 1 : f0 - 1, to: Math.min(f0 + 12, 15), dots, fretWidth: 26 });
+}
+
+// Read section "All five patterns" (after Pattern 1)
+const SHAPE_DE = n => `${PATTERN_SHAPES[n]}-Form`;
+const startCell = (key, n) => {
+  const r = pattern1(key).rootFret;
+  const from = majorPattern(key, n).from;
+  return from === r + PATTERN_START[n] ? `${from}` : `${r + PATTERN_START[n]} / ${from}`;
+};
+const startRule = (n, root) => (PATTERN_START[n] < 0 ? `${root} − ${-PATTERN_START[n]}` : `${root} + ${PATTERN_START[n]}`);
+
+function allFiveEn() {
+  const g = n => majorPattern('G', n);
+  return `
+<h2>All five patterns</h2>
+<p>Pattern 1 covers one area of the neck. Four more patterns cover the rest, so the five together span the whole neck. Each pattern holds all seven notes of the scale, 2 or 3 on each string.</p>
+<p>Neighbouring patterns overlap: on every string, the top note of Pattern 1 is also a note of Pattern 2. The same holds from 2 to 3, 3 to 4, 4 to 5, and from 5 to Pattern 1 again, 12 frets higher.</p>
+${[2, 3, 4, 5].map(n => `<figure class="figure">${patternBoard('G', n)}<figcaption>Pattern ${n} in G (frets ${g(n).from}–${g(n).to}). Roots on the ${rootStringsEn(n)} strings</figcaption></figure>`).join('\n')}
+<p>Patterns 2, 4 and 5 span five frets: stretch the index or little finger to reach the outer fret.</p>
+<div class="table-wrap"><table><tr><th>Pattern</th><th>Frets in G</th><th>Roots on</th><th>Chord shape</th></tr>
+${[1, 2, 3, 4, 5].map(n => `<tr><td><strong>${n}</strong></td><td>${g(n).from}–${g(n).to}</td><td>${rootStringsEn(n)}</td><td>${PATTERN_SHAPES[n]} shape</td></tr>`).join('')}
+</table></div>
+
+<h3>Move all five to another key</h3>
+<p>The shapes stay the same in every key; only their place on the neck changes. Find the root on the low E string: Pattern 1 sits around it, with the middle finger on the root. Count from that root fret to find where each pattern starts:</p>
+<div class="table-wrap"><table><tr><th>Pattern</th><th>Lowest fret</th><th>in G</th><th>in A</th></tr>
+${[1, 2, 3, 4, 5].map(n => `<tr><td><strong>${n}</strong></td><td>${startRule(n, 'root')}</td><td>${startCell('G', n)}</td><td>${startCell('A', n)}</td></tr>`).join('')}
+</table></div>
+<p>Every pattern also exists 12 frets higher or lower. In A, Pattern 5 starts at fret ${pattern1('A').rootFret + PATTERN_START[5]}, or 12 frets lower at fret ${majorPattern('A', 5).from}.</p>
+
+<h3>CAGED</h3>
+<p>Each pattern surrounds one open chord shape, moved up the neck so that it becomes the key’s I chord. The roots of the chord shape are the roots of the pattern. In G, Pattern 1 contains the E shape (the G barre chord at fret 3), Pattern 2 the D shape, Pattern 3 the C shape, Pattern 4 the A shape (the G barre chord at fret 10) and Pattern 5 the G shape. Up the neck, the shapes follow the order E – D – C – A – G and then E again: the word CAGED, read from the E.</p>
+
+<div class="tip"><strong>Practice:</strong> put on a backing track in G. Play Pattern 1 up and down, then move into Pattern 2 through the notes they share and play Pattern 2. Go back and forth until the change is smooth, then add Pattern 3, and so on across the neck. Keep landing on 1, 3 or 5 of the chord that is playing.</div>`;
+}
+
+function allFiveDe() {
+  const g = n => majorPattern('G', n);
+  return `
+<h2>Alle fünf Patterns</h2>
+<p>Pattern 1 deckt einen Bereich des Griffbretts ab. Vier weitere Patterns decken den Rest ab, zusammen also das ganze Griffbrett. Jedes Pattern enthält alle sieben Töne der Tonleiter, 2 oder 3 pro Saite.</p>
+<p>Benachbarte Patterns überlappen sich: Auf jeder Saite gehört der höchste Ton von Pattern 1 auch zu Pattern 2. Das gilt ebenso von 2 zu 3, von 3 zu 4, von 4 zu 5 und von 5 zurück zu Pattern 1, 12 Bünde höher.</p>
+${[2, 3, 4, 5].map(n => `<figure class="figure">${patternBoard('G', n)}<figcaption>Pattern ${n} in G (Bund ${g(n).from}–${g(n).to}). Grundtöne auf der ${rootStringsDe(n)}</figcaption></figure>`).join('\n')}
+<p>Pattern 2, 4 und 5 reichen über fünf Bünde: Für den äußeren Bund streckst du den Zeigefinger oder den kleinen Finger.</p>
+<div class="table-wrap"><table><tr><th>Pattern</th><th>Bünde in G</th><th>Grundtöne auf der</th><th>Akkordform</th></tr>
+${[1, 2, 3, 4, 5].map(n => `<tr><td><strong>${n}</strong></td><td>${g(n).from}–${g(n).to}</td><td>${rootStringsDe(n)}</td><td>${SHAPE_DE(n)}</td></tr>`).join('')}
+</table></div>
+
+<h3>Alle fünf in eine andere Tonart verschieben</h3>
+<p>Die Formen bleiben in jeder Tonart gleich; nur ihr Platz auf dem Griffbrett ändert sich. Such den Grundton auf der tiefen E-Saite: Pattern 1 liegt um ihn herum, mit dem Mittelfinger auf dem Grundton. Von diesem Bund aus zählst du, wo jedes Pattern beginnt:</p>
+<div class="table-wrap"><table><tr><th>Pattern</th><th>Tiefster Bund</th><th>in G</th><th>in A</th></tr>
+${[1, 2, 3, 4, 5].map(n => `<tr><td><strong>${n}</strong></td><td>${startRule(n, 'Grundton')}</td><td>${startCell('G', n)}</td><td>${startCell('A', n)}</td></tr>`).join('')}
+</table></div>
+<p>Jedes Pattern gibt es auch 12 Bünde höher oder tiefer. In A beginnt Pattern 5 im ${pattern1('A').rootFret + PATTERN_START[5]}. Bund oder 12 Bünde tiefer im ${majorPattern('A', 5).from}. Bund.</p>
+
+<h3>CAGED</h3>
+<p>Jedes Pattern umschließt einen offenen Akkordgriff, der so weit das Griffbrett hinauf verschoben ist, dass er zum I-Akkord der Tonart wird. Die Grundtöne des Griffs sind die Grundtöne des Patterns. In G enthält Pattern 1 die E-Form (den G-Barré-Akkord im 3. Bund), Pattern 2 die D-Form, Pattern 3 die C-Form, Pattern 4 die A-Form (den G-Barré-Akkord im 10. Bund) und Pattern 5 die G-Form. Das Griffbrett hinauf folgen die Formen in der Reihe E – D – C – A – G und dann wieder E: das Wort CAGED, ab dem E gelesen.</p>
+
+<div class="tip"><strong>Übung:</strong> Spiel zu einem Backing Track in G. Spiel Pattern 1 auf und ab, wechsle über die gemeinsamen Töne in Pattern 2 und spiel Pattern 2. Wechsle hin und her, bis der Übergang flüssig ist, dann nimm Pattern 3 dazu, und so weiter über das ganze Griffbrett. Lande immer wieder auf der 1, 3 oder 5 des Akkords, der gerade klingt.</div>`;
 }
 
 function readEn() {
@@ -78,7 +173,8 @@ ${['C', 'G', 'D', 'A', 'E', 'F'].map(k => `<tr><td><strong>${k}</strong></td><td
 <h3>Move it to any key</h3>
 <p>Put your middle finger on the low E string at the root of the key you want: fret 3 = G, fret 5 = A, fret 8 = C, fret 10 = D. The shape stays the same in every key. To find the root fret, learn the notes on the low E string.</p>
 
-<div class="tip"><strong>When soloing:</strong> say the degrees (1, 2, 3…) as you play, not the finger numbers. Land on a note of the chord that is playing. Over the I chord, that is 1, 3 or 5; the 4 and 7 sound tense and want to move.</div>`;
+<div class="tip"><strong>When soloing:</strong> say the degrees (1, 2, 3…) as you play, not the finger numbers. Land on a note of the chord that is playing. Over the I chord, that is 1, 3 or 5; the 4 and 7 sound tense and want to move.</div>
+${allFiveEn()}`;
 }
 
 function readDe() {
@@ -124,7 +220,8 @@ ${['C', 'G', 'D', 'A', 'E', 'F'].map(k => `<tr><td><strong>${k}</strong></td><td
 <h3>In jede Tonart verschieben</h3>
 <p>Setz den Mittelfinger auf der tiefen E-Saite auf den Grundton der gewünschten Tonart: 3. Bund = G, 5. Bund = A, 8. Bund = C, 10. Bund = D. Die Form bleibt in jeder Tonart gleich. Um den Bund des Grundtons zu finden, lerne die Töne auf der tiefen E-Saite.</p>
 
-<div class="tip"><strong>Beim Solieren:</strong> Sag beim Spielen die Stufen (1, 2, 3 …), nicht die Fingernummern. Lande auf einem Ton des Akkords, der gerade klingt. Über dem I-Akkord ist das die 1, 3 oder 5; die 4 und die 7 klingen gespannt und wollen weiter.</div>`;
+<div class="tip"><strong>Beim Solieren:</strong> Sag beim Spielen die Stufen (1, 2, 3 …), nicht die Fingernummern. Lande auf einem Ton des Akkords, der gerade klingt. Über dem I-Akkord ist das die 1, 3 oder 5; die 4 und die 7 klingen gespannt und wollen weiter.</div>
+${allFiveDe()}`;
 }
 
 function read() {
@@ -134,20 +231,33 @@ function read() {
 function explore(el) {
   let key = 'G';
   let label = 'degree';
+  let n = 1;
+  let neck = false;
   const render = () => {
     const scale = majorScale(key);
-    const p = pattern1(key);
+    const p = majorPattern(key, n);
+    const lbl = n === 1 || label !== 'finger' ? label : 'degree';
+    const labels = [['degree', t('Degrees', 'Stufen')], ['note', t('Notes', 'Töne')]].concat(n === 1 ? [['finger', t('Fingers', 'Finger')]] : []);
+    const heading = n === 1
+      ? t(`Pattern 1: root at fret ${pattern1(key).rootFret}`, `Pattern 1: Grundton im ${pattern1(key).rootFret}. Bund`)
+      : t(`Pattern ${n}: frets ${p.from}–${p.to} (${PATTERN_SHAPES[n]} shape)`, `Pattern ${n}: Bund ${p.from}–${p.to} (${PATTERN_SHAPES[n]}-Form)`);
     el.innerHTML = `
-<p class="muted small">${t('Pick a key to see its notes, its step pattern and Pattern 1 on the neck.', 'Wähle eine Tonart, um ihre Töne, ihr Schrittmuster und Pattern 1 auf dem Griffbrett zu sehen.')}</p>
+<p class="muted small">${t('Pick a key to see its notes, its step pattern and the five patterns on the neck.', 'Wähle eine Tonart, um ihre Töne, ihr Schrittmuster und die fünf Patterns auf dem Griffbrett zu sehen.')}</p>
 <div class="control"><div class="control-label">${t('Key', 'Tonart')}</div><div class="chips">${KEYS.map(k => `<button class="chip ${k === key ? 'active' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
-<div class="out"><div class="big">${scale.join(' ')}</div><div class="muted small">${scale.filter(n => n.length > 1).length ? `${t('Sharps/flats', 'Vorzeichen')}: ${scale.filter(n => n.length > 1).join(' ')}` : t('No sharps or flats', 'Keine Vorzeichen')}</div></div>
+<div class="out"><div class="big">${scale.join(' ')}</div><div class="muted small">${scale.filter(x => x.length > 1).length ? `${t('Sharps/flats', 'Vorzeichen')}: ${scale.filter(x => x.length > 1).join(' ')}` : t('No sharps or flats', 'Keine Vorzeichen')}</div></div>
 <div class="figure">${scaleStrip(key)}</div>
-<h3>${t(`Pattern 1: root at fret ${p.rootFret}`, `Pattern 1: Grundton im ${p.rootFret}. Bund`)}</h3>
-<div class="seg small" id="lbl">${[['degree', t('Degrees', 'Stufen')], ['note', t('Notes', 'Töne')], ['finger', t('Fingers', 'Finger')]].map(([v, txt]) => `<button data-l="${v}" class="${v === label ? 'active' : ''}">${txt}</button>`).join('')}</div>
-<div class="figure">${pattern1Board(key, label)}</div>
-<div class="row"><button class="btn secondary" id="up">▶ ${t('Play scale', 'Tonleiter spielen')}</button><button class="btn secondary" id="p1">▶ ${t('Play Pattern 1', 'Pattern 1 spielen')}</button></div>`;
+<div class="control"><div class="control-label">Pattern</div><div class="chips">${[1, 2, 3, 4, 5].map(i => `<button class="chip ${i === n ? 'active' : ''}" data-n="${i}">${i}</button>`).join('')}</div></div>
+<h3>${heading}</h3>
+<div class="seg small" id="lbl">${labels.map(([v, txt]) => `<button data-l="${v}" class="${v === lbl ? 'active' : ''}">${txt}</button>`).join('')}</div>
+<div class="seg small" id="view">${[[false, t('Pattern', 'Pattern')], [true, t('Whole neck', 'Ganzes Griffbrett')]].map(([v, txt]) => `<button data-v="${v ? 1 : 0}" class="${v === neck ? 'active' : ''}">${txt}</button>`).join('')}</div>
+<div class="figure">${neck ? neckBoard(key, n, lbl) : n === 1 ? pattern1Board(key, lbl) : patternBoard(key, n, lbl)}</div>
+${neck ? `<p class="muted small">${t(`Solid: Pattern ${n}. Dashed: the other notes of ${key} major.`, `Gefüllt: Pattern ${n}. Gestrichelt: die übrigen Töne von ${key}-Dur.`)}</p>` : ''}
+${n === 1 ? '' : `<p class="muted small">${t(`Roots on the ${rootStringsEn(n)} strings.`, `Grundtöne auf der ${rootStringsDe(n)}.`)}${[2, 4, 5].includes(n) ? ' ' + t('Five frets wide: stretch the index or little finger for the outer fret.', 'Fünf Bünde breit: Für den äußeren Bund streckst du den Zeigefinger oder den kleinen Finger.') : ''}</p>`}
+<div class="row"><button class="btn secondary" id="up">▶ ${t('Play scale', 'Tonleiter spielen')}</button><button class="btn secondary" id="p1">▶ ${t(`Play Pattern ${n}`, `Pattern ${n} spielen`)}</button></div>`;
     el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { key = b.dataset.k; render(); }));
+    el.querySelectorAll('[data-n]').forEach(b => (b.onclick = () => { n = +b.dataset.n; render(); }));
     el.querySelectorAll('[data-l]').forEach(b => (b.onclick = () => { label = b.dataset.l; render(); }));
+    el.querySelectorAll('[data-v]').forEach(b => (b.onclick = () => { neck = b.dataset.v === '1'; render(); }));
     el.querySelector('#up').onclick = () => {
       const base = 48 + pc(key);
       playMelody([...MAJOR_SEMIS, 12].map(s => base + s), 0.3);
@@ -253,11 +363,90 @@ function qPatternTap() {
   };
 }
 
+// ---- Questions on Patterns 1-5
+const PATTERN_KEYS = ['G', 'A', 'C', 'D', 'E', 'F'];
+const STRING_NAME_EN = ['low E', 'A', 'D', 'G', 'B', 'high E'];
+const onString = s => t(`the ${STRING_NAME_EN[s]} string`, `der ${STRING_DE[s]}-Saite`);
+const fretWord = f => t(`fret ${f}`, f === 0 ? 'auf Bund 0' : `im ${f}. Bund`);
+const listJoin = (items, and) => items.join(', ').replace(/, ([^,]*)$/, ` ${and} $1`);
+
+function qWhichPattern() {
+  const key = rand(PATTERN_KEYS);
+  const n = randInt(1, 5);
+  const opts = [1, 2, 3, 4, 5].map(i => `Pattern ${i}`);
+  return {
+    kind: 'choice',
+    prompt: t(`Which pattern of <strong>${key} major</strong> is this? Numbers = degrees, red = root.`, `Welches Pattern von <strong>${key}-Dur</strong> ist das? Zahlen = Stufen, rot = Grundton.`),
+    visual: patternBoard(key, n),
+    options: opts,
+    keepOrder: true,
+    answer: opts[n - 1],
+    explain: t(`Pattern ${n}: roots on the ${rootStringsEn(n)} strings, around the ${PATTERN_SHAPES[n]} chord shape.`, `Pattern ${n}: Grundtöne auf der ${rootStringsDe(n)}, um die ${PATTERN_SHAPES[n]}-Form herum.`),
+  };
+}
+
+function qPatternNTap() {
+  const key = rand(['G', 'A', 'C', 'D']);
+  const n = randInt(2, 5);
+  const p = majorPattern(key, n);
+  const deg = randInt(2, 7);
+  const targets = p.dots.filter(d => d.degree === deg);
+  return {
+    kind: 'fret',
+    prompt: t(`Pattern ${n} in <strong>${key}</strong>. The roots are shown. Tap a <strong>${deg}</strong> in this pattern.`, `Pattern ${n} in <strong>${key}</strong>. Die Grundtöne sind eingezeichnet. Tippe auf eine <strong>${deg}</strong> in diesem Pattern.`),
+    board: { from: Math.max(0, p.from - 1), to: p.to + 1, dots: p.dots.filter(d => d.degree === 1).map(d => ({ ...d, label: '1', tone: 'root' })) },
+    check: (s, f) => targets.some(x => x.string === s && x.fret === f),
+    solution: targets.map(x => ({ ...x, label: deg })),
+    explain: t(`In Pattern ${n} the ${deg}s are on ${listJoin(targets.map(x => `${onString(x.string)} (${fretWord(x.fret)})`), 'and')}.`, `In Pattern ${n} liegt die ${deg} auf ${listJoin(targets.map(x => `${onString(x.string)} (${fretWord(x.fret)})`), 'und')}.`),
+  };
+}
+
+function qCompletePattern() {
+  const key = rand(PATTERN_KEYS);
+  const n = randInt(1, 5);
+  const p = majorPattern(key, n);
+  // Pattern 1: never hide the extra note on the low E below the root (not on the lesson sheet)
+  const r = pattern1(key).rootFret;
+  const pool = p.dots.filter(d => d.degree !== 1 && !(n === 1 && d.string === 0 && d.fret === r - 1));
+  const gone = rand(pool);
+  return {
+    kind: 'fret',
+    prompt: t(`Pattern ${n} in <strong>${key}</strong> is missing one note. Tap where it goes.`, `In Pattern ${n} in <strong>${key}</strong> fehlt ein Ton. Tippe auf die Stelle, an die er gehört.`),
+    board: { from: Math.max(0, p.from - 1), to: p.to + 1, dots: p.dots.filter(d => d !== gone).map(d => ({ ...d, label: d.degree, tone: d.degree === 1 ? 'root' : 'normal' })) },
+    check: (s, f) => s === gone.string && f === gone.fret,
+    solution: [{ ...gone, label: gone.degree }],
+    explain: t(`The missing note is the ${gone.degree} (${majorScale(key)[gone.degree - 1]}) on ${onString(gone.string)}, ${fretWord(gone.fret)}.`, `Es fehlt die ${gone.degree} (${majorScale(key)[gone.degree - 1]}) auf ${onString(gone.string)} ${fretWord(gone.fret)}.`),
+  };
+}
+
+function qPatternStart() {
+  const key = rand(['C', 'G', 'D', 'A', 'E', 'F', 'B♭']);
+  const n = randInt(2, 5);
+  const r = pattern1(key).rootFret;
+  const from = majorPattern(key, n).from;
+  const up = r + PATTERN_START[n];
+  const fretName = f => (f === 0 ? t('Fret 0 (open)', 'Bund 0 (leer)') : t(`Fret ${f}`, `${f}. Bund`));
+  const answer = fretName(from);
+  const opts = new Set([answer]);
+  while (opts.size < 4) {
+    const f = randInt(0, 15);
+    if (Math.abs(f - from) !== 12) opts.add(fretName(f));
+  }
+  const octave = up !== from ? t(`, or 12 frets lower at ${fretWord(from)}`, ` oder 12 Bünde tiefer ${fretWord(from)}`) : '';
+  return {
+    kind: 'choice',
+    prompt: t(`<strong>${key} major</strong>: at which fret does Pattern ${n} start (its lowest fret, as low on the neck as it fits)?`, `<strong>${key}-Dur</strong>: In welchem Bund beginnt Pattern ${n} (sein tiefster Bund, so tief am Griffbrett, wie es passt)?`),
+    options: [...opts],
+    answer,
+    explain: t(`${key} is at fret ${r} on the low E (Pattern 1). Pattern ${n} starts ${PATTERN_START[n]} frets above that root: fret ${up}${octave}.`, `${key} liegt im ${r}. Bund der tiefen E-Saite (Pattern 1). Pattern ${n} beginnt ${PATTERN_START[n]} Bünde über diesem Grundton: im ${up}. Bund${octave}.`),
+  };
+}
+
 export default {
   id: 'scale',
   get title() { return t('Major scale', 'Durtonleiter'); },
-  get blurb() { return t('W-W-H-W-W-W-H, any key, Pattern 1', '1-1-½-1-1-1-½, jede Tonart, Pattern 1'); },
+  get blurb() { return t('W-W-H-W-W-W-H, any key, Patterns 1–5', '1-1-½-1-1-1-½, jede Tonart, Pattern 1–5'); },
   read,
   explore,
-  questions: [qDegree, qDegree, qPattern, qInScale, qSharps, qPatternFret, qPatternTap, qPatternTap],
+  questions: [qDegree, qDegree, qPattern, qInScale, qSharps, qPatternFret, qPatternTap, qPatternTap, qWhichPattern, qPatternNTap, qCompletePattern, qPatternStart],
 };

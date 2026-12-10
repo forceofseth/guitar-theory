@@ -1,5 +1,5 @@
 // Site language: English or German. Every user-facing string goes through t(en, de).
-// Note names and chord symbols are the same in both languages (B, B♭, F♯m7 …), never German H/Es/Fis.
+// Write note names with English letters (B, B♭, F♯m7); notenames.js shows German names (H, B, Fism7) in German.
 import { getPref, setPref } from './store.js';
 
 // Earlier versions had a German-terms switch; carry that choice over.

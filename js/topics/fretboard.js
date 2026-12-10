@@ -87,6 +87,7 @@ function readDe() {
 <h2>Das musikalische Alphabet</h2>
 <p>Musik verwendet 12 Töne. Sieben davon sind Stammtöne und heißen nach einem Buchstaben. Die anderen fünf liegen dazwischen und werden mit ♯ (Kreuz) oder ♭ (b) benannt:</p>
 <div class="formula">A · A♯/B♭ · B · C · C♯/D♭ · D · D♯/E♭ · E · F · F♯/G♭ · G · G♯/A♭</div>
+<div class="tip" data-no-notes><strong>Deutsche Tonnamen:</strong> Der Ton zwischen A und C heißt <strong>H</strong>. <strong>B</strong> ist der Ton einen Halbton darunter. Ein ♯ hängt <strong>-is</strong> an (Fis, Cis), ein ♭ <strong>-es</strong> (Des, Ges; kurz: Es, As, B). Englische Noten, Tabs und Songbooks schreiben B für H und B♭ für B.</div>
 <div class="tip"><strong>Merke:</strong> Zwischen B–C und E–F liegt <strong>kein ♯</strong>. Diese Paare liegen einen Bund auseinander. Alle anderen benachbarten Buchstaben liegen zwei Bünde auseinander.</div>
 <p>Ein Bund = ein Halbton. Zwölf Bünde höher erreichst du denselben Ton eine Oktave höher.</p>
 
