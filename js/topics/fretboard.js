@@ -21,10 +21,10 @@ export function octaveOf(s, f) {
 
 function read() {
   return `
-<p>Every scale pattern, barre chord and key change depends on one skill: <strong>finding a note fast</strong>. You don't need to memorise all 72 frets. Learn the two <strong>root strings</strong> (low E and A), then use <strong>octave shapes</strong> to reach every other string.</p>
+<p>Every scale pattern, barre chord and key change depends on one skill: <strong>finding a note fast</strong>. Learn the two <strong>root strings</strong> (low E and A), then use <strong>octave shapes</strong> to reach every other string.</p>
 
 <h2>The musical alphabet</h2>
-<p>There are only 12 notes. Seven are "natural" (letters), five are sharps/flats in between:</p>
+<p>Music uses only 12 notes. Seven are "natural" (letters), five are sharps/flats in between:</p>
 <div class="formula">A · A♯/B♭ · B · C · C♯/D♭ · D · D♯/E♭ · E · F · F♯/G♭ · G · G♯/A♭</div>
 <div class="tip"><strong>Remember:</strong> there is <strong>no sharp between B–C and E–F</strong>. Those pairs are only one fret apart. Every other pair of letters is two frets apart.</div>
 <p>One fret = one half step. After 12 frets you're back to the same note, one octave higher.</p>
@@ -39,14 +39,14 @@ function read() {
 
 <h3>Landmarks that make it easy</h3>
 <ul>
-  <li>The fret markers at <strong>3, 5, 7, 9, 12</strong> are your signposts: low E = G, A, B, C♯, E; A string = C, D, E, F♯, A.</li>
+  <li>The fret markers at <strong>3, 5, 7, 9, 12</strong> are your signposts. On low E they are G, A, B, C♯, E. On the A string they are C, D, E, F♯, A.</li>
   <li><strong>Fret 12 = open string</strong> (one octave up). Above fret 12 everything repeats.</li>
   <li>The high E string has the <strong>same note names</strong> as the low E at every fret.</li>
   <li>Sharps/flats are just one fret above/below a natural: F at fret 1 → F♯ at fret 2.</li>
 </ul>
 
 <h2>Octave shapes: reaching the other strings</h2>
-<p>An octave is the same note, higher. On guitar it always has the same shape, so a note on a root string shows you where that note is on the D, G, B and high E strings.</p>
+<p>An octave is the same note, higher. On guitar it always has the same shape. A note on a root string shows you where that note is on the D, G, B and high E strings.</p>
 
 <h3>From the low E or A string: two strings up, +2 frets</h3>
 <figure class="figure">${fretboard({ from: 1, to: 7, dots: [{ string: 0, fret: 3, label: 'G', tone: 'root' }, { string: 2, fret: 5, label: 'G', tone: 'accent' }, { string: 1, fret: 3, label: 'C', tone: 'root' }, { string: 3, fret: 5, label: 'C', tone: 'accent' }] })}<figcaption>G: low E fret 3 → D fret 5. C: A fret 3 → G fret 5</figcaption></figure>

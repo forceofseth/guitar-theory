@@ -42,7 +42,7 @@ function read() {
 <div class="grid-cards">${keyChords('C').map(c => `<div class="mini ${cls(c.triadType)}"><div class="k">${c.numeral}</div><div class="v">${c.triad}</div></div>`).join('')}</div>
 <p>Where this comes from: stack 3rds on every note of the scale (see <em>Chord building</em>).</p>
 
-<h2>Finding the chords of any key, fast</h2>
+<h2>Find the chords of any key, fast</h2>
 <ol>
   <li>Write out the scale notes: D major = D E F♯ G A B C♯</li>
   <li>Attach the formula: <strong>D – Em – F♯m – G – A – Bm – C♯°</strong></li>

@@ -75,7 +75,7 @@ ${['C', 'G', 'D', 'A', 'E', 'F'].map(k => `<tr><td><strong>${k}</strong></td><td
 </ul>
 
 <h3>Move it to any key</h3>
-<p>Put the red root on the low E under your middle finger at the note you want: fret 3 = G, fret 5 = A, fret 8 = C, fret 10 = D. Same shape, new key. This is why the fretboard notes matter.</p>
+<p>Put the red root on the low E under your middle finger. Place it at the note you want: fret 3 = G, fret 5 = A, fret 8 = C, fret 10 = D. Same shape, new key. This is why the fretboard notes matter.</p>
 
 <div class="tip"><strong>When soloing:</strong> say the degrees (1, 2, 3…) instead of finger numbers while practising. Landing on 1, 3 or 5 when the chord changes sounds strong. The 4 and 7 sound tense and want to move.</div>`;
 }
