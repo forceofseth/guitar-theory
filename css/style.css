@@ -118,9 +118,6 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-
 .topic-body { flex: 1; min-width: 0; }
 .topic-title { font-weight: 650; }
 .topic-blurb { color: var(--muted); font-size: 14px; line-height: 1.4; }
-.bar { height: 6px; background: var(--card-2); border-radius: 3px; margin-top: 8px; overflow: hidden; }
-.bar > span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
-.bar-label { font-size: 12px; color: var(--muted); margin-top: 3px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   border: none; border-radius: 12px; padding: 12px 18px;
@@ -225,7 +222,7 @@ svg .gap.h { fill: var(--root); }
 .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
 
 /* Quiz */
-.quiz-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 4px; font-size: 14px; color: var(--muted); }
+.qbody { margin-top: 18px; }
 .quiz-q { font-size: 19px; font-weight: 650; margin: 10px 0 12px; line-height: 1.4; }
 .options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .options.one { grid-template-columns: 1fr; }
@@ -243,5 +240,3 @@ svg .gap.h { fill: var(--root); }
 .next { margin-top: 12px; }
 .play { background: var(--card-2); color: var(--text); }
 
-.footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 36px; }
-.reset { background: none; border: none; color: var(--muted); text-decoration: underline; font: inherit; font-size: 13px; cursor: pointer; }

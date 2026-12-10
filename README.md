@@ -3,7 +3,7 @@
 A mobile-first pocket guide to guitar theory. Every topic has two modes:
 
 - **📖 Read**: short explanations with fretboard diagrams and chord charts
-- **🎯 Learn**: interactive tools (Explore) and a quiz with progress tracking
+- **🎯 Learn**: interactive tools (Explore) and an endless quiz
 
 ## Topics
 
@@ -16,7 +16,7 @@ A mobile-first pocket guide to guitar theory. Every topic has two modes:
 
 ## Tech
 
-Plain HTML, CSS and JavaScript (ES modules), with no build step. Diagrams are drawn as SVG in code, sounds use the Web Audio API, and progress is stored in `localStorage`. A service worker caches the site for offline use on GitHub Pages.
+Plain HTML, CSS and JavaScript (ES modules), with no build step. Diagrams are drawn as SVG in code, sounds use the Web Audio API, and the last Read/Learn choice per topic is stored in `localStorage`. A service worker caches the site for offline use on GitHub Pages.
 
 ## Run locally
 

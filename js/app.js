@@ -6,7 +6,7 @@ import chords from './topics/chords.js';
 import keys from './topics/keys.js';
 import transpose from './topics/transpose.js';
 import { mountQuiz } from './quiz.js';
-import { getPref, setPref, mastery, resetAll } from './store.js';
+import { getPref, setPref } from './store.js';
 import { rand } from './theory.js';
 
 const TOPICS = [fretboardTopic, intervals, scale, chords, keys, transpose];
@@ -21,19 +21,9 @@ function home() {
   document.title = 'Guitar Theory';
   app.innerHTML = `<main>
 <div class="hero"><h1>Guitar Theory</h1><p>Read the theory, then switch to Learn mode to practise it. Work through the topics in order.</p></div>
-<div class="topic-list">${TOPICS.map((t, i) => {
-    const m = mastery(t.id);
-    return `<a class="topic-card" href="#/t/${t.id}"><div class="topic-num">${i + 1}</div><div class="topic-body"><div class="topic-title">${t.title}</div><div class="topic-blurb">${t.blurb}</div><div class="bar"><span style="width:${m.pct}%"></span></div><div class="bar-label">${m.answered ? `${m.pct}% mastered` : 'Not started'}</div></div></a>`;
-  }).join('')}</div>
+<div class="topic-list">${TOPICS.map((t, i) => `<a class="topic-card" href="#/t/${t.id}"><div class="topic-num">${i + 1}</div><div class="topic-body"><div class="topic-title">${t.title}</div><div class="topic-blurb">${t.blurb}</div></div></a>`).join('')}</div>
 <a class="btn block mixed" href="#/mixed">🎲 Mixed quiz (all topics)</a>
-<div class="footer">Progress is saved on this device. <button class="reset" id="reset">Reset progress</button></div>
 </main>`;
-  document.getElementById('reset').onclick = () => {
-    if (confirm('Reset all progress?')) {
-      resetAll();
-      home();
-    }
-  };
 }
 
 function topic(t) {
@@ -57,7 +47,7 @@ function topic(t) {
       body.innerHTML = `<div class="seg small" id="tab"><button data-t="explore" class="${tab === 'explore' ? 'active' : ''}">Explore</button><button data-t="quiz" class="${tab === 'quiz' ? 'active' : ''}">Quiz</button></div><div id="learn"></div>`;
       const learn = body.querySelector('#learn');
       if (tab === 'explore') t.explore(learn);
-      else mountQuiz(learn, () => ({ q: rand(t.questions)(), topicId: t.id }));
+      else mountQuiz(learn, () => rand(t.questions)());
       body.querySelectorAll('[data-t]').forEach(b => (b.onclick = () => { tab = b.dataset.t; setPref(`tab:${t.id}`, tab); render(); }));
     }
     app.querySelectorAll('[data-m]').forEach(b => (b.onclick = () => setMode(b.dataset.m)));
@@ -73,12 +63,12 @@ function topic(t) {
 
 function mixed() {
   document.title = 'Mixed quiz · Guitar Theory';
-  app.innerHTML = `${topbar('🎲 Mixed quiz')}<main><p class="muted small" style="margin-top:14px">Questions from all six topics. Every answer counts toward that topic's progress.</p><div id="learn"></div></main>`;
+  app.innerHTML = `${topbar('🎲 Mixed quiz')}<main><p class="muted small" style="margin-top:14px">Questions from all six topics.</p><div id="learn"></div></main>`;
   mountQuiz(document.getElementById('learn'), () => {
     const t = rand(TOPICS);
     const q = rand(t.questions)();
     q.prompt = `<span class="tag" style="margin-bottom:6px">${t.title}</span><br>${q.prompt}`;
-    return { q, topicId: t.id };
+    return q;
   });
 }
 

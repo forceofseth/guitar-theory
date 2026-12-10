@@ -1,6 +1,5 @@
 // Quiz engine: multiple choice and tap-the-fretboard questions.
 import { fretboard } from './svg.js';
-import { record } from './store.js';
 import { shuffle } from './theory.js';
 
 const PRAISE = ['Correct!', 'Nice!', 'Spot on!', 'Yes!', 'Exactly!'];
@@ -8,32 +7,17 @@ const ENCOURAGE = ['Not quite.', 'Close, but no.', 'Not this time.'];
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /**
- * nextFn() -> { q, topicId }
+ * nextFn() -> q
  * q.kind 'choice': { prompt, options, answer, explain, visual?, play?, cols? }
  * q.kind 'fret':   { prompt, board:{from,to,dots}, check(s,f), solution:[dots], explain }
  */
 export function mountQuiz(el, nextFn) {
-  let score = 0;
-  let total = 0;
-  let streak = 0;
-
-  function head() {
-    return `<div class="quiz-head"><span>Score ${score}/${total}</span><span>${streak >= 3 ? `🔥 ${streak} in a row` : ''}</span></div>`;
-  }
-
   function show() {
-    const { q, topicId } = nextFn();
+    const q = nextFn();
     let answered = false;
 
     const finish = (ok, fbHtml) => {
       answered = true;
-      total++;
-      if (ok) {
-        score++;
-        streak++;
-      } else streak = 0;
-      if (topicId) record(topicId, ok);
-      el.querySelector('.quiz-head').outerHTML = head();
       const fb = document.createElement('div');
       fb.className = `feedback ${ok ? 'ok' : 'no'}`;
       fb.innerHTML = `<div class="verdict">${ok ? pick(PRAISE) : pick(ENCOURAGE)}</div>${fbHtml || ''}<div>${q.explain || ''}</div>`;
@@ -46,7 +30,7 @@ export function mountQuiz(el, nextFn) {
       nx.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
 
-    el.innerHTML = `${head()}<div class="qbody"><div class="quiz-q">${q.prompt}</div></div>`;
+    el.innerHTML = `<div class="qbody"><div class="quiz-q">${q.prompt}</div></div>`;
     const body = el.querySelector('.qbody');
 
     if (q.play) {

@@ -8,9 +8,9 @@ A mobile-first website for learning guitar music theory, built for one learner (
 
 Every topic has two modes, switched with a toggle at the top of the topic page:
 - **📖 Read**: scrollable theory with static diagrams (fretboards, chord charts, note strips)
-- **🎯 Learn**: two tabs, **Explore** (interactive tools with sound) and **Quiz** (endless questions, progress saved per topic)
+- **🎯 Learn**: two tabs, **Explore** (interactive tools with sound) and **Quiz** (endless questions, no score or progress tracking)
 
-The home screen lists the topics with progress bars, plus a **Mixed quiz** across all topics.
+The home screen lists the topics, plus a **Mixed quiz** across all topics.
 
 ## Current status
 
@@ -61,9 +61,8 @@ js/theory.js             music engine: spell() (correct letter spelling, e.g. F�
 js/svg.js                SVG string builders: fretboard() (high e on top, optional tap targets .hit[data-string][data-fret]),
                          chordChart() (vertical, frets low E..high E, -1 = muted), strip() (half-step boxes)
 js/audio.js              Web Audio pluck synth: playNote, playMelody, playChord, playInterval
-js/store.js              localStorage (try/catch, in-memory fallback): prefs (last mode/tab per topic),
-                         progress = last 20 answers per topic → mastery % (correct / 20)
-js/quiz.js               mountQuiz(el, nextFn): 'choice' and 'fret' (tap the fretboard) questions, score, streak, feedback
+js/store.js              localStorage (try/catch, in-memory fallback): prefs (last mode/tab per topic)
+js/quiz.js               mountQuiz(el, nextFn): 'choice' and 'fret' (tap the fretboard) questions, feedback
 js/topics/*.js           one module per topic: export default { id, title, blurb, read(), explore(el), questions: [fn] }
 sw.js                    offline cache (registered only on *.github.io over https); bump CACHE on changes
 manifest.webmanifest, icon.svg, icon-180.png, icon-512.png    Add-to-Home-Screen support
@@ -105,4 +104,4 @@ For visual checks, use Playwright at 390×844 in both color schemes.
 - Minor pentatonic + relative minor topic (soloing over a looper)
 - Rhythm basics (4/4, quarter/eighth/sixteenth notes, strumming)
 - More scale patterns (2–5 from the same sheet)
-- Per-question spaced repetition instead of the plain last-20 score
+- Progress per topic (removed Dec 2026; the last-20 mastery bars are in git history), maybe as spaced repetition
