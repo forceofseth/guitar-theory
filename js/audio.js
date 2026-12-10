@@ -54,8 +54,9 @@ export function playMelody(midis, gap = 0.38) {
 }
 
 // Strum (slightly spread) then hold
-export function playChord(midis) {
-  midis.forEach((m, i) => pluck(m, i * 0.035, 2.2, 0.16));
+// spread: seconds between notes (0 = all at once, for harmonic intervals)
+export function playChord(midis, spread = 0.035) {
+  midis.forEach((m, i) => pluck(m, i * spread, 2.2, 0.16));
 }
 
 // Interval: melodic then harmonic

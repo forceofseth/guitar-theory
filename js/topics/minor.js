@@ -116,7 +116,7 @@ ${relTable()}
 <p>Counted from the minor root, the pattern is minor – diminished – Major – minor – minor – Major – Major. These are the chords of the relative major, started from its vi.</p>
 <h3>Example: A minor</h3>
 ${chordCards('A')}
-<p>Pop and rock chord charts often number from the major scale on the same root instead. They write the same chords as <strong>i – ii° – ♭III – iv – v – ♭VI – ♭VII</strong>. The ♭ shows that the root is a half step lower than in the major key. Am – F – G is then i – ♭VI – ♭VII.</p>
+<p>Pop and rock analyses often number from the major scale on the same root instead. They write the same chords as <strong>i – ii° – ♭III – iv – v – ♭VI – ♭VII</strong>. The ♭ shows that the root is a half step lower than in the major key. Am – F – G is then i – ♭VI – ♭VII.</p>
 
 <h3>7th chords</h3>
 ${chordCards('A', true)}
@@ -133,7 +133,7 @@ ${chordCards('A', true)}
 <ol>
   <li>Find the chord where the song feels at rest. It is often the first chord and usually the last.</li>
   <li>If the home chord is major, the song is in that major key. If it is minor, the song is in that minor key.</li>
-  <li>An E or E7 among the chords of C major points to A minor (see harmonic minor below).</li>
+  <li>An E or E7 among the chords of C major is a hint towards A minor (see harmonic minor below). It is only a hint: C major songs also use E7 to lead into Am. The home chord decides.</li>
 </ol>
 <p>Example: C, Am, F and G are the chords of C major and of A minor. C – Am – F – G, ending on C, is in C major. Am – F – C – G, coming to rest on Am, is in A minor.</p>
 <div class="tip"><strong>By ear:</strong> sing the note that sounds like the end of the song and find it on the low E string. If it is the root of a minor chord in the song, the song is in that minor key.</div>
@@ -186,7 +186,7 @@ function readDe() {
 ${relTable()}
 
 <h3>a-Moll (natürlich) in einer Lage</h3>
-<p>Setz den Grundton auf der tiefen E-Saite im 5. Bund mit dem Zeigefinger auf und spiele ein Finger pro Bund bis zum 8. Bund. Das B auf der G-Saite (4. Bund) greifst du mit gestrecktem Zeigefinger.</p>
+<p>Setz den Grundton auf der tiefen E-Saite im 5. Bund mit dem Zeigefinger auf und greif bis zum 8. Bund mit einem Finger pro Bund. Das B auf der G-Saite (4. Bund) greifst du mit gestrecktem Zeigefinger.</p>
 <figure class="figure">${positionBoard('A')}<figcaption>a-Moll (natürlich), Bünde 4–8. Zahlen = Stufe, rot = Grundton (A)</figcaption></figure>
 <ul>
   <li>Die Form enthält in dieser Lage dieselben Töne wie C-Dur. Über einem Backing-Track in a-Moll passt die C-Dur-Tonleiter, aber komm auf A, C und E (1, ♭3 und 5) zur Ruhe.</li>
@@ -199,7 +199,7 @@ ${relTable()}
 <p>Vom Mollgrundton aus gezählt ist das Muster Moll – vermindert – Dur – Moll – Moll – Dur – Dur. Das sind die Akkorde der parallelen Durtonart, ab ihrer vi gezählt.</p>
 <h3>Beispiel: a-Moll</h3>
 ${chordCards('A')}
-<p>Pop- und Rock-Akkordtabellen zählen oft stattdessen von der Durtonleiter auf demselben Grundton. Sie schreiben dieselben Akkorde als <strong>i – ii° – ♭III – iv – v – ♭VI – ♭VII</strong>. Das ♭ zeigt, dass der Grundton einen Halbton tiefer liegt als in der Durtonart. Am – F – G ist dann i – ♭VI – ♭VII.</p>
+<p>In Pop- und Rock-Analysen zählt man oft stattdessen von der Durtonleiter auf demselben Grundton. Dann heißen dieselben Akkorde <strong>i – ii° – ♭III – iv – v – ♭VI – ♭VII</strong>. Das ♭ zeigt, dass der Grundton einen Halbton tiefer liegt als in der Durtonart. Am – F – G ist dann i – ♭VI – ♭VII.</p>
 
 <h3>Septakkorde</h3>
 ${chordCards('A', true)}
@@ -212,11 +212,11 @@ ${chordCards('A', true)}
 <p>Das sind die Septakkorde von C-Dur (Cmaj7 Dm7 Em7 Fmaj7 G7 Am7 Bm7♭5), ab Am7 gezählt.</p>
 
 <h2>Dur oder Moll: die Tonart finden</h2>
-<p>Eine Durtonart und ihre parallele Molltonart nutzen dieselben Akkorde. Der <strong>Grundakkord</strong> entscheidet über die Tonart:</p>
+<p>Eine Durtonart und ihre parallele Molltonart nutzen dieselben Akkorde. Die <strong>Tonika</strong> (der Akkord, auf dem der Song zur Ruhe kommt) entscheidet über die Tonart:</p>
 <ol>
   <li>Such den Akkord, auf dem der Song zur Ruhe kommt. Oft ist er der erste Akkord und meistens der letzte.</li>
-  <li>Ist der Grundakkord ein Durakkord, steht der Song in dieser Durtonart. Ist er ein Mollakkord, steht der Song in dieser Molltonart.</li>
-  <li>Ein E oder E7 zwischen den Akkorden von C-Dur weist auf a-Moll hin (siehe harmonisches Moll unten).</li>
+  <li>Ist die Tonika ein Durakkord, steht der Song in dieser Durtonart. Ist er ein Mollakkord, steht der Song in dieser Molltonart.</li>
+  <li>Ein E oder E7 zwischen den Akkorden von C-Dur ist ein Hinweis auf a-Moll (siehe harmonisches Moll unten). Mehr nicht: Auch Songs in C-Dur führen mit E7 zu Am. Die Tonika entscheidet.</li>
 </ol>
 <p>Beispiel: C, Am, F und G sind die Akkorde von C-Dur und von a-Moll. C – Am – F – G mit Schluss auf C steht in C-Dur. Am – F – C – G, das auf Am zur Ruhe kommt, steht in a-Moll.</p>
 <div class="tip"><strong>Nach Gehör:</strong> Sing den Ton, der wie das Ende des Songs klingt, und such ihn auf der tiefen E-Saite. Ist er der Grundton eines Mollakkords im Song, steht der Song in dieser Molltonart.</div>
@@ -467,7 +467,7 @@ function qFindKey() {
     cols: 1,
     explain: t(
       `These are the chords of ${majorName(major)} and of its relative minor, ${minorName(minorKey)}. The home chord decides: ${home} is ${homeMinor ? 'minor' : 'major'}, so the key is ${answer}.`,
-      `Das sind die Akkorde von ${majorName(major)} und ihrer parallelen Molltonart ${minorName(minorKey)}. Der Grundakkord entscheidet: ${home} ist ein ${homeMinor ? 'Mollakkord' : 'Durakkord'}, also steht der Song in ${answer}.`,
+      `Das sind die Akkorde von ${majorName(major)} und ihrer parallelen Molltonart ${minorName(minorKey)}. Die Tonika entscheidet: ${home} ist ein ${homeMinor ? 'Mollakkord' : 'Durakkord'}, also steht der Song in ${answer}.`,
     ),
   };
 }

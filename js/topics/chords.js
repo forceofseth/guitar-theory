@@ -203,10 +203,10 @@ function moreEn() {
 <tr><td><span class="tag dim">Diminished</span> (C°)</td><td>3 + 3</td><td>1 – ♭3 – ♭5</td><td>C E♭ G♭</td></tr>
 <tr><td><span class="tag">Augmented</span> (C+)</td><td>4 + 4</td><td>1 – 3 – ♯5</td><td>C E G♯</td></tr>
 </table></div>
-<p>An <strong>augmented</strong> triad (C+, also written Caug) stacks two major 3rds, so its 5th is one fret higher than in the major triad: G → G♯. One more major 3rd (G♯ → C) leads back to the root. The chord splits the octave into three equal parts, so C+, E+ and G♯+ contain the same three notes.</p>
+<p>An <strong>augmented</strong> triad (C+, also written Caug) stacks two major 3rds, so its 5th is one fret higher than in the major triad: G → G♯. One more major 3rd (G♯ → C) leads back to the root. The chord splits the octave into three equal parts, so C+, E+ and A♭+ use the same three frets: C+ = C E G♯, E+ = E G♯ B♯, A♭+ = A♭ C E.</p>
 <p>A <strong>diminished</strong> triad stacks two minor 3rds, so its 5th is one fret lower: G → G♭. Both chords sound unstable and usually lead on to the next chord.</p>
 <div class="charts">${chart('C', [3])}${chart('C+', [3])}</div>
-<p class="caption">C+: the open G string becomes G♯ at fret 1. The B string moves to fret 1 as well (C).</p>
+<p class="caption">C+: the open G string becomes G♯ at fret 1. The index finger now covers the G and B strings at fret 1.</p>
 
 <h2>Power chords</h2>
 <p>A <strong>power chord</strong> has only the root and the 5th, often with the root doubled an octave higher: <strong>1 – 5 (– 8)</strong>. It is written with a 5: E5 = E B (E). It has no 3rd, so it is <strong>neither major nor minor</strong> and fits over major and minor parts. It is the standard rhythm chord in rock and stays clear with distortion.</p>
@@ -241,11 +241,11 @@ function moreEn() {
 <tr><td><strong>Cadd9</strong></td><td>1 – 3 – 5 – 9</td><td>C E G D</td></tr>
 <tr><td><strong>C9</strong></td><td>1 – 3 – 5 – ♭7 – 9</td><td>C E G B♭ D</td></tr>
 </table></div>
-<p><strong>Naming rule:</strong> a 9, 11 or 13 in a chord name includes the ♭7. C9 is C7 plus the 9. <strong>Cmaj9</strong> has the maj7 instead (C E G B D), <strong>Cm9</strong> the ♭3 and the ♭7 (C E♭ G B♭ D). Only <strong>add9</strong> adds the 9 without a 7th.</p>
+<p><strong>Naming rule:</strong> a 9, 11 or 13 in a chord name includes the ♭7. C9 is C7 plus the 9. <strong>Cmaj9</strong> has the maj7 instead (C E G B D), <strong>Cm9</strong> the ♭3 and the ♭7 (C E♭ G B♭ D). <strong>add9</strong> (and 6/9) add the 9 without a 7th.</p>
 <div class="charts">${chart('C', [4])}${chart('Cadd9', [4])}${chart('C9', [3, 4])}</div>
 <p class="caption">Cadd9: the B string moves from C (fret 1) to D (fret 3). C9: B♭ (♭7) on the G string and D (9) on the B string, under a ring-finger barre at fret 3.</p>
 <p>Csus2 and Cadd9 both contain D. Csus2 (C D G) has no 3rd; Cadd9 (C E G D) keeps it.</p>
-<p><strong>11</strong> and <strong>13</strong> chords stack further 3rds up to seven notes (C13: C E G B♭ D F A), so guitarists leave some out, usually the 5th and, in 13 chords, the 11th.</p>
+<p><strong>11</strong> and <strong>13</strong> chords stack further 3rds up to seven notes (C13: C E G B♭ D F A), so guitarists leave some out: in 11 chords usually the 3rd (it clashes with the 11) and the 5th, in 13 chords the 11th and the 5th.</p>
 
 <h2>Two more 7th chords</h2>
 <ul>
@@ -298,10 +298,10 @@ function moreDe() {
 <tr><td><span class="tag dim">Vermindert</span> (C°)</td><td>3 + 3</td><td>1 – ♭3 – ♭5</td><td>C E♭ G♭</td></tr>
 <tr><td><span class="tag">Übermäßig</span> (C+)</td><td>4 + 4</td><td>1 – 3 – ♯5</td><td>C E G♯</td></tr>
 </table></div>
-<p>Ein <strong>übermäßiger Dreiklang</strong> (C+, auch Caug geschrieben) schichtet zwei große Terzen. Seine Quinte liegt deshalb einen Bund höher als im Durdreiklang: G → G♯. Noch eine große Terz (G♯ → C) führt zurück zum Grundton. Der Akkord teilt die Oktave in drei gleiche Teile, deshalb enthalten C+, E+ und G♯+ dieselben drei Töne.</p>
+<p>Ein <strong>übermäßiger Dreiklang</strong> (C+, auch Caug geschrieben) schichtet zwei große Terzen. Seine Quinte liegt deshalb einen Bund höher als im Durdreiklang: G → G♯. Noch eine große Terz (G♯ → C) führt zurück zum Grundton. Der Akkord teilt die Oktave in drei gleiche Teile, deshalb liegen C+, E+ und A♭+ auf denselben drei Bünden: C+ = C E G♯, E+ = E G♯ B♯, A♭+ = A♭ C E.</p>
 <p>Ein <strong>verminderter Dreiklang</strong> schichtet zwei kleine Terzen. Seine Quinte liegt deshalb einen Bund tiefer: G → G♭. Beide Akkorde klingen instabil und führen meist zum nächsten Akkord weiter.</p>
 <div class="charts">${chart('C', [3])}${chart('C+', [3])}</div>
-<p class="caption">C+: Aus der leeren G-Saite wird G♯ im 1. Bund. Die B-Saite rückt ebenfalls in den 1. Bund (C).</p>
+<p class="caption">C+: Aus der leeren G-Saite wird G♯ im 1. Bund. Der Zeigefinger greift jetzt G- und B-Saite im 1. Bund.</p>
 
 <h2>Powerchords</h2>
 <p>Ein <strong>Powerchord</strong> besteht nur aus Grundton und Quinte, oft mit dem Grundton eine Oktave höher verdoppelt: <strong>1 – 5 (– 8)</strong>. Man schreibt ihn mit einer 5: E5 = E B (E). Er hat keine Terz, ist also <strong>weder Dur noch Moll</strong> und passt zu Dur- und Moll-Stellen. Im Rock ist er der Standard-Rhythmusakkord und klingt auch mit Verzerrung klar.</p>
@@ -336,11 +336,11 @@ function moreDe() {
 <tr><td><strong>Cadd9</strong></td><td>1 – 3 – 5 – 9</td><td>C E G D</td></tr>
 <tr><td><strong>C9</strong></td><td>1 – 3 – 5 – ♭7 – 9</td><td>C E G B♭ D</td></tr>
 </table></div>
-<p><strong>Namensregel:</strong> Eine 9, 11 oder 13 im Akkordnamen schließt die ♭7 ein. C9 ist C7 plus None. <strong>Cmaj9</strong> hat stattdessen die maj7 (C E G B D), <strong>Cm9</strong> die ♭3 und die ♭7 (C E♭ G B♭ D). Nur <strong>add9</strong> nimmt die None ohne Septime dazu.</p>
+<p><strong>Namensregel:</strong> Eine 9, 11 oder 13 im Akkordnamen schließt die ♭7 ein. C9 ist C7 plus None. <strong>Cmaj9</strong> hat stattdessen die maj7 (C E G B D), <strong>Cm9</strong> die ♭3 und die ♭7 (C E♭ G B♭ D). <strong>add9</strong> (und 6/9) nehmen die None ohne Septime dazu.</p>
 <div class="charts">${chart('C', [4])}${chart('Cadd9', [4])}${chart('C9', [3, 4])}</div>
 <p class="caption">Cadd9: Die B-Saite wechselt von C (1. Bund) zu D (3. Bund). C9: B♭ (♭7) auf der G-Saite und D (9) auf der B-Saite, unter einem Barré mit dem Ringfinger im 3. Bund.</p>
 <p>Csus2 und Cadd9 enthalten beide D. Csus2 (C D G) hat keine Terz, Cadd9 (C E G D) behält sie.</p>
-<p>Akkorde mit <strong>11</strong> (Undezime) und <strong>13</strong> (Tredezime) schichten weitere Terzen bis zu sieben Tönen (C13: C E G B♭ D F A). Gitarristen lassen deshalb Töne weg, meist die Quinte und bei 13-Akkorden die 11.</p>
+<p>Akkorde mit <strong>11</strong> (Undezime) und <strong>13</strong> (Tredezime) schichten weitere Terzen bis zu sieben Tönen (C13: C E G B♭ D F A). Gitarristen lassen deshalb Töne weg: bei 11-Akkorden meist die Terz (sie reibt sich mit der 11) und die Quinte, bei 13-Akkorden die 11 und die Quinte.</p>
 
 <h2>Zwei weitere Septakkorde</h2>
 <ul>
@@ -356,7 +356,7 @@ function moreDe() {
 <tr><td><strong>1. Umkehrung</strong></td><td>Terz</td><td>E G C</td></tr>
 <tr><td><strong>2. Umkehrung</strong></td><td>Quinte</td><td>G C E</td></tr>
 </table></div>
-<p>In der klassischen Harmonielehre heißt die 1. Umkehrung <strong>Sextakkord</strong> und die 2. Umkehrung <strong>Quartsextakkord</strong>.</p>
+<p>In der klassischen Harmonielehre heißt die 1. Umkehrung <strong>Sextakkord</strong> und die 2. Umkehrung <strong>Quartsextakkord</strong>. Ein Sextakkord in diesem Sinn ist kein Akkord mit Sexte wie G6.</p>
 <p>Jede Umkehrung legt den tiefsten Ton eine Oktave höher. Ein Septakkord hat zusätzlich eine 3. Umkehrung mit der Septime im Bass.</p>
 <figure class="figure">${invBoard('C', 'maj')}<figcaption>C-Dur auf G-, B- und hoher E-Saite: 2. Umkehrung (G C E) in Bund 0–1, Grundstellung (C E G) in Bund 3–5, 1. Umkehrung (E G C) in Bund 8–9. Rot: der Grundton. Gelb: der Basston, wenn er nicht der Grundton ist.</figcaption></figure>
 

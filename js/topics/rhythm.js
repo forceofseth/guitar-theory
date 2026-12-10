@@ -262,7 +262,7 @@ const twoBars = () => rhythmLine([q4, q4, q4, q4, 'bar', q4, q4, q4, q4, 'end'])
 const eighthsLine = () => rhythmLine([0, 0, 1, 1, 2, 2, 3, 3].map(g => ({ six: 2, beam: g })).concat(['end']));
 const sixteenthsLine = () => rhythmLine([0, 0, 0, 0, 1, 1, 1, 1].map(g => ({ six: 1, beam: g })).concat([{ six: 8 }, 'end']));
 const dottedLine = () => rhythmLine([{ six: 12 }, q4, 'bar', { six: 6 }, { six: 2 }, { six: 8 }, 'end']);
-const tieLine = () => rhythmLine([{ six: 8 }, { six: 4, tie: true }, 'bar', { six: 4 }, { six: 4 }, { six: 8 }, 'end']);
+const tieLine = () => rhythmLine([{ six: 12 }, { six: 4, tie: true }, 'bar', { six: 4 }, { six: 4 }, { six: 8 }, 'end']);
 
 function read() {
   return isDe() ? readDe() : readEn();
@@ -277,7 +277,7 @@ function readEn() {
 <ul>
   <li>The <strong>beat</strong> is the steady pulse of the music, the one you tap your foot to.</li>
   <li>The <strong>tempo</strong> is the speed of the beat in <strong>BPM</strong> (beats per minute). 60 BPM = 1 beat per second. 120 BPM = 2 beats per second.</li>
-  <li>Beats are grouped into <strong>bars</strong> (also called measures). <strong>Bar lines</strong> separate the bars. A double bar line marks the end.</li>
+  <li>Beats are grouped into <strong>bars</strong> (also called measures). <strong>Bar lines</strong> separate the bars. A final bar line (thin + thick) marks the end.</li>
 </ul>
 ${fig(twoBars(), 'Two bars of 4/4, four quarter notes each. Count “1 2 3 4 | 1 2 3 4”.')}
 
@@ -321,7 +321,7 @@ ${fig(eighthsLine(), '8 eighth notes, beamed in pairs, one pair per beat.')}
 ${fig(grid({ nBeats: 4, sub: 2 }), 'Eighths in 4/4: 1 + 2 + 3 + 4 +')}
 ${fig(sixteenthsLine(), '8 sixteenth notes (two beams) and a half note.')}
 ${fig(grid({ nBeats: 4, sub: 4 }), 'Sixteenths in 4/4: 1 e + a 2 e + a 3 e + a 4 e + a')}
-<p>In 3/4 count “1 + 2 + 3 +”. In 6/8 count “1 2 3 4 5 6” with the weight on 1 and 4.</p>
+<p>Eighths in 3/4 are counted “1 + 2 + 3 +”. In 6/8 count “1 2 3 4 5 6” with the weight on 1 and 4.</p>
 
 <h2>Strumming</h2>
 <p>The strumming hand moves down and up all the time, like a pendulum, in eighth notes:</p>
@@ -353,7 +353,7 @@ function readDe() {
 <ul>
   <li>Der <strong>Grundschlag</strong> (Beat) ist der gleichmäßige Puls der Musik, den du mit dem Fuß mitklopfst.</li>
   <li>Das <strong>Tempo</strong> ist die Geschwindigkeit des Grundschlags in <strong>BPM</strong> (Schläge pro Minute). 60 BPM = 1 Schlag pro Sekunde. 120 BPM = 2 Schläge pro Sekunde.</li>
-  <li>Schläge werden zu <strong>Takten</strong> zusammengefasst. <strong>Taktstriche</strong> trennen die Takte. Ein doppelter Taktstrich markiert das Ende.</li>
+  <li>Schläge werden zu <strong>Takten</strong> zusammengefasst. <strong>Taktstriche</strong> trennen die Takte. Ein Schlussstrich (dünn + dick) markiert das Ende.</li>
 </ul>
 ${fig(twoBars(), 'Zwei Takte im 4/4-Takt mit je vier Viertelnoten. Zähle „1 2 3 4 | 1 2 3 4“.')}
 
@@ -397,7 +397,7 @@ ${fig(eighthsLine(), '8 Achtelnoten, paarweise mit Balken verbunden, ein Paar pr
 ${fig(grid({ nBeats: 4, sub: 2 }), 'Achtel im 4/4-Takt: 1 + 2 + 3 + 4 +')}
 ${fig(sixteenthsLine(), '8 Sechzehntelnoten (zwei Balken) und eine halbe Note.')}
 ${fig(grid({ nBeats: 4, sub: 4 }), 'Sechzehntel im 4/4-Takt: 1 e + e 2 e + e 3 e + e 4 e + e')}
-<p>Im 3/4-Takt zählst du „1 + 2 + 3 +“. Im 6/8-Takt zählst du „1 2 3 4 5 6“, betont auf 1 und 4.</p>
+<p>Achtel im 3/4-Takt zählst du „1 + 2 + 3 +“. Im 6/8-Takt zählst du „1 2 3 4 5 6“, betont auf 1 und 4.</p>
 
 <h2>Schlagmuster</h2>
 <p>Die Schlaghand bewegt sich ständig ab und auf, wie ein Pendel, in Achteln:</p>
@@ -587,7 +587,7 @@ function qBeats() {
   }
   return {
     kind: 'choice',
-    prompt: t(`In 4/4, how many beats does a <strong>${name}</strong> last?`, `Wie viele Schläge dauert eine <strong>${name}</strong> im 4/4-Takt?`),
+    prompt: t(`In 4/4, how many beats does ${/^[aeiou]/i.test(name) ? 'an' : 'a'} <strong>${name}</strong> last?`, `Wie viele Schläge dauert eine <strong>${name}</strong> im 4/4-Takt?`),
     options: beatOptions(six).map(beats),
     answer: beats(six),
     keepOrder: true,
@@ -630,6 +630,7 @@ function qPerBar() {
     const barSix = top * unit;
     const val = VALUES[key].six;
     if (barSix % val || barSix / val < 2) continue;
+    if (bottom === 8 && key === 'quarter') continue; // 6/8 is felt in dotted quarters, not quarters
     const n = barSix / val;
     const opts = new Set([n]);
     const near = [2, 3, 4, 6, 8, 12, 16, 24, 32].filter(x => x !== n);
@@ -654,7 +655,8 @@ function qPerBar() {
 
 function qSigMeaning() {
   const [top, bottom] = rand(SIGS);
-  if (Math.random() < 0.4) {
+  const compound = bottom === 8 && top % 3 === 0;
+  if (!compound && Math.random() < 0.4) {
     const which = rand(['top', 'bottom']);
     const opts = [
       t('How many beats are in one bar', 'Wie viele Schläge ein Takt hat'),
@@ -675,14 +677,14 @@ function qSigMeaning() {
   const say = (n, b) => t(`${n} ${plural(unitKey(b), n)} per bar`, `${n} ${plural(unitKey(b), n)} pro Takt`);
   const answer = say(top, bottom);
   const cands = [];
-  for (const n of [2, 3, 4, 6]) for (const b of [2, 4, 8]) if ((n !== top || b !== bottom) && (n === top || b === bottom || n === bottom)) cands.push(say(n, b));
+  for (const n of [2, 3, 4, 6]) for (const b of [2, 4, 8]) if ((n !== top || b !== bottom) && n * bottom !== top * b && (n === top || b === bottom || n === bottom)) cands.push(say(n, b));
   return {
     kind: 'choice',
     prompt: t(`What does the time signature <strong>${top}/${bottom}</strong> mean?`, `Was bedeutet die Taktart <strong>${top}/${bottom}</strong>?`),
     options: [answer, ...shuffle(cands).slice(0, 3)],
     answer,
     cols: 1,
-    explain: t('Top number = how many beats per bar. Bottom number = which note value is one beat (2 = half, 4 = quarter, 8 = eighth).', 'Obere Zahl = wie viele Schläge pro Takt. Untere Zahl = welcher Notenwert ein Schlag ist (2 = halbe, 4 = Viertel, 8 = Achtel).'),
+    explain: t('Top number = how many beats per bar. Bottom number = which note value is one beat (2 = half, 4 = quarter, 8 = eighth).', 'Obere Zahl = wie viele Schläge pro Takt. Untere Zahl = welcher Notenwert ein Schlag ist (2 = halbe, 4 = Viertel, 8 = Achtel).') + (compound ? t(' In 6/8 the 8 is the counting unit: the bar is felt as 2 dotted-quarter beats of 3 eighths each.', ' Im 6/8-Takt ist die 8 die Zähleinheit: Der Takt wird in 2 Schlägen zu je 3 Achteln (punktierte Viertel) empfunden.') : ''),
   };
 }
 
@@ -750,7 +752,7 @@ function qStrokeDir() {
   const opts = [t('Down ↓', 'Abschlag ↓'), t('Up ↑', 'Aufschlag ↑')];
   return {
     kind: 'choice',
-    prompt: t(`Which stroke falls on <strong>${countAt(p, i)}</strong>?`, `Welcher Schlag fällt auf <strong>${countAt(p, i)}</strong>?`),
+    prompt: t(`Which stroke falls on <strong>${countAt(p, i)}</strong>?`, `Welche Schlagrichtung fällt auf <strong>${countAt(p, i)}</strong>?`),
     visual: patternGrid(p, { hide: i }),
     options: opts,
     answer: opts[i % 2 === 0 ? 0 : 1],
@@ -813,7 +815,7 @@ function qFillBar() {
 
 export default {
   id: 'rhythm',
-  get title() { return t('Rhythm & strumming', 'Rhythmus & Anschlag'); },
+  get title() { return t('Rhythm & strumming', 'Rhythmus & Schlagtechnik'); },
   get blurb() { return t('Time signatures, note values, counting, strumming patterns, metronome', 'Taktarten, Notenwerte, Zählen, Schlagmuster, Metronom'); },
   read,
   explore,

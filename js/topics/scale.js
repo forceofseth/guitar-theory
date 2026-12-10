@@ -101,6 +101,7 @@ ${[1, 2, 3, 4, 5].map(n => `<tr><td><strong>${n}</strong></td><td>${startRule(n,
 
 <h3>CAGED</h3>
 <p>Each pattern surrounds one open chord shape, moved up the neck so that it becomes the key’s I chord. The roots of the chord shape are the roots of the pattern. In G, Pattern 1 contains the E shape (the G barre chord at fret 3), Pattern 2 the D shape, Pattern 3 the C shape, Pattern 4 the A shape (the G barre chord at fret 10) and Pattern 5 the G shape. Up the neck, the shapes follow the order E – D – C – A – G and then E again: the word CAGED, read from the E.</p>
+<p>Books and courses number the patterns differently (some call the C shape Pattern 1). The shape letters are the same everywhere; the numbers here follow your lesson sheet.</p>
 
 <div class="tip"><strong>Practice:</strong> put on a backing track in G. Play Pattern 1 up and down, then move into Pattern 2 through the notes they share and play Pattern 2. Go back and forth until the change is smooth, then add Pattern 3, and so on across the neck. Keep landing on 1, 3 or 5 of the chord that is playing.</div>`;
 }
@@ -126,6 +127,7 @@ ${[1, 2, 3, 4, 5].map(n => `<tr><td><strong>${n}</strong></td><td>${startRule(n,
 
 <h3>CAGED</h3>
 <p>Jedes Pattern umschließt einen offenen Akkordgriff, der so weit das Griffbrett hinauf verschoben ist, dass er zum I-Akkord der Tonart wird. Die Grundtöne des Griffs sind die Grundtöne des Patterns. In G enthält Pattern 1 die E-Form (den G-Barré-Akkord im 3. Bund), Pattern 2 die D-Form, Pattern 3 die C-Form, Pattern 4 die A-Form (den G-Barré-Akkord im 10. Bund) und Pattern 5 die G-Form. Das Griffbrett hinauf folgen die Formen in der Reihe E – D – C – A – G und dann wieder E: das Wort CAGED, ab dem E gelesen.</p>
+<p>Bücher und Kurse nummerieren die Patterns unterschiedlich (manche nennen die C-Form Pattern 1). Die Buchstaben der Formen sind überall gleich; die Nummern hier folgen deinem Unterrichtsblatt.</p>
 
 <div class="tip"><strong>Übung:</strong> Spiel zu einem Backing Track in G. Spiel Pattern 1 auf und ab, wechsle über die gemeinsamen Töne in Pattern 2 und spiel Pattern 2. Wechsle hin und her, bis der Übergang flüssig ist, dann nimm Pattern 3 dazu, und so weiter über das ganze Griffbrett. Lande immer wieder auf der 1, 3 oder 5 des Akkords, der gerade klingt.</div>`;
 }
@@ -252,7 +254,7 @@ function explore(el) {
 <div class="seg small" id="view">${[[false, t('Pattern', 'Pattern')], [true, t('Whole neck', 'Ganzes Griffbrett')]].map(([v, txt]) => `<button data-v="${v ? 1 : 0}" class="${v === neck ? 'active' : ''}">${txt}</button>`).join('')}</div>
 <div class="figure">${neck ? neckBoard(key, n, lbl) : n === 1 ? pattern1Board(key, lbl) : patternBoard(key, n, lbl)}</div>
 ${neck ? `<p class="muted small">${t(`Solid: Pattern ${n}. Dashed: the other notes of ${key} major.`, `Gefüllt: Pattern ${n}. Gestrichelt: die übrigen Töne von ${key}-Dur.`)}</p>` : ''}
-${n === 1 ? '' : `<p class="muted small">${t(`Roots on the ${rootStringsEn(n)} strings.`, `Grundtöne auf der ${rootStringsDe(n)}.`)}${[2, 4, 5].includes(n) ? ' ' + t('Five frets wide: stretch the index or little finger for the outer fret.', 'Fünf Bünde breit: Für den äußeren Bund streckst du den Zeigefinger oder den kleinen Finger.') : ''}</p>`}
+${n === 1 ? '' : `<p class="muted small">${t(`Roots on the ${rootStringsEn(n)} strings.`, `Grundtöne auf der ${rootStringsDe(n)}.`)}${[2, 4, 5].includes(n) && p.from > 0 ? ' ' + t('Five frets wide: stretch the index or little finger for the outer fret.', 'Fünf Bünde breit: Für den äußeren Bund streckst du den Zeigefinger oder den kleinen Finger.') : ''}</p>`}
 <div class="row"><button class="btn secondary" id="up">▶ ${t('Play scale', 'Tonleiter spielen')}</button><button class="btn secondary" id="p1">▶ ${t(`Play Pattern ${n}`, `Pattern ${n} spielen`)}</button></div>`;
     el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { key = b.dataset.k; render(); }));
     el.querySelectorAll('[data-n]').forEach(b => (b.onclick = () => { n = +b.dataset.n; render(); }));
@@ -438,7 +440,7 @@ function qPatternStart() {
     prompt: t(`<strong>${key} major</strong>: at which fret does Pattern ${n} start (its lowest fret, as low on the neck as it fits)?`, `<strong>${key}-Dur</strong>: In welchem Bund beginnt Pattern ${n} (sein tiefster Bund, so tief am Griffbrett, wie es passt)?`),
     options: [...opts],
     answer,
-    explain: t(`${key} is at fret ${r} on the low E (Pattern 1). Pattern ${n} starts ${PATTERN_START[n]} frets above that root: fret ${up}${octave}.`, `${key} liegt im ${r}. Bund der tiefen E-Saite (Pattern 1). Pattern ${n} beginnt ${PATTERN_START[n]} Bünde über diesem Grundton: im ${up}. Bund${octave}.`),
+    explain: t(`${key} is at fret ${r} on the low E (Pattern 1). Pattern ${n} starts ${PATTERN_START[n]} ${PATTERN_START[n] === 1 ? 'fret' : 'frets'} above that root: fret ${up}${octave}.`, `${key} liegt im ${r}. Bund der tiefen E-Saite (Pattern 1). Pattern ${n} beginnt ${PATTERN_START[n]} ${PATTERN_START[n] === 1 ? 'Bund' : 'Bünde'} über diesem Grundton: im ${up}. Bund${octave}.`),
   };
 }
 

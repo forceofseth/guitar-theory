@@ -131,7 +131,7 @@ ${INTERVALS.map(iv => `<tr><td>${iv.semis}</td><td><strong>${iv.short}</strong><
 <tr><td><strong>Major</strong></td><td>${nw('2 3 6 7')}</td><td>as in the major scale</td><td>${nw('C–E')}, ${nw('C–A')}</td></tr>
 <tr><td><strong>Minor</strong></td><td>${nw('2 3 6 7')}</td><td>major − 1 fret</td><td>${nw('C–E♭')}, ${nw('C–A♭')}</td></tr>
 <tr><td><strong>Augmented</strong></td><td>all</td><td>perfect or major + 1 fret</td><td>${nw('C–D♯')}, ${nw('C–G♯')}</td></tr>
-<tr><td><strong>Diminished</strong></td><td>all</td><td>perfect or minor − 1 fret</td><td>${nw('C–G♭')}, ${nw('C–B𝄫')}</td></tr>
+<tr><td><strong>Diminished</strong></td><td>all except 1</td><td>perfect or minor − 1 fret</td><td>${nw('C–G♭')}, ${nw('C–B𝄫')}</td></tr>
 </table></div>
 <p>Counted from the root of a major scale, every scale note is a perfect or major interval. That is why the interval line shows the major-scale notes without ♭ or ♯: 2, 3, 4, 5, 6, maj7.</p>
 
@@ -169,7 +169,8 @@ ${invRows().map(([root, iv, inv]) => `<tr><td><strong>${nw(pairOf(root, iv))}</s
 <div class="tip"><strong>Ear training:</strong> for harmonic intervals, listen for the colour of the whole sound, not for two separate notes. In Explore, “Together only” plays both notes at once.</div>
 <ul>
   <li><strong>3rds and 6ths:</strong> sweet, the notes blend</li>
-  <li><strong>2nds and 7ths:</strong> the notes rub, the sound is rough</li>
+  <li><strong>Minor 2nd and major 7th:</strong> the notes clash, the sound is harsh</li>
+  <li><strong>Major 2nd and minor 7th:</strong> the notes rub gently, the sound is tense but mild</li>
   <li><strong>4ths and 5ths:</strong> open, hollow</li>
   <li><strong>Tritone:</strong> restless</li>
   <li><strong>Octave:</strong> almost one note</li>
@@ -251,7 +252,7 @@ ${INTERVALS.map(iv => `<tr><td>${iv.semis}</td><td><strong>${iv.short}</strong><
 <tr><td><strong>Groß</strong></td><td>${nw('2 3 6 7')}</td><td>wie in der Durtonleiter</td><td>${nw('C–E')}, ${nw('C–A')}</td></tr>
 <tr><td><strong>Klein</strong></td><td>${nw('2 3 6 7')}</td><td>groß − 1 Bund</td><td>${nw('C–E♭')}, ${nw('C–A♭')}</td></tr>
 <tr><td><strong>Übermäßig</strong></td><td>alle</td><td>rein oder groß + 1 Bund</td><td>${nw('C–D♯')}, ${nw('C–G♯')}</td></tr>
-<tr><td><strong>Vermindert</strong></td><td>alle</td><td>rein oder klein − 1 Bund</td><td>${nw('C–G♭')}, ${nw('C–B𝄫')}</td></tr>
+<tr><td><strong>Vermindert</strong></td><td>alle außer 1</td><td>rein oder klein − 1 Bund</td><td>${nw('C–G♭')}, ${nw('C–B𝄫')}</td></tr>
 </table></div>
 <p>Vom Grundton einer Durtonleiter aus gezählt ist jeder Tonleiterton ein reines oder großes Intervall. Deshalb stehen die Töne der Durtonleiter in der Intervallreihe ohne ♭ oder ♯: 2, 3, 4, 5, 6, maj7.</p>
 
@@ -265,7 +266,7 @@ ${ENH.map(([n, a, b]) => `<tr><td>${n}</td><td>${cap(nmDe(ivq(a)))} ${nw(`(${pai
 <ul>
   <li><strong>♯5 in C+</strong> (C übermäßig: C – E – G♯): Ein Akkord aus geschichteten Terzen braucht ein G als Quinte. C–G♯ ist deshalb eine übermäßige Quinte, keine kleine Sexte.</li>
   <li><strong>♯2 in harmonischem Moll:</strong> Harmonisches a-Moll ist A B C D E F G♯. F–G♯ ist eine übermäßige Sekunde: 3 Bünde zwischen benachbarten Buchstaben. Dieser Schritt prägt den typischen Klang der Tonleiter.</li>
-  <li><strong>𝄫7 im verminderten Septakkord</strong> (C°7: C – E♭ – G♭ – B𝄫): Die Septime muss ein B sein. C–B𝄫 ist deshalb eine verminderte Septime. Sie klingt wie eine große Sexte (C–A).</li>
+  <li><strong>𝄫7 im verminderten Septakkord</strong> (C°7: C – E♭ – G♭ – B𝄫): Die Septime muss auf dem Stammton B stehen. C–B𝄫 ist deshalb eine verminderte Septime. Sie klingt wie eine große Sexte (C–A).</li>
   <li><strong>Tritonus:</strong> In G7 ist B aufwärts bis F eine verminderte Quinte (B C D E F). F aufwärts bis B ist eine übermäßige Quarte (F G A B).</li>
 </ul>
 
@@ -289,7 +290,8 @@ ${invRows().map(([root, iv, inv]) => `<tr><td><strong>${nw(pairOf(root, iv))}</s
 <div class="tip"><strong>Gehörbildung:</strong> Achte bei harmonischen Intervallen auf die Farbe des Gesamtklangs, nicht auf zwei einzelne Töne. Unter „Entdecken“ spielt „Nur zusammen“ beide Töne gleichzeitig.</div>
 <ul>
   <li><strong>Terzen und Sexten:</strong> süß, die Töne verschmelzen</li>
-  <li><strong>Sekunden und Septimen:</strong> die Töne reiben sich, der Klang ist rau</li>
+  <li><strong>Kleine Sekunde und große Septime:</strong> die Töne prallen aufeinander, der Klang ist scharf</li>
+  <li><strong>Große Sekunde und kleine Septime:</strong> die Töne reiben sich leicht, der Klang ist gespannt, aber mild</li>
   <li><strong>Quarten und Quinten:</strong> offen, hohl</li>
   <li><strong>Tritonus:</strong> unruhig</li>
   <li><strong>Oktave:</strong> fast ein einziger Ton</li>
@@ -301,7 +303,7 @@ function explore(el) {
   let sel = 7;
   let together = false; // true: both notes at once only (harmonic interval)
   let invCode = 'M3';
-  const sound = (a, b) => (together ? playChord([a, b]) : playInterval(a, b));
+  const sound = (a, b) => (together ? playChord([a, b], 0) : playInterval(a, b));
   const render = () => {
     const iv = INTERVALS[sel];
     const x = ivq(invCode);
@@ -507,7 +509,7 @@ function qSpelled() {
     cols: 1,
     explain: t(
       `${iv.num} letters (${letters}): a ${NUM_EN[iv.num]}. ${cap(fretsEn(iv.semis))} is 1 fret ${iv.q === 'A' ? 'more' : 'less'} than ${an(nmEn(from))} ${nmEn(from)}: ${nmEn(iv)}. Same frets as the ${nmEn(partner)} ${pairOf(root, partner)}.`,
-      `${iv.num} Buchstaben (${letters}): eine ${NUM_DE[iv.num]}. ${cap(fretsDe(iv.semis))} sind 1 Bund ${iv.q === 'A' ? 'mehr' : 'weniger'} als eine ${nmDe(from)}: ${nmDe(iv)}. Gleiche Bünde wie die ${nmDe(partner)} ${pairOf(root, partner)}.`
+      `${iv.num} Buchstaben (${letters}): eine ${NUM_DE[iv.num]}. ${cap(fretsDe(iv.semis))} sind 1 Bund ${iv.q === 'A' ? 'mehr' : 'weniger'} als eine ${nmDe(from)}: ${nmDe(iv)}. Gleich viele Bünde wie die ${nmDe(partner)} ${pairOf(root, partner)}.`
     ),
   };
 }
@@ -536,7 +538,8 @@ function qShared() {
 // Colour of a harmonic interval by size
 function colour(semis) {
   if ([3, 4, 8, 9].includes(semis)) return t('3rds and 6ths sound sweet, the notes blend', 'Terzen und Sexten klingen süß, die Töne verschmelzen');
-  if ([1, 2, 10, 11].includes(semis)) return t('2nds and 7ths rub, the sound is rough', 'Sekunden und Septimen reiben sich, der Klang ist rau');
+  if ([1, 11].includes(semis)) return t('minor 2nd and major 7th clash, the sound is harsh', 'kleine Sekunde und große Septime prallen aufeinander, der Klang ist scharf');
+  if ([2, 10].includes(semis)) return t('major 2nd and minor 7th rub gently, the sound is tense but mild', 'große Sekunde und kleine Septime reiben sich leicht, der Klang ist gespannt, aber mild');
   if ([5, 7].includes(semis)) return t('4ths and 5ths sound open and hollow', 'Quarten und Quinten klingen offen und hohl');
   if (semis === 6) return t('the tritone sounds restless', 'der Tritonus klingt unruhig');
   return t('the octave sounds almost like one note', 'die Oktave klingt fast wie ein einziger Ton');
@@ -550,7 +553,7 @@ function qEarHarm() {
   return {
     kind: 'choice',
     prompt: t('Ear training: both notes sound together. Which interval is it?', 'Gehörbildung: Beide Töne klingen zusammen. Welches Intervall ist es?'),
-    play: () => playChord([base, base + semis]),
+    play: () => playChord([base, base + semis], 0),
     options: [ivName(iv), ...pool.map(s => ivName(INTERVALS[s]))],
     answer: ivName(iv),
     cols: 1,

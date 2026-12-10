@@ -147,7 +147,7 @@ ${keyTable(COMMON_KEYS)}
 </ul>
 
 <h2>Parallele Molltonart</h2>
-<p>Der <strong>vi</strong>-Akkord ist der Grundakkord der parallelen Molltonart. Die parallele Molltonart nutzt dieselben Töne wie die Durtonart. C-Dur ↔ a-Moll, G-Dur ↔ e-Moll. Ein Song, der die Akkorde von C-Dur nutzt und auf Am zur Ruhe kommt, steht in a-Moll. Riptide beginnt für eine dunklere Färbung auf Am (vi), kommt aber auf C zur Ruhe und steht deshalb in C-Dur.</p>`;
+<p>Der <strong>vi</strong>-Akkord ist die Tonika der parallelen Molltonart. Die parallele Molltonart nutzt dieselben Töne wie die Durtonart. C-Dur ↔ a-Moll, G-Dur ↔ e-Moll. Ein Song, der die Akkorde von C-Dur nutzt und auf Am zur Ruhe kommt, steht in a-Moll. Riptide beginnt für eine dunklere Färbung auf Am (vi), kommt aber auf C zur Ruhe und steht deshalb in C-Dur.</p>`;
 }
 
 function explore(el) {
@@ -282,7 +282,7 @@ function qRelMinor() {
     prompt: t(`What is the <strong>relative minor</strong> of ${key} major?`, `Was ist die <strong>parallele Molltonart</strong> von ${key}-Dur?`),
     options: [...opts].slice(0, 4).includes(answer) ? [...opts].slice(0, 4) : [answer, ...[...opts].slice(0, 3)],
     answer,
-    explain: t(`The relative minor is the vi chord: ${answer}.`, `Der Grundakkord der parallelen Molltonart ist der vi-Akkord: ${answer}.`),
+    explain: t(`The relative minor is the vi chord: ${answer}.`, `Die Tonika der parallelen Molltonart ist der vi-Akkord: ${answer}.`),
   };
 }
 
