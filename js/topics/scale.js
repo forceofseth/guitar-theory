@@ -23,7 +23,7 @@ export function pattern1Board(key, labelMode = 'degree') {
   return fretboard({
     from: Math.max(0, p.rootFret - 2),
     to: p.rootFret + 3,
-    dots: p.dots.map(d => ({ ...d, label: labelMode === 'degree' ? d.degree : labelMode === 'finger' ? d.finger : scale[d.degree - 1], tone: d.degree === 1 ? 'root' : 'normal' })),
+    dots: p.dots.map(d => ({ ...d, label: labelMode === 'degree' ? d.degree : labelMode === 'finger' ? (d.fret === 0 ? '0' : d.finger) : scale[d.degree - 1], tone: d.degree === 1 ? 'root' : 'normal' })),
   });
 }
 
@@ -70,14 +70,14 @@ ${['C', 'G', 'D', 'A', 'E', 'F'].map(k => `<tr><td><strong>${k}</strong></td><td
   <li><strong>Low E:</strong> 1 (middle) → 2 (pinky)</li>
   <li><strong>A:</strong> 3 (index) → 4 (middle) → 5 (pinky)</li>
   <li><strong>D:</strong> 6 (index) → 7 (ring) → 8 = root (pinky)</li>
-  <li>The G, B and high E strings repeat the scale an octave higher.</li>
+  <li>The G, B and high E strings carry on up the scale from the octave root on the D string: 2 3 4 on G, 5 6 on B, 7 1 2 on high E.</li>
   <li>The note one fret <strong>below</strong> the low root is the 7, the note just under the root.</li>
 </ul>
 
 <h3>Move it to any key</h3>
 <p>Put the red root on the low E under your middle finger. Place it at the note you want: fret 3 = G, fret 5 = A, fret 8 = C, fret 10 = D. Same shape, new key. This is why the fretboard notes matter.</p>
 
-<div class="tip"><strong>When soloing:</strong> say the degrees (1, 2, 3…) instead of finger numbers while practising. Landing on 1, 3 or 5 when the chord changes sounds strong. The 4 and 7 sound tense and want to move.</div>`;
+<div class="tip"><strong>When soloing:</strong> say the degrees (1, 2, 3…) instead of finger numbers while practising. Land on a note of the chord that is playing: over the I chord that's 1, 3 or 5. Over the I chord, the 4 and 7 sound tense and want to move.</div>`;
 }
 
 function explore(el) {
@@ -156,7 +156,7 @@ function qInScale() {
 }
 
 function qSharps() {
-  const pairs = [['G', '1 sharp (F♯)'], ['D', '2 sharps (F♯ C♯)'], ['A', '3 sharps (F♯ C♯ G♯)'], ['E', '4 sharps'], ['F', '1 flat (B♭)'], ['C', 'None']];
+  const pairs = [['G', '1 sharp (F♯)'], ['D', '2 sharps (F♯ C♯)'], ['A', '3 sharps (F♯ C♯ G♯)'], ['E', '4 sharps (F♯ C♯ G♯ D♯)'], ['F', '1 flat (B♭)'], ['C', 'None']];
   const [key, ans] = rand(pairs);
   return {
     kind: 'choice',

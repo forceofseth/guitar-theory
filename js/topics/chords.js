@@ -70,14 +70,14 @@ ${stackTable('C')}
 <tr><td><strong>m7</strong> (Am7)</td><td>1 – ♭3 – 5 – ♭7</td><td class="muted">mellow, smooth</td></tr>
 <tr><td><strong>m7♭5</strong> (Bm7♭5)</td><td>1 – ♭3 – ♭5 – ♭7</td><td class="muted">dark, rare in pop</td></tr>
 </table></div>
-<p>Watch the names: <strong>C7</strong> always means the dominant (♭7). Only “maj” in <strong>Cmaj7</strong> gives the natural 7th, one fret higher.</p>
+<p>Watch the names: <strong>C7</strong> always means the dominant (♭7). Only “maj” in <strong>Cmaj7</strong> (also written CM7 or CΔ7) gives the major 7th, one fret higher.</p>
 
 <h2>C vs. Cmaj7 vs. C7</h2>
 <div class="charts">${chart('C', [4])}${chart('Cmaj7', [4])}${chart('C7', [3])}</div>
 <p class="caption">Cmaj7: lift your index off the B string, and the open B is the maj7. C7: add B♭ on the G string with your pinky.</p>
 
 <h2>6 chords: the sweet, settled sound</h2>
-<p>A <strong>6</strong> chord adds the 6th: 1 – 3 – 5 – 6. G6 = G B D + <strong>E</strong>. The 6th doesn't rub against any other note, so it adds colour without tension. It often ends a song.</p>
+<p>A <strong>6</strong> chord adds the 6th: 1 – 3 – 5 – 6. G6 = G B D + <strong>E</strong>. The 6th adds colour with very little tension, so the chord still sounds settled. It often ends a song.</p>
 <div class="charts">${chart('G', [5])}${chart('G6', [5])}${chart('G7', [5])}</div>
 <p class="caption">G6: leave the high E string open. G7: high E at fret 1 (F).</p>
 <div class="tip"><strong>Fun fact:</strong> G6 (G B D E) and Em7 (E G B D) have the same four notes. The bass note decides what you hear.</div>

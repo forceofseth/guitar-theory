@@ -59,7 +59,7 @@ ${keyTable(COMMON_KEYS)}
   <li><strong>maj7</strong> on I and IV</li>
   <li><strong>7</strong> (dominant) only on <strong>V</strong>: its tension pulls back home, G7 → C</li>
   <li><strong>m7</strong> on ii, iii and vi</li>
-  <li><strong>6</strong> chords are used mostly on <strong>I</strong>, as a settled alternative to maj7</li>
+  <li><strong>6</strong> chords are used mostly on <strong>I</strong> (and sometimes IV), as a settled alternative to maj7</li>
 </ul>
 
 <h2>Fretboard shortcut</h2>
@@ -69,20 +69,20 @@ ${keyTable(COMMON_KEYS)}
   <li><strong>IV</strong>: same fret, A string</li>
   <li><strong>V</strong>: 2 frets higher, A string</li>
   <li><strong>ii</strong>: 2 frets higher, low E (minor)</li>
-  <li><strong>vi</strong>: 2 frets higher than V, A string (minor), or 3 frets <em>below</em> I on the low E</li>
+  <li><strong>vi</strong>: 2 frets higher than V, A string (minor), or 3 frets <em>below</em> I on the low E (when I is at fret 3 or higher)</li>
 </ul>
-<p>Use barre chords (E-shape on the low E, A-shape on the A string) and this works in every key.</p>
+<p>Use barre chords (E- or Em-shape on the low E, A- or Am-shape on the A string) and this works in every key.</p>
 
 <h2>Songs as numbers</h2>
-<p>Most pop songs use only <strong>I, IV, V and vi</strong>:</p>
+<p>Many pop songs use only <strong>I, IV, V and vi</strong>:</p>
 <ul>
   <li><strong>Let It Be:</strong> C – G – Am – F = <strong>I – V – vi – IV</strong></li>
-  <li><strong>Riptide:</strong> Am – G – C = <strong>vi – V – I</strong> (key of C)</li>
+  <li><strong>Riptide:</strong> Am – G – C = <strong>vi – V – I</strong> (C shapes; the recording uses capo 1, so it sounds in D♭)</li>
   <li><strong>12-bar blues:</strong> I – IV – V, often all as 7 chords</li>
 </ul>
 
 <h2>Relative minor</h2>
-<p>The <strong>vi</strong> chord is the home of the relative minor key, built from the same notes. C major ↔ A minor, G major ↔ E minor. A song that “feels minor” but uses the chords of C is in A minor. Riptide starts on Am for that reason.</p>`;
+<p>The <strong>vi</strong> chord is the home of the relative minor key, built from the same notes. C major ↔ A minor, G major ↔ E minor. A song that “feels minor” and comes to rest on Am, using the chords of C, is in A minor. Riptide is different: it starts on Am (vi) for a darker colour, but it comes to rest on C, so it is in C major.</p>`;
 }
 
 function explore(el) {

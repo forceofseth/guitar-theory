@@ -12,7 +12,7 @@ const PRESETS = [
 
 function read() {
   return `
-<p><strong>Transposing</strong> means playing a song in a different key: higher or lower, same song. With Roman numerals it's almost automatic. This system is often called the <strong>Nashville Number System</strong>.</p>
+<p><strong>Transposing</strong> means playing a song in a different key: higher or lower, same song. With Roman numerals it's almost automatic. Session players use the same idea with plain numbers (1 5 6- 4), called the <strong>Nashville Number System</strong>.</p>
 
 <h2>The idea: songs are numbers</h2>
 <ol>
@@ -29,7 +29,7 @@ ${['C', 'G', 'D', 'A'].map(k => `<tr><td><strong>${k}</strong></td>${['I', 'V', 
 <p>Keep the same chord shapes, move the capo. <strong>Each fret raises the key by a half step.</strong></p>
 <div class="formula">G shapes + capo 2 = A major</div>
 <div class="formula">C shapes + capo 3 = E♭ major</div>
-<p>Quickest fix for singing: try capo 0–5 until the melody sits comfortably.</p>
+<p>Quickest fix for singing: if the song is too low, try capo 0–5 until the melody sits comfortably. A capo only raises the key. If it's too high, use the shapes of a lower key.</p>
 
 <h3>2. Barre shapes</h3>
 <p>With barre chords, the fretboard shortcut (IV on the A string at the same fret, V two frets higher) moves with your I chord. Slide the I chord and the whole song comes along.</p>
@@ -45,7 +45,7 @@ ${PRESETS.map(p => `<tr><td>${p.name}</td><td>${p.prog.join(' – ')}</td><td>${
 <h2>Which key suits my voice?</h2>
 <ul>
   <li>Sing the highest and lowest note of the melody. If either strains, move the key down or up.</li>
-  <li>Moving up 2 frets (a whole step) is often enough.</li>
+  <li>Moving 2 frets (a whole step) up or down is often enough.</li>
   <li>Prefer keys with easy open shapes: C, G, D, A, E. For other keys, use a capo.</li>
 </ul>
 <div class="tip"><strong>Practice:</strong> take a song you know, write its chords as numbers, and play it in a second key. Then find the capo position where the melody fits your voice best.</div>`;

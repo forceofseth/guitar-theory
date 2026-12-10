@@ -1,5 +1,5 @@
 // Offline cache: serve from cache, refresh in the background.
-const CACHE = 'guitar-theory-v3';
+const CACHE = 'guitar-theory-v4';
 const FILES = [
   './',
   './index.html',

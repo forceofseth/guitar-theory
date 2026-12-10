@@ -8,7 +8,7 @@ const SONGS = {
   3: '“Greensleeves” (first two notes)',
   4: '“When the Saints Go Marching In”',
   5: '“Here Comes the Bride”',
-  7: 'the Star Wars main theme',
+  7: 'the Star Wars main theme (the leap after the opening triplets)',
   9: '“My Bonnie Lies Over the Ocean”',
   10: 'the original Star Trek theme (first two notes)',
   12: '“Somewhere Over the Rainbow” (first two notes)',
@@ -45,7 +45,7 @@ ${INTERVALS.map(iv => `<tr><td>${iv.semis}</td><td><strong>${iv.short}</strong><
 </ul>
 
 <h2>Stable vs. tense</h2>
-<p>3rds, 5ths, 6ths and octaves sound <strong>stable</strong>. That's why a 6 chord feels finished. 2nds, 7ths and the tritone <strong>rub</strong>, and that tension wants to move somewhere. The ♭7 in G7 is what pulls it home to C.</p>
+<p>3rds, 5ths, 6ths and octaves sound <strong>stable</strong>. That's why a 6 chord feels finished. 2nds, 7ths and the tritone <strong>rub</strong>, and that tension wants to move somewhere. In G7, the tritone between B (3) and F (♭7) is what pulls it home to C: B moves up to C, F moves down to E.</p>
 
 <h2>Interval shapes on the fretboard</h2>
 <p>From any note on the low E, A or D string:</p>
@@ -54,7 +54,7 @@ ${INTERVALS.map(iv => `<tr><td>${iv.semis}</td><td><strong>${iv.short}</strong><
   <li><strong>Perfect 4th:</strong> next string, same fret</li>
   <li><strong>Perfect 5th:</strong> next string, +2 frets (the power chord shape)</li>
   <li><strong>Major 3rd:</strong> next string, −1 fret. <strong>Minor 3rd:</strong> next string, −2 frets.</li>
-  <li><strong>Octave:</strong> two strings up, +2 frets</li>
+  <li><strong>Octave:</strong> two strings up, +2 frets (+3 from the D string, because it crosses to the B string)</li>
 </ul>
 <div class="tip"><strong>B-string rule:</strong> when a shape crosses from the G to the B string, add one fret. Root on the G string → 4th on the B string is <strong>+1 fret</strong>, not the same fret.</div>
 

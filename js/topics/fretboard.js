@@ -46,13 +46,13 @@ function read() {
 </ul>
 
 <h2>Octave shapes: reaching the other strings</h2>
-<p>An octave is the same note, higher. On guitar it always has the same shape. A note on a root string shows you where that note is on the D, G, B and high E strings.</p>
+<p>An octave is the same note, higher. On guitar each pair of strings has a fixed octave shape. A note on a root string shows you where that note is on the D, G, B and high E strings.</p>
 
 <h3>From the low E or A string: two strings up, +2 frets</h3>
 <figure class="figure">${fretboard({ from: 1, to: 7, dots: [{ string: 0, fret: 3, label: 'G', tone: 'root' }, { string: 2, fret: 5, label: 'G', tone: 'accent' }, { string: 1, fret: 3, label: 'C', tone: 'root' }, { string: 3, fret: 5, label: 'C', tone: 'accent' }] })}<figcaption>G: low E fret 3 → D fret 5. C: A fret 3 → G fret 5</figcaption></figure>
 
 <h3>From the D or G string: two strings up, +3 frets</h3>
-<figure class="figure">${fretboard({ from: 3, to: 9, dots: [{ string: 2, fret: 5, label: 'G', tone: 'root' }, { string: 4, fret: 8, label: 'G', tone: 'accent' }, { string: 3, fret: 5, label: 'C', tone: 'root' }, { string: 5, fret: 8, label: 'C', tone: 'accent' }] })}<figcaption>The B string is tuned one fret lower, so the shape stretches by one fret</figcaption></figure>
+<figure class="figure">${fretboard({ from: 3, to: 9, dots: [{ string: 2, fret: 5, label: 'G', tone: 'root' }, { string: 4, fret: 8, label: 'G', tone: 'accent' }, { string: 3, fret: 5, label: 'C', tone: 'root' }, { string: 5, fret: 8, label: 'C', tone: 'accent' }] })}<figcaption>The B string is tuned one fret lower than the pattern of 4ths would give, so the shape stretches by one fret</figcaption></figure>
 <div class="tip"><strong>Why +3?</strong> Every string is tuned a 4th above the one below it, <strong>except G → B</strong>, which is a 3rd. Any shape that crosses the G–B gap shifts one fret higher. You'll see this "bend" in every scale and chord shape.</div>
 
 <h3>Low E ↔ high E: same fret</h3>
