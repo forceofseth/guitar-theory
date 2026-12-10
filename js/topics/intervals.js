@@ -22,7 +22,7 @@ function intervalStrip(root) {
 
 function read() {
   return `
-<p>An <strong>interval</strong> is the distance between two notes. Every scale and chord is a set of intervals counted from a root, so this is the language the rest of theory is written in.</p>
+<p>An <strong>interval</strong> is the distance between two notes. Every scale and chord is a set of intervals counted from a root.</p>
 
 <h2>The interval line</h2>
 <p>Each step is one fret (a half step). Counted from C:</p>
@@ -30,7 +30,7 @@ function read() {
 <ul>
   <li><strong>Major chord (Dur):</strong> 1 – 3 – 5</li>
   <li><strong>Minor chord (Moll):</strong> 1 – ♭3 – 5. Only the 3rd moves down one fret.</li>
-  <li>A plain “7” in a chord name means <strong>♭7</strong>. “maj7” is the one a fret higher.</li>
+  <li>A plain “7” in a chord name means <strong>♭7</strong>. “maj7” is one fret higher.</li>
 </ul>
 
 <h2>Interval names</h2>
@@ -45,7 +45,7 @@ ${INTERVALS.map(iv => `<tr><td>${iv.semis}</td><td><strong>${iv.short}</strong><
 </ul>
 
 <h2>Stable vs. tense</h2>
-<p>3rds, 5ths, 6ths and octaves sound <strong>stable</strong>. That's why a 6 chord feels finished. 2nds, 7ths and the tritone <strong>rub</strong>, and that tension wants to move somewhere. In G7, the tritone between B (3) and F (♭7) is what pulls it home to C: B moves up to C, F moves down to E.</p>
+<p>3rds, 5ths, 6ths and octaves sound <strong>stable</strong>. 2nds, 7ths and the tritone sound <strong>tense</strong> and pull towards a stable sound. In G7, the tritone between B (3) and F (♭7) pulls the chord to C. B moves up to C, F moves down to E.</p>
 
 <h2>Interval shapes on the fretboard</h2>
 <p>From any note on the low E, A or D string:</p>
@@ -59,11 +59,11 @@ ${INTERVALS.map(iv => `<tr><td>${iv.semis}</td><td><strong>${iv.short}</strong><
 <div class="tip"><strong>B-string rule:</strong> when a shape crosses from the G to the B string, add one fret. Root on the G string → 4th on the B string is <strong>+1 fret</strong>, not the same fret.</div>
 
 <h2>Hearing intervals</h2>
-<p>Link each interval to the start of a tune you know. This trains your ear and helps your singing, since hitting a note is hitting an interval:</p>
+<p>Link each interval to the start of a tune you know. This trains your ear and your singing, because every note you sing is an interval from the note before:</p>
 <ul>${Object.entries(SONGS).map(([s, t]) => `<li><strong>${INTERVALS[s].name}</strong>: ${t}</li>`).join('')}</ul>
 
 <h2>Numbers above 8</h2>
-<p>9, 11 and 13 are 2, 4 and 6 one octave higher. <strong>Cadd9</strong> = C major + D. You'll see these in chord names. They're the same notes in a higher octave.</p>`;
+<p>9, 11 and 13 are 2, 4 and 6 one octave higher. They appear in chord names: <strong>Cadd9</strong> = C major + D.</p>`;
 }
 
 function explore(el) {
@@ -72,7 +72,7 @@ function explore(el) {
   const render = () => {
     const iv = INTERVALS[sel];
     el.innerHTML = `
-<p class="muted small">Pick a root, then tap an interval to hear it (melodic, then together).</p>
+<p class="muted small">Pick a root, then tap an interval to hear it: first one note after the other, then both together.</p>
 <div class="control"><div class="control-label">Root</div><div class="chips">${KEYS.map(k => `<button class="chip ${k === root ? 'active' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
 <div class="grid-cards">${INTERVALS.map((v, i) => `<button class="mini ${i === sel ? 'maj' : ''}" data-i="${i}"><div class="k">${v.short}</div><div class="v">${intervalNote(root, v)}</div><div class="s">${v.semis} frets</div></button>`).join('')}</div>
 <div class="out"><div class="big">${root} → ${intervalNote(root, iv)}</div><div><strong>${iv.name}</strong> · ${iv.semis} frets · <span class="muted">${iv.feel}</span></div>${SONGS[iv.semis] ? `<div class="muted small">Sounds like: ${SONGS[iv.semis]}</div>` : ''}</div>`;

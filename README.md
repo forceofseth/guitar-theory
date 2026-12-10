@@ -1,6 +1,6 @@
 # Guitar Theory
 
-A mobile-first pocket guide to guitar theory. Every topic has two modes:
+A mobile website for learning guitar theory. Every topic has two modes:
 
 - **📖 Read**: short explanations with fretboard diagrams and chord charts
 - **🎯 Learn**: interactive tools (Explore) and an endless quiz
@@ -30,6 +30,6 @@ python3 -m http.server 8000
 ## Deploy on GitHub Pages
 
 Repo → **Settings → Pages** → Source: **Deploy from a branch**, Branch: **main**, folder **/ (root)** → Save.
-The site will be live at `https://<username>.github.io/guitar-theory/`.
+The site is live at https://forceofseth.github.io/guitar-theory/.
 
-On your phone, open it and use **Share → Add to Home Screen** to get an app icon.
+On the phone, open it in Safari and tap **Share → Add to Home Screen**.

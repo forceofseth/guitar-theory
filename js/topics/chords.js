@@ -43,14 +43,14 @@ ${scale.map((n, i) => `<tr><td>${n}</td><td>${n} – ${scale[(i + 2) % 7]} – $
 
 function read() {
   return `
-<p>Chords are built by <strong>stacking every other note of a scale</strong>: take a note, skip one, take one, skip one, take one. Each jump is a <strong>3rd</strong>.</p>
+<p>To build a chord, <strong>stack every other note of a scale</strong>: take a note, skip one, take one, skip one, take one. Each jump is a <strong>3rd</strong>.</p>
 
 <h2>Stacking 3rds in C major</h2>
 <div class="formula">C D E F G A B → C · E · G</div>
 ${stackTable('C')}
 
-<h2>Why major, minor or diminished?</h2>
-<p>3rds come in two sizes, because the scale has uneven steps:</p>
+<h2>Major, minor or diminished</h2>
+<p>The scale mixes whole and half steps, so 3rds come in two sizes:</p>
 <ul><li><strong>Major 3rd</strong> = 4 frets</li><li><strong>Minor 3rd</strong> = 3 frets</li></ul>
 <p>The order of the two 3rds decides the chord type:</p>
 <div class="table-wrap"><table>
@@ -59,10 +59,10 @@ ${stackTable('C')}
 <tr><td><span class="tag min">Minor</span></td><td>3 + 4</td><td>1 – ♭3 – 5</td><td>D F A</td></tr>
 <tr><td><span class="tag dim">Diminished</span></td><td>3 + 3</td><td>1 – ♭3 – ♭5</td><td>B D F</td></tr>
 </table></div>
-<div class="tip"><strong>Key idea:</strong> major and minor differ by <strong>one note</strong>, the 3rd. Am → A (major) just raises C to C♯.</div>
+<div class="tip"><strong>Remember:</strong> major and minor differ by <strong>one note</strong>, the 3rd. To turn Am into A (major), raise C to C♯.</div>
 
 <h2>7th chords: one more 3rd</h2>
-<p>Skip once more and you add the 7th:</p>
+<p>Stack one more 3rd to add the 7th:</p>
 <div class="table-wrap"><table>
 <tr><th>Chord</th><th>Formula</th><th>Sound</th></tr>
 <tr><td><strong>maj7</strong> (Cmaj7)</td><td>1 – 3 – 5 – maj7</td><td class="muted">dreamy, soft</td></tr>
@@ -70,23 +70,23 @@ ${stackTable('C')}
 <tr><td><strong>m7</strong> (Am7)</td><td>1 – ♭3 – 5 – ♭7</td><td class="muted">mellow, smooth</td></tr>
 <tr><td><strong>m7♭5</strong> (Bm7♭5)</td><td>1 – ♭3 – ♭5 – ♭7</td><td class="muted">dark, rare in pop</td></tr>
 </table></div>
-<p>Watch the names: <strong>C7</strong> always means the dominant (♭7). Only “maj” in <strong>Cmaj7</strong> (also written CM7 or CΔ7) gives the major 7th, one fret higher.</p>
+<p><strong>C7</strong> always means the dominant (♭7). Only the “maj” in <strong>Cmaj7</strong> (also written CM7 or CΔ7) gives the major 7th, one fret higher.</p>
 
 <h2>C vs. Cmaj7 vs. C7</h2>
 <div class="charts">${chart('C', [4])}${chart('Cmaj7', [4])}${chart('C7', [3])}</div>
-<p class="caption">Cmaj7: lift your index off the B string, and the open B is the maj7. C7: add B♭ on the G string with your pinky.</p>
+<p class="caption">Cmaj7: lift your index finger off the B string; the open B is the maj7. C7: add B♭ on the G string with your pinky.</p>
 
-<h2>6 chords: the sweet, settled sound</h2>
-<p>A <strong>6</strong> chord adds the 6th: 1 – 3 – 5 – 6. G6 = G B D + <strong>E</strong>. The 6th adds colour with very little tension, so the chord still sounds settled. It often ends a song.</p>
+<h2>6 chords</h2>
+<p>A <strong>6</strong> chord adds the 6th: 1 – 3 – 5 – 6. G6 = G B D + <strong>E</strong>. The 6th adds colour with very little tension, so the chord still sounds settled. 6 chords often end a song.</p>
 <div class="charts">${chart('G', [5])}${chart('G6', [5])}${chart('G7', [5])}</div>
-<p class="caption">G6: leave the high E string open. G7: high E at fret 1 (F).</p>
-<div class="tip"><strong>Fun fact:</strong> G6 (G B D E) and Em7 (E G B D) have the same four notes. The bass note decides what you hear.</div>
+<p class="caption">G6: leave the high E string open. G7: play the high E string at fret 1 (F).</p>
+<div class="tip"><strong>Same notes:</strong> G6 (G B D E) and Em7 (E G B D) have the same four notes. The bass note decides which chord you hear.</div>
 
-<h2>Easy 7th-chord shapes</h2>
+<h2>Open 7th-chord shapes</h2>
 <div class="charts">${chart('Am7', [3])}${chart('Em7', [2])}${chart('Dm7', [4])}${chart('Fmaj7', [5])}${chart('E7', [2])}${chart('A7', [3])}</div>
-<p class="caption">Highlighted: the 7th, the note that turns the triad into a 7th chord</p>
+<p class="caption">Highlighted: the 7th, which turns the triad into a 7th chord</p>
 
-<div class="tip"><strong>Try it:</strong> play C → Cmaj7 → C7 back to back and listen to how the 7th changes the mood. Then loop Cmaj7 → Fmaj7.</div>`;
+<div class="tip"><strong>Try it:</strong> play C → Cmaj7 → C7 in a row and listen to how the 7th changes the mood. Then loop Cmaj7 → Fmaj7.</div>`;
 }
 
 function explore(el) {
@@ -97,7 +97,7 @@ function explore(el) {
     const notes = chordNotes(root, type);
     const name = root + t.suffix;
     el.innerHTML = `
-<p class="muted small">Build any chord: pick a root and a type, then see and hear its notes.</p>
+<p class="muted small">Pick a root and a type to see and hear the notes of the chord.</p>
 <div class="control"><div class="control-label">Root</div><div class="chips">${KEYS.map(k => `<button class="chip ${k === root ? 'active' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
 <div class="control"><div class="control-label">Type</div><div class="chips">${Object.entries(CHORD_TYPES).map(([k, v]) => `<button class="chip ${k === type ? 'active' : ''}" data-t="${k}">${v.label}</button>`).join('')}</div></div>
 <div class="out"><div class="big">${name}</div>
@@ -154,7 +154,7 @@ function qThirds() {
     prompt: `How is a <strong>${name.toLowerCase()}</strong> triad stacked?`,
     options: [...items.map(i => i[1]), '4 + 4 frets'],
     answer: ans,
-    explain: 'Major 3rd = 4 frets, minor 3rd = 3 frets. Major = big then small, minor = small then big.',
+    explain: 'Major 3rd = 4 frets, minor 3rd = 3 frets. A major triad puts the major 3rd first, a minor triad the minor 3rd first.',
   };
 }
 

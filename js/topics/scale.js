@@ -36,48 +36,48 @@ function oneString(key) {
 
 function read() {
   return `
-<p>The major scale is the “do-re-mi” scale, and the source of almost everything else: chords, keys and the Roman numerals all come out of it.</p>
+<p>The major scale is the “do-re-mi” scale. Chords, keys and the Roman numerals are all built from it.</p>
 
 <h2>The pattern</h2>
-<p>A major scale is the same pattern of steps from any starting note:</p>
+<p>Every major scale follows the same pattern of steps, whatever the starting note:</p>
 <div class="formula">W – W – H – W – W – W – H</div>
 <p><strong>W</strong> = whole step = 2 frets. <strong>H</strong> = half step = 1 fret. In numbers:</p>
 <div class="formula">Steps: 2 – 2 – 1 – 2 – 2 – 2 – 1</div>
 <div class="formula">From root: 0 – 2 – 4 – 5 – 7 – 9 – 11 – 12</div>
 
 <h2>C major</h2>
-<figure class="figure">${scaleStrip('C')}<figcaption>C major uses only the natural notes: no sharps, no flats</figcaption></figure>
-<p>On the interval line, the major scale is <strong>1 – 2 – 3 – 4 – 5 – 6 – maj7 – 8</strong>. ♭2, ♭3, ♯4, ♭6 and ♭7 are skipped.</p>
+<figure class="figure">${scaleStrip('C')}<figcaption>C major uses only the natural notes, with no sharps or flats</figcaption></figure>
+<p>On the interval line, the major scale is <strong>1 – 2 – 3 – 4 – 5 – 6 – maj7 – 8</strong>. It leaves out ♭2, ♭3, ♯4, ♭6 and ♭7.</p>
 
 <h2>Same pattern, different root</h2>
-<figure class="figure">${scaleStrip('G')}<figcaption>G major needs F♯ to keep the pattern: one sharp</figcaption></figure>
-<p>Starting on G, the 7th note has to be F♯ (not F) to keep the last step a half step. That's why every key has its own set of sharps or flats.</p>
+<figure class="figure">${scaleStrip('G')}<figcaption>G major needs one sharp, F♯, to keep the pattern</figcaption></figure>
+<p>Starting on G, the 7th note must be F♯, not F, so that the last step is a half step. For the same reason, every key has its own set of sharps or flats.</p>
 <div class="table-wrap"><table><tr><th>Key</th><th>Notes</th></tr>
 ${['C', 'G', 'D', 'A', 'E', 'F'].map(k => `<tr><td><strong>${k}</strong></td><td>${majorScale(k).join(' ')}</td></tr>`).join('')}
 </table></div>
 
 <h2>On one string</h2>
-<p>Play the frets 0 – 2 – 4 – 5 – 7 – 9 – 11 – 12 from any root. G major on the low E string:</p>
+<p>From any root, play the frets 0 – 2 – 4 – 5 – 7 – 9 – 11 – 12 above it. G major on the low E string:</p>
 <figure class="figure">${oneString('G')}</figure>
-<div class="tip"><strong>Drill:</strong> pick a random root on the low E string and play the pattern up that one string, saying “W, W, H…” or the note names. It trains the pattern and the fretboard at the same time.</div>
+<div class="tip"><strong>Drill:</strong> pick a random root on the low E string and play the pattern up that string. Say “W, W, H…” or the note names as you go. This trains the pattern and the fretboard together.</div>
 
 <h2>Pattern 1: the scale in one position</h2>
-<p>Instead of sliding along one string, stay in one spot (one finger per fret) and change strings. The root on the low E is played with the <strong>middle finger</strong>.</p>
+<p>Instead of moving along one string, stay in one position, one finger per fret, and change strings. Play the root on the low E string with your <strong>middle finger</strong>.</p>
 <figure class="figure">${pattern1Board('G')}<figcaption>Pattern 1 in G (root at fret 3). Numbers = scale degree, red = root</figcaption></figure>
 <figure class="figure">${pattern1Board('G', 'finger')}<figcaption>Same shape with fingering: 1 = index, 2 = middle, 3 = ring, 4 = pinky</figcaption></figure>
-<p>Walk up from the root and the steps are still 2-2-1-2-2-2-1:</p>
+<p>From the root upwards, the steps are still 2 – 2 – 1 – 2 – 2 – 2 – 1:</p>
 <ul>
   <li><strong>Low E:</strong> 1 (middle) → 2 (pinky)</li>
   <li><strong>A:</strong> 3 (index) → 4 (middle) → 5 (pinky)</li>
   <li><strong>D:</strong> 6 (index) → 7 (ring) → 8 = root (pinky)</li>
   <li>The G, B and high E strings carry on up the scale from the octave root on the D string: 2 3 4 on G, 5 6 on B, 7 1 2 on high E.</li>
-  <li>The note one fret <strong>below</strong> the low root is the 7, the note just under the root.</li>
+  <li>The note one fret <strong>below</strong> the low root is the 7.</li>
 </ul>
 
 <h3>Move it to any key</h3>
-<p>Put the red root on the low E under your middle finger. Place it at the note you want: fret 3 = G, fret 5 = A, fret 8 = C, fret 10 = D. Same shape, new key. This is why the fretboard notes matter.</p>
+<p>Put your middle finger on the low E string at the root of the key you want: fret 3 = G, fret 5 = A, fret 8 = C, fret 10 = D. The shape stays the same in every key. To find the root fret, learn the notes on the low E string.</p>
 
-<div class="tip"><strong>When soloing:</strong> say the degrees (1, 2, 3…) instead of finger numbers while practising. Land on a note of the chord that is playing: over the I chord that's 1, 3 or 5. Over the I chord, the 4 and 7 sound tense and want to move.</div>`;
+<div class="tip"><strong>When soloing:</strong> say the degrees (1, 2, 3…) as you play, not the finger numbers. Land on a note of the chord that is playing. Over the I chord, that is 1, 3 or 5; the 4 and 7 sound tense and want to move.</div>`;
 }
 
 function explore(el) {
@@ -87,7 +87,7 @@ function explore(el) {
     const scale = majorScale(key);
     const p = pattern1(key);
     el.innerHTML = `
-<p class="muted small">Pick a key to see its notes, the step pattern and Pattern 1 on the neck.</p>
+<p class="muted small">Pick a key to see its notes, its step pattern and Pattern 1 on the neck.</p>
 <div class="control"><div class="control-label">Key</div><div class="chips">${KEYS.map(k => `<button class="chip ${k === key ? 'active' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
 <div class="out"><div class="big">${scale.join(' ')}</div><div class="muted small">${scale.filter(n => n.length > 1).length ? `Sharps/flats: ${scale.filter(n => n.length > 1).join(' ')}` : 'No sharps or flats'}</div></div>
 <div class="figure">${scaleStrip(key)}</div>
@@ -136,7 +136,7 @@ function qPattern() {
     options: ['W (2 frets)', 'H (1 fret)'],
     keepOrder: true,
     answer: steps[pos] === 'W' ? 'W (2 frets)' : 'H (1 fret)',
-    explain: 'W – W – H – W – W – W – H. The half steps sit between 3–4 and 7–8.',
+    explain: 'W – W – H – W – W – W – H. The half steps are between 3 and 4 and between 7 and 8.',
   };
 }
 
@@ -176,7 +176,7 @@ function qPatternFret() {
   while (opts.size < 4) opts.add(`Fret ${randInt(1, 12)}`);
   return {
     kind: 'choice',
-    prompt: `To play Pattern 1 in <strong>${key} major</strong>, where does the root on the low E string go?`,
+    prompt: `Pattern 1 in <strong>${key} major</strong>: at which fret on the low E string is the root?`,
     options: [...opts],
     answer,
     explain: `${key} is at fret ${r} on the low E. Put your middle finger there.`,

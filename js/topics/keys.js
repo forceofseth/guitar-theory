@@ -27,7 +27,7 @@ function shortcutBoard() {
 
 function read() {
   return `
-<p>A <strong>key</strong> is a home base: one major scale and the 7 chords built from it. Roman numerals name those chords by their <strong>position</strong> in the key instead of their letter. That lets you see how songs work and move them anywhere.</p>
+<p>A <strong>key</strong> is one major scale and the 7 chords built from it. Roman numerals name each chord by its <strong>position</strong> in the key instead of its letter. With numerals you can see how a song is built and move it to any key.</p>
 
 <h2>The seven chords of a major key</h2>
 <div class="formula">I – ii – iii – IV – V – vi – vii°</div>
@@ -36,42 +36,42 @@ function read() {
   <li><strong>Lowercase</strong> = minor (ii, iii, vi)</li>
   <li><strong>°</strong> = diminished (vii°)</li>
 </ul>
-<div class="tip"><strong>The one formula to memorise:</strong> Major – minor – minor – Major – Major – minor – diminished. It's the same in every major key.</div>
+<div class="tip"><strong>Memorise:</strong> Major – minor – minor – Major – Major – minor – diminished. The pattern is the same in every major key.</div>
 
 <h2>Example: C major</h2>
 <div class="grid-cards">${keyChords('C').map(c => `<div class="mini ${cls(c.triadType)}"><div class="k">${c.numeral}</div><div class="v">${c.triad}</div></div>`).join('')}</div>
-<p>Where this comes from: stack 3rds on every note of the scale (see <em>Chord building</em>).</p>
+<p>These chords come from stacking 3rds on each note of the scale (see <em>Chord building</em>).</p>
 
-<h2>Find the chords of any key, fast</h2>
+<h2>Find the chords of any key</h2>
 <ol>
   <li>Write out the scale notes: D major = D E F♯ G A B C♯</li>
-  <li>Attach the formula: <strong>D – Em – F♯m – G – A – Bm – C♯°</strong></li>
+  <li>Apply the formula: <strong>D – Em – F♯m – G – A – Bm – C♯°</strong></li>
 </ol>
 
 <h3>The common guitar keys</h3>
 ${keyTable(COMMON_KEYS)}
-<p class="caption">vii° left out. It's rare in pop.</p>
+<p class="caption">vii° is left out because it is rare in pop.</p>
 
-<h2>The 7th version of each chord</h2>
-<p>Add one more 3rd and every chord in the key gets its “natural” 7th type:</p>
+<h2>7th chords in a key</h2>
+<p>Stack one more 3rd on each chord. Each chord in the key then has a fixed 7th type:</p>
 <div class="grid-cards">${keyChords('C').map(c => `<div class="mini ${cls(c.seventhType)}"><div class="k">${c.numeral}</div><div class="v" style="font-size:16px">${c.seventh}</div></div>`).join('')}</div>
 <ul>
   <li><strong>maj7</strong> on I and IV</li>
-  <li><strong>7</strong> (dominant) only on <strong>V</strong>: its tension pulls back home, G7 → C</li>
+  <li><strong>7</strong> (dominant) only on <strong>V</strong>. Its tension pulls back to I (G7 → C)</li>
   <li><strong>m7</strong> on ii, iii and vi</li>
-  <li><strong>6</strong> chords are used mostly on <strong>I</strong> (and sometimes IV), as a settled alternative to maj7</li>
+  <li><strong>6</strong> mostly on <strong>I</strong> (and sometimes IV), as a settled alternative to maj7</li>
 </ul>
 
 <h2>Fretboard shortcut</h2>
-<p>With the I chord's root on the low E string, the other roots are always in the same spots:</p>
-<figure class="figure">${shortcutBoard()}<figcaption>Key of G (I at fret 3). Red = I, green = IV & V, yellow = minor chords</figcaption></figure>
+<p>With the root of I on the low E string, the other roots sit at fixed positions:</p>
+<figure class="figure">${shortcutBoard()}<figcaption>Key of G (I at fret 3). Red = I, green = IV and V, yellow = minor chords</figcaption></figure>
 <ul>
   <li><strong>IV</strong>: same fret, A string</li>
   <li><strong>V</strong>: 2 frets higher, A string</li>
   <li><strong>ii</strong>: 2 frets higher, low E (minor)</li>
   <li><strong>vi</strong>: 2 frets higher than V, A string (minor), or 3 frets <em>below</em> I on the low E (when I is at fret 3 or higher)</li>
 </ul>
-<p>Use barre chords (E- or Em-shape on the low E, A- or Am-shape on the A string) and this works in every key.</p>
+<p>With barre chords (E- or Em-shape on the low E, A- or Am-shape on the A string), this works in every key.</p>
 
 <h2>Songs as numbers</h2>
 <p>Many pop songs use only <strong>I, IV, V and vi</strong>:</p>
@@ -82,7 +82,7 @@ ${keyTable(COMMON_KEYS)}
 </ul>
 
 <h2>Relative minor</h2>
-<p>The <strong>vi</strong> chord is the home of the relative minor key, built from the same notes. C major ↔ A minor, G major ↔ E minor. A song that “feels minor” and comes to rest on Am, using the chords of C, is in A minor. Riptide is different: it starts on Am (vi) for a darker colour, but it comes to rest on C, so it is in C major.</p>`;
+<p>The <strong>vi</strong> chord is the home chord of the relative minor key. The relative minor uses the same notes as the major key. C major ↔ A minor, G major ↔ E minor. A song that uses the chords of C and comes to rest on Am is in A minor. Riptide starts on Am (vi) for a darker colour, but it comes to rest on C, so it is in C major.</p>`;
 }
 
 function explore(el) {
@@ -91,7 +91,7 @@ function explore(el) {
   const render = () => {
     const ch = keyChords(key);
     el.innerHTML = `
-<p class="muted small">Pick a key to see its chord family. Tap a chord to hear it.</p>
+<p class="muted small">Pick a key to see its chords. Tap a chord to hear it.</p>
 <div class="control"><div class="control-label">Key</div><div class="chips">${KEYS.map(k => `<button class="chip ${k === key ? 'active' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
 <div class="seg small" id="sev"><button class="${!sev ? 'active' : ''}" data-s="0">Triads</button><button class="${sev ? 'active' : ''}" data-s="1">7th chords</button></div>
 <div class="grid-cards">${ch.map((c, i) => `<button class="mini ${cls(sev ? c.seventhType : c.triadType)}" data-i="${i}"><div class="k">${c.numeral}</div><div class="v" style="${sev ? 'font-size:16px' : ''}">${sev ? c.seventh : c.triad}</div><div class="s">${chordNotes(c.root, sev ? c.seventhType : c.triadType).join(' ')}</div></button>`).join('')}</div>
@@ -191,7 +191,7 @@ function qSeventhType() {
   const key = keyChords('C')[i];
   return {
     kind: 'choice',
-    prompt: `Which 7th chord type naturally sits on <strong>${NUMERALS[i]}</strong>?`,
+    prompt: `In a major key, which 7th chord type is built on <strong>${NUMERALS[i]}</strong>?`,
     options: ['maj7', 'm7', '7 (dominant)'],
     keepOrder: true,
     cols: 1,
@@ -218,7 +218,7 @@ function qRelMinor() {
 export default {
   id: 'keys',
   title: 'Keys & Roman numerals',
-  blurb: 'I ii iii IV V vi vii°, 7th versions, fretboard shortcut',
+  blurb: 'I ii iii IV V vi vii°, 7th chords, fretboard shortcut',
   read,
   explore,
   questions: [qChordOf, qChordOf, qNumeralOf, qNumeralOf, qQualityOf, qDominant, qSeventhType, qRelMinor],

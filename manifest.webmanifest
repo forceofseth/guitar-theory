@@ -1,7 +1,7 @@
 {
   "name": "Guitar Theory",
   "short_name": "Theory",
-  "description": "Pocket guide to guitar theory with read and learn modes.",
+  "description": "Guitar theory with Read and Learn modes.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

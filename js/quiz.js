@@ -2,9 +2,6 @@
 import { fretboard } from './svg.js';
 import { shuffle } from './theory.js';
 
-const PRAISE = ['Correct!', 'Nice!', 'Spot on!', 'Yes!', 'Exactly!'];
-const ENCOURAGE = ['Not quite.', 'Close, but no.', 'Not this time.'];
-const pick = a => a[Math.floor(Math.random() * a.length)];
 
 /**
  * nextFn() -> q
@@ -20,7 +17,7 @@ export function mountQuiz(el, nextFn) {
       answered = true;
       const fb = document.createElement('div');
       fb.className = `feedback ${ok ? 'ok' : 'no'}`;
-      fb.innerHTML = `<div class="verdict">${ok ? pick(PRAISE) : pick(ENCOURAGE)}</div>${fbHtml || ''}<div>${q.explain || ''}</div>`;
+      fb.innerHTML = `<div class="verdict">${ok ? 'Correct.' : 'Wrong.'}</div>${fbHtml || ''}<div>${q.explain || ''}</div>`;
       el.querySelector('.qbody').appendChild(fb);
       const nx = document.createElement('button');
       nx.className = 'btn block next';
