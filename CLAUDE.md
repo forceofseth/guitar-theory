@@ -12,6 +12,10 @@ Every topic has two modes, switched with a toggle at the top of the topic page:
 
 The home screen lists the topics, plus a **Mixed quiz** across all topics.
 
+Every page has two switches at the top right:
+- **Major | Dur**: shows music-theory terms in English or German (Dur, Moll, Terz, Tonart …). The rest of the text stays English; note names stay English (B, not H).
+- **☀︎ / ☾**: light or dark theme. Without a choice it follows the system setting.
+
 ## Current status
 
 - [x] Site built and tested in a 390px mobile viewport (dark and light), no console errors
@@ -54,14 +58,18 @@ python3 -m http.server 8000   # then open http://localhost:8000
 
 ```
 index.html               shell, loads js/app.js as a module
-css/style.css            all styles; CSS variables, dark default + light via prefers-color-scheme
-js/app.js                hash router (#/, #/t/<topicId>, #/mixed), home, topic page, Read/Learn toggle
+css/style.css            all styles; CSS variables, dark default + light via :root[data-theme="light"]
+                         (index.html sets data-theme before first paint from the saved pref or the system setting)
+js/app.js                hash router (#/, #/t/<topicId>, #/mixed), home, topic page, Read/Learn toggle,
+                         theme and terms switches
+js/terms.js              German theory terms: EN → DE dictionary, applied to text nodes in #app by a MutationObserver;
+                         switching off restores the English text. Skips SVG and [data-no-terms]
 js/theory.js             music engine: spell() (correct letter spelling, e.g. F♯ not G♭ in G major),
                          majorScale, INTERVALS, CHORD_TYPES, keyChords, pattern1, capoOptions, STRINGS (MIDI 40..64)
 js/svg.js                SVG string builders: fretboard() (high e on top, optional tap targets .hit[data-string][data-fret]),
                          chordChart() (vertical, frets low E..high E, -1 = muted), strip() (half-step boxes)
 js/audio.js              Web Audio pluck synth: playNote, playMelody, playChord, playInterval
-js/store.js              localStorage (try/catch, in-memory fallback): prefs (last mode/tab per topic)
+js/store.js              localStorage (try/catch, in-memory fallback): prefs (last mode/tab per topic, theme, terms)
 js/quiz.js               mountQuiz(el, nextFn): 'choice' and 'fret' (tap the fretboard) questions, feedback
 js/topics/*.js           one module per topic: export default { id, title, blurb, read(), explore(el), questions: [fn] }
 sw.js                    offline cache (registered only on *.github.io over https); bump CACHE on changes
@@ -73,6 +81,7 @@ manifest.webmanifest, icon.svg, icon-180.png, icon-512.png    Add-to-Home-Screen
 
 - String index 0 = low E … 5 = high E. Fretboard diagrams draw high e on top, like most scale charts.
 - Use the real music symbols ♯ ♭ ° in note and chord names, not `#` or `b`.
+- New English theory words in the text need a German entry in `TERMS` in `js/terms.js`. Code must not read displayed text back (German terms change it); quiz options compare `data-value`.
 - A question generator returns `{ kind: 'choice', prompt, options, answer, explain, cols?, keepOrder?, play?, visual? }` or `{ kind: 'fret', prompt, board: {from, to, dots}, check(s, f), solution, explain, tapLabel? }`. Options are shuffled unless `keepOrder`.
 - Dot tones in `fretboard()`: `root` (red), `accent` (green), `normal`, `amber`, `ghost`, `good`, `bad`.
 - A new topic is a new file in `js/topics/`, added to the `TOPICS` array in `app.js` and to `FILES` in `sw.js`.

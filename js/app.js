@@ -8,18 +8,60 @@ import transpose from './topics/transpose.js';
 import { mountQuiz } from './quiz.js';
 import { getPref, setPref } from './store.js';
 import { rand } from './theory.js';
+import { setGermanTerms } from './terms.js';
 
 const TOPICS = [fretboardTopic, intervals, scale, chords, keys, transpose];
 const app = document.getElementById('app');
 const byId = id => TOPICS.find(t => t.id === id);
 
+// Theme (light/dark) and theory-term language (English/German) switches, shown on every page.
+// The theme is set before first paint by a script in index.html.
+function controls() {
+  const de = getPref('terms', 'en') === 'de';
+  const light = document.documentElement.dataset.theme === 'light';
+  return `<div class="controls" data-no-terms>
+<div class="seg mini" role="group" aria-label="Theory terms: English or German">${[['en', 'Major'], ['de', 'Dur']].map(([v, t]) => `<button data-terms="${v}" class="${(v === 'de') === de ? 'active' : ''}" aria-pressed="${(v === 'de') === de}">${t}</button>`).join('')}</div>
+<button class="icon-btn" data-theme-toggle aria-label="Switch to ${light ? 'dark' : 'light'} mode">${light ? '☾' : '☀︎'}</button>
+</div>`;
+}
+
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#f6f4f0' : '#101216';
+}
+
+// Delegated, so the controls work after every re-render.
+app.addEventListener('click', e => {
+  const terms = e.target.closest('[data-terms]');
+  if (terms) {
+    setPref('terms', terms.dataset.terms);
+    setGermanTerms(app, terms.dataset.terms === 'de');
+    app.querySelectorAll('[data-terms]').forEach(b => {
+      const on = b === terms;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on);
+    });
+  }
+  const themeBtn = e.target.closest('[data-theme-toggle]');
+  if (themeBtn) {
+    const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    setPref('theme', next);
+    setTheme(next);
+    app.querySelectorAll('[data-theme-toggle]').forEach(b => {
+      b.textContent = next === 'light' ? '☾' : '☀︎';
+      b.setAttribute('aria-label', `Switch to ${next === 'light' ? 'dark' : 'light'} mode`);
+    });
+  }
+});
+
 function topbar(title, extra = '') {
-  return `<header class="topbar"><div class="topbar-inner"><div class="topbar-row"><button class="back" onclick="location.hash='#/'">‹ Topics</button><div class="topbar-title">${title}</div></div>${extra}</div></header>`;
+  return `<header class="topbar"><div class="topbar-inner"><div class="topbar-row"><button class="back" onclick="location.hash='#/'" aria-label="Topics">‹</button><div class="topbar-title">${title}</div>${controls()}</div>${extra}</div></header>`;
 }
 
 function home() {
   document.title = 'Guitar Theory';
   app.innerHTML = `<main>
+<div class="home-controls">${controls()}</div>
 <div class="hero"><h1>Guitar Theory</h1><p>Read the theory, then switch to Learn mode to practise it. Work through the topics in order.</p></div>
 <div class="topic-list">${TOPICS.map((t, i) => `<a class="topic-card" href="#/t/${t.id}"><div class="topic-num">${i + 1}</div><div class="topic-body"><div class="topic-title">${t.title}</div><div class="topic-blurb">${t.blurb}</div></div></a>`).join('')}</div>
 <a class="btn block mixed" href="#/mixed">🎲 Mixed quiz (all topics)</a>
@@ -82,6 +124,7 @@ function route() {
 }
 
 window.addEventListener('hashchange', route);
+setGermanTerms(app, getPref('terms', 'en') === 'de');
 route();
 
 // Offline support when served over https (e.g. GitHub Pages)

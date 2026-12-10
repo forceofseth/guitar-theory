@@ -53,12 +53,13 @@ export function mountQuiz(el, nextFn) {
         const b = document.createElement('button');
         b.className = 'opt';
         b.textContent = o;
+        b.dataset.value = o;
         b.onclick = () => {
           if (answered) return;
           const ok = o === q.answer;
           box.querySelectorAll('.opt').forEach(x => {
             x.disabled = true;
-            if (x.textContent === q.answer) x.classList.add('correct');
+            if (x.dataset.value === q.answer) x.classList.add('correct');
           });
           if (!ok) b.classList.add('wrong');
           finish(ok, ok ? '' : `<div>Answer: <strong>${q.answer}</strong></div>`);
