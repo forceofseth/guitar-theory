@@ -8,20 +8,22 @@ import transpose from './topics/transpose.js';
 import { mountQuiz } from './quiz.js';
 import { getPref, setPref } from './store.js';
 import { rand } from './theory.js';
-import { setGermanTerms } from './terms.js';
+import { t as tr, lang, setLang } from './i18n.js';
 
 const TOPICS = [fretboardTopic, intervals, scale, chords, keys, transpose];
 const app = document.getElementById('app');
 const byId = id => TOPICS.find(t => t.id === id);
 
-// Theme (light/dark) and theory-term language (English/German) switches, shown on every page.
+// Language (English/German) and theme (light/dark) switches, shown on every page.
 // The theme is set before first paint by a script in index.html.
+function themeLabel(light) {
+  return light ? tr('Switch to dark mode', 'Zum dunklen Modus wechseln') : tr('Switch to light mode', 'Zum hellen Modus wechseln');
+}
 function controls() {
-  const de = getPref('terms', 'en') === 'de';
   const light = document.documentElement.dataset.theme === 'light';
-  return `<div class="controls" data-no-terms>
-<div class="seg mini" role="group" aria-label="Theory terms: English or German">${[['en', 'Major'], ['de', 'Dur']].map(([v, t]) => `<button data-terms="${v}" class="${(v === 'de') === de ? 'active' : ''}" aria-pressed="${(v === 'de') === de}">${t}</button>`).join('')}</div>
-<button class="icon-btn" data-theme-toggle aria-label="Switch to ${light ? 'dark' : 'light'} mode">${light ? '☾' : '☀︎'}</button>
+  return `<div class="controls">
+<div class="seg mini" role="group" aria-label="${tr('Language', 'Sprache')}">${[['en', 'EN'], ['de', 'DE']].map(([v, l]) => `<button data-lang="${v}" lang="${v}" class="${v === lang() ? 'active' : ''}" aria-pressed="${v === lang()}">${l}</button>`).join('')}</div>
+<button class="icon-btn" data-theme-toggle aria-label="${themeLabel(light)}">${light ? '☾' : '☀︎'}</button>
 </div>`;
 }
 
@@ -32,15 +34,13 @@ function setTheme(t) {
 
 // Delegated, so the controls work after every re-render.
 app.addEventListener('click', e => {
-  const terms = e.target.closest('[data-terms]');
-  if (terms) {
-    setPref('terms', terms.dataset.terms);
-    setGermanTerms(app, terms.dataset.terms === 'de');
-    app.querySelectorAll('[data-terms]').forEach(b => {
-      const on = b === terms;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', on);
-    });
+  const langBtn = e.target.closest('[data-lang]');
+  if (langBtn && langBtn.dataset.lang !== lang()) {
+    setLang(langBtn.dataset.lang);
+    const y = window.scrollY;
+    render();
+    window.scrollTo(0, y);
+    return;
   }
   const themeBtn = e.target.closest('[data-theme-toggle]');
   if (themeBtn) {
@@ -49,22 +49,22 @@ app.addEventListener('click', e => {
     setTheme(next);
     app.querySelectorAll('[data-theme-toggle]').forEach(b => {
       b.textContent = next === 'light' ? '☾' : '☀︎';
-      b.setAttribute('aria-label', `Switch to ${next === 'light' ? 'dark' : 'light'} mode`);
+      b.setAttribute('aria-label', themeLabel(next === 'light'));
     });
   }
 });
 
 function topbar(title, extra = '') {
-  return `<header class="topbar"><div class="topbar-inner"><div class="topbar-row"><button class="back" onclick="location.hash='#/'" aria-label="Topics">‹</button><div class="topbar-title">${title}</div>${controls()}</div>${extra}</div></header>`;
+  return `<header class="topbar"><div class="topbar-inner"><div class="topbar-row"><button class="back" onclick="location.hash='#/'" aria-label="${tr('Topics', 'Themen')}">‹</button><div class="topbar-title">${title}</div>${controls()}</div>${extra}</div></header>`;
 }
 
 function home() {
-  document.title = 'Guitar Theory';
+  document.title = tr('Guitar Theory', 'Gitarrentheorie');
   app.innerHTML = `<main>
 <div class="home-controls">${controls()}</div>
-<div class="hero"><h1>Guitar Theory</h1><p>Read the theory, then switch to Learn mode to practise it. Work through the topics in order.</p></div>
+<div class="hero"><h1>${tr('Guitar Theory', 'Gitarrentheorie')}</h1><p>${tr('Read the theory, then switch to Learn mode to practise it. Work through the topics in order.', 'Lies die Theorie und übe sie dann im Modus „Üben“. Arbeite die Themen der Reihe nach durch.')}</p></div>
 <div class="topic-list">${TOPICS.map((t, i) => `<a class="topic-card" href="#/t/${t.id}"><div class="topic-num">${i + 1}</div><div class="topic-body"><div class="topic-title">${t.title}</div><div class="topic-blurb">${t.blurb}</div></div></a>`).join('')}</div>
-<a class="btn block mixed" href="#/mixed">🎲 Mixed quiz (all topics)</a>
+<a class="btn block mixed" href="#/mixed">🎲 ${tr('Mixed quiz (all topics)', 'Gemischtes Quiz (alle Themen)')}</a>
 </main>`;
 }
 
@@ -72,21 +72,21 @@ function topic(t) {
   const idx = TOPICS.indexOf(t);
   let mode = getPref(`mode:${t.id}`, 'read');
   let tab = getPref(`tab:${t.id}`, 'explore');
-  document.title = `${t.title} · Guitar Theory`;
+  document.title = `${t.title} · ${tr('Guitar Theory', 'Gitarrentheorie')}`;
 
   const render = () => {
-    const seg = `<div class="seg" id="mode"><button data-m="read" class="${mode === 'read' ? 'active' : ''}">📖 Read</button><button data-m="learn" class="${mode === 'learn' ? 'active' : ''}">🎯 Learn</button></div>`;
+    const seg = `<div class="seg" id="mode"><button data-m="read" class="${mode === 'read' ? 'active' : ''}">📖 ${tr('Read', 'Lesen')}</button><button data-m="learn" class="${mode === 'learn' ? 'active' : ''}">🎯 ${tr('Learn', 'Üben')}</button></div>`;
     app.innerHTML = `${topbar(`${idx + 1}. ${t.title}`, seg)}<main id="body"></main>`;
     const body = document.getElementById('body');
     if (mode === 'read') {
       const prev = TOPICS[idx - 1];
       const next = TOPICS[idx + 1];
       body.innerHTML = `<div class="read">${t.read()}</div>
-<div class="row" style="margin-top:24px"><button class="btn block" id="golearn">🎯 Practise this topic</button></div>
+<div class="row" style="margin-top:24px"><button class="btn block" id="golearn">🎯 ${tr('Practise this topic', 'Dieses Thema üben')}</button></div>
 <div class="read-nav">${prev ? `<a class="btn secondary" href="#/t/${prev.id}">‹ ${prev.title}</a>` : ''}${next ? `<a class="btn secondary" href="#/t/${next.id}">${next.title} ›</a>` : ''}</div>`;
       body.querySelector('#golearn').onclick = () => setMode('learn');
     } else {
-      body.innerHTML = `<div class="seg small" id="tab"><button data-t="explore" class="${tab === 'explore' ? 'active' : ''}">Explore</button><button data-t="quiz" class="${tab === 'quiz' ? 'active' : ''}">Quiz</button></div><div id="learn"></div>`;
+      body.innerHTML = `<div class="seg small" id="tab"><button data-t="explore" class="${tab === 'explore' ? 'active' : ''}">${tr('Explore', 'Entdecken')}</button><button data-t="quiz" class="${tab === 'quiz' ? 'active' : ''}">Quiz</button></div><div id="learn"></div>`;
       const learn = body.querySelector('#learn');
       if (tab === 'explore') t.explore(learn);
       else mountQuiz(learn, () => rand(t.questions)());
@@ -104,8 +104,8 @@ function topic(t) {
 }
 
 function mixed() {
-  document.title = 'Mixed quiz · Guitar Theory';
-  app.innerHTML = `${topbar('🎲 Mixed quiz')}<main><p class="muted small" style="margin-top:14px">Questions from all six topics.</p><div id="learn"></div></main>`;
+  document.title = `${tr('Mixed quiz', 'Gemischtes Quiz')} · ${tr('Guitar Theory', 'Gitarrentheorie')}`;
+  app.innerHTML = `${topbar(`🎲 ${tr('Mixed quiz', 'Gemischtes Quiz')}`)}<main><p class="muted small" style="margin-top:14px">${tr('Questions from all six topics.', 'Fragen aus allen sechs Themen.')}</p><div id="learn"></div></main>`;
   mountQuiz(document.getElementById('learn'), () => {
     const t = rand(TOPICS);
     const q = rand(t.questions)();
@@ -114,17 +114,22 @@ function mixed() {
   });
 }
 
-function route() {
+// Draw the page for the current URL.
+function render() {
   const h = location.hash || '#/';
   const m = h.match(/^#\/t\/([\w-]+)/);
   if (m && byId(m[1])) topic(byId(m[1]));
   else if (h.startsWith('#/mixed')) mixed();
   else home();
+}
+
+function route() {
+  render();
   window.scrollTo(0, 0);
 }
 
 window.addEventListener('hashchange', route);
-setGermanTerms(app, getPref('terms', 'en') === 'de');
+setLang(lang());
 route();
 
 // Offline support when served over https (e.g. GitHub Pages)

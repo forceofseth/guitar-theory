@@ -40,20 +40,21 @@ export function spell(root, semis, steps) {
   return letter + acc;
 }
 
+// nameDe / feelDe / labelDe: German names, used through t() from i18n.js
 export const INTERVALS = [
-  { semis: 0, short: '1', name: 'Root (unison)', steps: 0, feel: 'home' },
-  { semis: 1, short: '♭2', name: 'Minor 2nd', steps: 1, feel: 'very tense' },
-  { semis: 2, short: '2', name: 'Major 2nd', steps: 1, feel: 'open, mild' },
-  { semis: 3, short: '♭3', name: 'Minor 3rd', steps: 2, feel: 'sad, soft' },
-  { semis: 4, short: '3', name: 'Major 3rd', steps: 2, feel: 'bright, happy' },
-  { semis: 5, short: '4', name: 'Perfect 4th', steps: 3, feel: 'open, strong' },
-  { semis: 6, short: '♯4/♭5', name: 'Tritone', steps: 4, feel: 'very tense' },
-  { semis: 7, short: '5', name: 'Perfect 5th', steps: 4, feel: 'stable, strong' },
-  { semis: 8, short: '♭6', name: 'Minor 6th', steps: 5, feel: 'dark, yearning' },
-  { semis: 9, short: '6', name: 'Major 6th', steps: 5, feel: 'sweet, warm' },
-  { semis: 10, short: '♭7', name: 'Minor 7th', steps: 6, feel: 'bluesy' },
-  { semis: 11, short: 'maj7', name: 'Major 7th', steps: 6, feel: 'dreamy, tense' },
-  { semis: 12, short: '8', name: 'Octave', steps: 7, feel: 'same note, higher' },
+  { semis: 0, short: '1', name: 'Root (unison)', steps: 0, feel: 'home', nameDe: 'Grundton (Prime)', feelDe: 'Zuhause' },
+  { semis: 1, short: '♭2', name: 'Minor 2nd', steps: 1, feel: 'very tense', nameDe: 'Kleine Sekunde', feelDe: 'sehr spannungsvoll' },
+  { semis: 2, short: '2', name: 'Major 2nd', steps: 1, feel: 'open, mild', nameDe: 'Große Sekunde', feelDe: 'offen, mild' },
+  { semis: 3, short: '♭3', name: 'Minor 3rd', steps: 2, feel: 'sad, soft', nameDe: 'Kleine Terz', feelDe: 'traurig, weich' },
+  { semis: 4, short: '3', name: 'Major 3rd', steps: 2, feel: 'bright, happy', nameDe: 'Große Terz', feelDe: 'hell, fröhlich' },
+  { semis: 5, short: '4', name: 'Perfect 4th', steps: 3, feel: 'open, strong', nameDe: 'Reine Quarte', feelDe: 'offen, kräftig' },
+  { semis: 6, short: '♯4/♭5', name: 'Tritone', steps: 4, feel: 'very tense', nameDe: 'Tritonus', feelDe: 'sehr spannungsvoll' },
+  { semis: 7, short: '5', name: 'Perfect 5th', steps: 4, feel: 'stable, strong', nameDe: 'Reine Quinte', feelDe: 'stabil, kräftig' },
+  { semis: 8, short: '♭6', name: 'Minor 6th', steps: 5, feel: 'dark, yearning', nameDe: 'Kleine Sexte', feelDe: 'dunkel, sehnsüchtig' },
+  { semis: 9, short: '6', name: 'Major 6th', steps: 5, feel: 'sweet, warm', nameDe: 'Große Sexte', feelDe: 'süß, warm' },
+  { semis: 10, short: '♭7', name: 'Minor 7th', steps: 6, feel: 'bluesy', nameDe: 'Kleine Septime', feelDe: 'bluesig' },
+  { semis: 11, short: 'maj7', name: 'Major 7th', steps: 6, feel: 'dreamy, tense', nameDe: 'Große Septime', feelDe: 'verträumt, spannungsvoll' },
+  { semis: 12, short: '8', name: 'Octave', steps: 7, feel: 'same note, higher', nameDe: 'Oktave', feelDe: 'gleicher Ton, höher' },
 ];
 
 export function intervalNote(root, iv) {
@@ -68,14 +69,14 @@ export function majorScale(root) {
 }
 
 export const CHORD_TYPES = {
-  maj: { label: 'Major', suffix: '', semis: [0, 4, 7], steps: [0, 2, 4], degrees: ['1', '3', '5'] },
-  m: { label: 'Minor', suffix: 'm', semis: [0, 3, 7], steps: [0, 2, 4], degrees: ['1', '♭3', '5'] },
-  dim: { label: 'Diminished', suffix: '°', semis: [0, 3, 6], steps: [0, 2, 4], degrees: ['1', '♭3', '♭5'] },
-  7: { label: 'Dominant 7', suffix: '7', semis: [0, 4, 7, 10], steps: [0, 2, 4, 6], degrees: ['1', '3', '5', '♭7'] },
-  maj7: { label: 'Major 7', suffix: 'maj7', semis: [0, 4, 7, 11], steps: [0, 2, 4, 6], degrees: ['1', '3', '5', 'maj7'] },
-  m7: { label: 'Minor 7', suffix: 'm7', semis: [0, 3, 7, 10], steps: [0, 2, 4, 6], degrees: ['1', '♭3', '5', '♭7'] },
-  6: { label: 'Major 6', suffix: '6', semis: [0, 4, 7, 9], steps: [0, 2, 4, 5], degrees: ['1', '3', '5', '6'] },
-  m7b5: { label: 'Half-diminished', suffix: 'm7♭5', semis: [0, 3, 6, 10], steps: [0, 2, 4, 6], degrees: ['1', '♭3', '♭5', '♭7'] },
+  maj: { label: 'Major', labelDe: 'Dur', suffix: '', semis: [0, 4, 7], steps: [0, 2, 4], degrees: ['1', '3', '5'] },
+  m: { label: 'Minor', labelDe: 'Moll', suffix: 'm', semis: [0, 3, 7], steps: [0, 2, 4], degrees: ['1', '♭3', '5'] },
+  dim: { label: 'Diminished', labelDe: 'Vermindert', suffix: '°', semis: [0, 3, 6], steps: [0, 2, 4], degrees: ['1', '♭3', '♭5'] },
+  7: { label: 'Dominant 7', labelDe: 'Dominantseptakkord', suffix: '7', semis: [0, 4, 7, 10], steps: [0, 2, 4, 6], degrees: ['1', '3', '5', '♭7'] },
+  maj7: { label: 'Major 7', labelDe: 'Großer Durseptakkord', suffix: 'maj7', semis: [0, 4, 7, 11], steps: [0, 2, 4, 6], degrees: ['1', '3', '5', 'maj7'] },
+  m7: { label: 'Minor 7', labelDe: 'Kleiner Mollseptakkord', suffix: 'm7', semis: [0, 3, 7, 10], steps: [0, 2, 4, 6], degrees: ['1', '♭3', '5', '♭7'] },
+  6: { label: 'Major 6', labelDe: 'Dur mit Sexte', suffix: '6', semis: [0, 4, 7, 9], steps: [0, 2, 4, 5], degrees: ['1', '3', '5', '6'] },
+  m7b5: { label: 'Half-diminished', labelDe: 'Halbvermindert', suffix: 'm7♭5', semis: [0, 3, 6, 10], steps: [0, 2, 4, 6], degrees: ['1', '♭3', '♭5', '♭7'] },
 };
 
 export function chordNotes(root, type) {
@@ -106,12 +107,12 @@ export function chordForNumeral(key, numeral) {
 
 // Fretboard: string 0 = low E ... 5 = high E (MIDI numbers for sound)
 export const STRINGS = [
-  { name: 'E', label: 'Low E', midi: 40 },
-  { name: 'A', label: 'A', midi: 45 },
-  { name: 'D', label: 'D', midi: 50 },
-  { name: 'G', label: 'G', midi: 55 },
-  { name: 'B', label: 'B', midi: 59 },
-  { name: 'E', label: 'High E', midi: 64 },
+  { name: 'E', label: 'Low E', labelDe: 'Tiefe E', midi: 40 },
+  { name: 'A', label: 'A', labelDe: 'A', midi: 45 },
+  { name: 'D', label: 'D', labelDe: 'D', midi: 50 },
+  { name: 'G', label: 'G', labelDe: 'G', midi: 55 },
+  { name: 'B', label: 'B', labelDe: 'B', midi: 59 },
+  { name: 'E', label: 'High E', labelDe: 'Hohe E', midi: 64 },
 ];
 
 export function fretPc(string, fret) {

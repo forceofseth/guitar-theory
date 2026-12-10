@@ -4,7 +4,7 @@ Context for Claude Code. This file is read automatically at the start of a sessi
 
 ## What this is
 
-A mobile-first website for learning guitar music theory, built for one learner (Lukas, guitarist since May 2026, takes weekly lessons, solos with major scales over backing tracks, sings while playing). Hosted on **GitHub Pages** from this repo (`guitar-theory`). Content language: **English**.
+A mobile-first website for learning guitar music theory, built for one learner (Lukas, guitarist since May 2026, takes weekly lessons, solos with major scales over backing tracks, sings while playing). Hosted on **GitHub Pages** from this repo (`guitar-theory`). Content languages: **English and German** (switch on every page).
 
 Every topic has two modes, switched with a toggle at the top of the topic page:
 - **📖 Read**: scrollable theory with static diagrams (fretboards, chord charts, note strips)
@@ -13,7 +13,7 @@ Every topic has two modes, switched with a toggle at the top of the topic page:
 The home screen lists the topics, plus a **Mixed quiz** across all topics.
 
 Every page has two switches at the top right:
-- **Major | Dur**: shows music-theory terms in English or German (Dur, Moll, Terz, Tonart …). The rest of the text stays English; note names stay English (B, not H).
+- **EN | DE**: language of the whole site. German uses standard German theory terms (Dur, Moll, Terz, Tonart, Akkord mit Sexte …), informal *du* and ß. Note names and chord symbols stay English in both languages (B, B♭, F♯m7, never H/Es/Fis).
 - **☀︎ / ☾**: light or dark theme. Without a choice it follows the system setting.
 
 ## Current status
@@ -61,15 +61,14 @@ index.html               shell, loads js/app.js as a module
 css/style.css            all styles; CSS variables, dark default + light via :root[data-theme="light"]
                          (index.html sets data-theme before first paint from the saved pref or the system setting)
 js/app.js                hash router (#/, #/t/<topicId>, #/mixed), home, topic page, Read/Learn toggle,
-                         theme and terms switches
-js/terms.js              German theory terms: EN → DE dictionary, applied to text nodes in #app by a MutationObserver;
-                         switching off restores the English text. Skips SVG and [data-no-terms]
+                         language and theme switches (language switch re-renders the page, keeps scroll)
+js/i18n.js               lang(), isDe(), setLang(), t(en, de): every user-facing string goes through t()
 js/theory.js             music engine: spell() (correct letter spelling, e.g. F♯ not G♭ in G major),
                          majorScale, INTERVALS, CHORD_TYPES, keyChords, pattern1, capoOptions, STRINGS (MIDI 40..64)
 js/svg.js                SVG string builders: fretboard() (high e on top, optional tap targets .hit[data-string][data-fret]),
                          chordChart() (vertical, frets low E..high E, -1 = muted), strip() (half-step boxes)
 js/audio.js              Web Audio pluck synth: playNote, playMelody, playChord, playInterval
-js/store.js              localStorage (try/catch, in-memory fallback): prefs (last mode/tab per topic, theme, terms)
+js/store.js              localStorage (try/catch, in-memory fallback): prefs (last mode/tab per topic, theme, lang)
 js/quiz.js               mountQuiz(el, nextFn): 'choice' and 'fret' (tap the fretboard) questions, feedback
 js/topics/*.js           one module per topic: export default { id, title, blurb, read(), explore(el), questions: [fn] }
 sw.js                    offline cache (registered only on *.github.io over https); bump CACHE on changes
@@ -81,7 +80,8 @@ manifest.webmanifest, icon.svg, icon-180.png, icon-512.png    Add-to-Home-Screen
 
 - String index 0 = low E … 5 = high E. Fretboard diagrams draw high e on top, like most scale charts.
 - Use the real music symbols ♯ ♭ ° in note and chord names, not `#` or `b`.
-- New English theory words in the text need a German entry in `TERMS` in `js/terms.js`. Code must not read displayed text back (German terms change it); quiz options compare `data-value`.
+- Every new user-facing string needs English and German: `t('…', '…')`; long Read HTML as `readEn()` / `readDe()`; topic `title`/`blurb` as getters. German names for intervals, chord types and strings are in `theory.js` (`nameDe`, `feelDe`, `labelDe`). Quiz code compares values, never displayed text (options carry `data-value`).
+- German step pattern is written 1 – 1 – ½ – 1 – 1 – 1 – ½ (not W/H, which would clash with note names).
 - A question generator returns `{ kind: 'choice', prompt, options, answer, explain, cols?, keepOrder?, play?, visual? }` or `{ kind: 'fret', prompt, board: {from, to, dots}, check(s, f), solution, explain, tapLabel? }`. Options are shuffled unless `keepOrder`.
 - Dot tones in `fretboard()`: `root` (red), `accent` (green), `normal`, `amber`, `ghost`, `good`, `bad`.
 - A new topic is a new file in `js/topics/`, added to the `TOPICS` array in `app.js` and to `FILES` in `sw.js`.
@@ -91,18 +91,22 @@ manifest.webmanifest, icon.svg, icon-180.png, icon-512.png    Add-to-Home-Screen
 Check all question generators in Node (no DOM needed):
 
 ```js
-// node test.mjs
+// node test.mjs  (runs every quiz generator in English and German)
 globalThis.window = {};
-for (const m of ['fretboard','intervals','scale','chords','keys','transpose']) {
-  const t = (await import(`./js/topics/${m}.js`)).default;
-  t.read();
-  for (const g of t.questions) for (let i = 0; i < 300; i++) {
-    const q = g();
-    if (q.kind === 'choice' && (!q.options.includes(q.answer) || new Set(q.options).size !== q.options.length))
-      throw new Error(`${m}.${g.name}`);
-    if (q.kind === 'fret' && !q.solution.every(s => q.check(s.string, s.fret))) throw new Error(`${m}.${g.name}`);
+const { setLang } = await import('./js/i18n.js');
+for (const lang of ['en', 'de']) {
+  setLang(lang);
+  for (const m of ['fretboard','intervals','scale','chords','keys','transpose']) {
+    const t = (await import(`./js/topics/${m}.js`)).default;
+    t.read();
+    for (const g of t.questions) for (let i = 0; i < 300; i++) {
+      const q = g();
+      if (q.kind === 'choice' && (!q.options.includes(q.answer) || new Set(q.options).size !== q.options.length))
+        throw new Error(`${lang} ${m}.${g.name}`);
+      if (q.kind === 'fret' && !q.solution.every(s => q.check(s.string, s.fret))) throw new Error(`${lang} ${m}.${g.name}`);
+    }
+    console.log(lang, m, 'ok');
   }
-  console.log(m, 'ok');
 }
 ```
 

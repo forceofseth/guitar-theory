@@ -1,6 +1,7 @@
 // Quiz engine: multiple choice and tap-the-fretboard questions.
 import { fretboard } from './svg.js';
 import { shuffle } from './theory.js';
+import { t } from './i18n.js';
 
 
 /**
@@ -17,11 +18,11 @@ export function mountQuiz(el, nextFn) {
       answered = true;
       const fb = document.createElement('div');
       fb.className = `feedback ${ok ? 'ok' : 'no'}`;
-      fb.innerHTML = `<div class="verdict">${ok ? 'Correct.' : 'Wrong.'}</div>${fbHtml || ''}<div>${q.explain || ''}</div>`;
+      fb.innerHTML = `<div class="verdict">${ok ? t('Correct.', 'Richtig.') : t('Wrong.', 'Falsch.')}</div>${fbHtml || ''}<div>${q.explain || ''}</div>`;
       el.querySelector('.qbody').appendChild(fb);
       const nx = document.createElement('button');
       nx.className = 'btn block next';
-      nx.textContent = 'Next question →';
+      nx.textContent = t('Next question →', 'Nächste Frage →');
       nx.onclick = show;
       el.querySelector('.qbody').appendChild(nx);
       nx.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -33,7 +34,7 @@ export function mountQuiz(el, nextFn) {
     if (q.play) {
       const pb = document.createElement('button');
       pb.className = 'btn play';
-      pb.textContent = '▶ Play';
+      pb.textContent = t('▶ Play', '▶ Abspielen');
       pb.style.marginBottom = '12px';
       pb.onclick = q.play;
       body.appendChild(pb);
@@ -62,7 +63,7 @@ export function mountQuiz(el, nextFn) {
             if (x.dataset.value === q.answer) x.classList.add('correct');
           });
           if (!ok) b.classList.add('wrong');
-          finish(ok, ok ? '' : `<div>Answer: <strong>${q.answer}</strong></div>`);
+          finish(ok, ok ? '' : `<div>${t('Answer', 'Lösung')}: <strong>${q.answer}</strong></div>`);
         };
         box.appendChild(b);
       });
@@ -89,7 +90,7 @@ export function mountQuiz(el, nextFn) {
       body.appendChild(wrap);
       const hint = document.createElement('div');
       hint.className = 'caption';
-      hint.textContent = 'Tap a fret on the diagram';
+      hint.textContent = t('Tap a fret on the diagram', 'Tippe auf einen Bund im Diagramm');
       body.appendChild(hint);
     }
   }

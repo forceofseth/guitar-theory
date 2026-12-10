@@ -5,7 +5,7 @@ A mobile website for learning guitar theory. Every topic has two modes:
 - **📖 Read**: short explanations with fretboard diagrams and chord charts
 - **🎯 Learn**: interactive tools (Explore) and an endless quiz
 
-Switches at the top: **Major | Dur** shows the music-theory terms in English or German, **☀︎ / ☾** switches between light and dark.
+Switches at the top: **EN | DE** sets the language (English or German), **☀︎ / ☾** switches between light and dark.
 
 ## Topics
 

@@ -1,0 +1,18 @@
+// Site language: English or German. Every user-facing string goes through t(en, de).
+// Note names and chord symbols are the same in both languages (B, B♭, F♯m7 …), never German H/Es/Fis.
+import { getPref, setPref } from './store.js';
+
+// Earlier versions had a German-terms switch; carry that choice over.
+let current = getPref('lang', getPref('terms', 'en') === 'de' ? 'de' : 'en');
+
+export const lang = () => current;
+export const isDe = () => current === 'de';
+
+export function setLang(l) {
+  current = l === 'de' ? 'de' : 'en';
+  setPref('lang', current);
+  if (typeof document !== 'undefined') document.documentElement.lang = current;
+}
+
+// Pick the string for the current language.
+export const t = (en, de) => (current === 'de' ? de : en);

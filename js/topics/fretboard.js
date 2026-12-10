@@ -1,6 +1,7 @@
 import { fretboard } from '../svg.js';
 import { SHARP_NAMES, fretPc, fretMidi, plainName, isNatural, fretOf, rand, randInt, shuffle, STRINGS } from '../theory.js';
 import { playNote, playMelody } from '../audio.js';
+import { t, isDe } from '../i18n.js';
 
 const NAT = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
 const natDots = s => {
@@ -19,7 +20,16 @@ export function octaveOf(s, f) {
   return null;
 }
 
+// German string name in the dative ("auf der tiefen E-Saite")
+const saiteDat = s => (s === 0 ? 'tiefen E-Saite' : s === 5 ? 'hohen E-Saite' : `${STRINGS[s].name}-Saite`);
+// English "<label> string" or German "<Label>-Saite" (nominative)
+const strName = s => t(`${STRINGS[s].label} string`, `${STRINGS[s].labelDe}-Saite`);
+
 function read() {
+  return isDe() ? readDe() : readEn();
+}
+
+function readEn() {
   return `
 <p>Scale patterns, barre chords and key changes all depend on <strong>finding notes fast</strong>. Learn the notes on the two <strong>root strings</strong>, low E and A. Use <strong>octave shapes</strong> to find the same notes on the other strings.</p>
 
@@ -70,6 +80,57 @@ function read() {
 <div class="tip"><strong>Daily drill (5 min):</strong> pick one note. Say its name out loud and play it on every string, low to high, then back. Pick a new note each day. Test yourself in Learn mode.</div>`;
 }
 
+function readDe() {
+  return `
+<p>Tonleitermuster, Barré-Akkorde und Tonartwechsel hängen alle davon ab, dass du <strong>Töne schnell findest</strong>. Lerne die Töne auf den beiden <strong>Grundtonsaiten</strong>, der tiefen E-Saite und der A-Saite. Mit <strong>Oktavgriffen</strong> findest du dieselben Töne auf den anderen Saiten.</p>
+
+<h2>Das musikalische Alphabet</h2>
+<p>Musik verwendet 12 Töne. Sieben davon sind Stammtöne und heißen nach einem Buchstaben. Die anderen fünf liegen dazwischen und werden mit ♯ (Kreuz) oder ♭ (b) benannt:</p>
+<div class="formula">A · A♯/B♭ · B · C · C♯/D♭ · D · D♯/E♭ · E · F · F♯/G♭ · G · G♯/A♭</div>
+<div class="tip"><strong>Merke:</strong> Zwischen B–C und E–F liegt <strong>kein ♯</strong>. Diese Paare liegen einen Bund auseinander. Alle anderen benachbarten Buchstaben liegen zwei Bünde auseinander.</div>
+<p>Ein Bund = ein Halbton. Zwölf Bünde höher erreichst du denselben Ton eine Oktave höher.</p>
+
+<h2>Grundtonsaite 1: tiefe E-Saite</h2>
+<figure class="figure">${fretboard({ dots: natDots(0), to: 12 })}<figcaption>Stammtöne auf der tiefen E-Saite</figcaption></figure>
+<div class="formula">0 E · 1 F · 3 G · 5 A · 7 B · 8 C · 10 D · 12 E</div>
+
+<h2>Grundtonsaite 2: A-Saite</h2>
+<figure class="figure">${fretboard({ dots: natDots(1), to: 12 })}<figcaption>Stammtöne auf der A-Saite</figcaption></figure>
+<div class="formula">0 A · 2 B · 3 C · 5 D · 7 E · 8 F · 10 G · 12 A</div>
+
+<h3>Markierungen</h3>
+<ul>
+  <li>Nutze die Bundmarkierungen bei <strong>3, 5, 7, 9, 12</strong> zur Orientierung. Auf der tiefen E-Saite liegen dort G, A, B, C♯, E. Auf der A-Saite liegen dort C, D, E, F♯, A.</li>
+  <li><strong>12. Bund = Leersaite</strong>, eine Oktave höher. Über dem 12. Bund wiederholen sich die Töne.</li>
+  <li>Die hohe E-Saite hat in jedem Bund <strong>dieselben Tonnamen</strong> wie die tiefe E-Saite.</li>
+  <li>Ein ♯ liegt einen Bund über einem Stammton, ein ♭ einen Bund darunter: F im 1. Bund → F♯ im 2. Bund.</li>
+</ul>
+
+<h2>Oktavgriffe für die anderen Saiten</h2>
+<p>Eine Oktave ist derselbe Ton, nur höher. Jedes Saitenpaar hat einen festen Oktavgriff. Von einem Ton auf einer Grundtonsaite führen diese Griffe zum selben Ton auf der D-, G-, B- und hohen E-Saite.</p>
+
+<h3>Von der tiefen E- oder A-Saite: zwei Saiten höher, +2 Bünde</h3>
+<figure class="figure">${fretboard({ from: 1, to: 7, dots: [{ string: 0, fret: 3, label: 'G', tone: 'root' }, { string: 2, fret: 5, label: 'G', tone: 'accent' }, { string: 1, fret: 3, label: 'C', tone: 'root' }, { string: 3, fret: 5, label: 'C', tone: 'accent' }] })}<figcaption>G: tiefe E-Saite Bund 3 → D-Saite Bund 5. C: A-Saite Bund 3 → G-Saite Bund 5</figcaption></figure>
+
+<h3>Von der D- oder G-Saite: zwei Saiten höher, +3 Bünde</h3>
+<figure class="figure">${fretboard({ from: 3, to: 9, dots: [{ string: 2, fret: 5, label: 'G', tone: 'root' }, { string: 4, fret: 8, label: 'G', tone: 'accent' }, { string: 3, fret: 5, label: 'C', tone: 'root' }, { string: 5, fret: 8, label: 'C', tone: 'accent' }] })}<figcaption>Die B-Saite ist einen Bund tiefer gestimmt, als es die Quartenstimmung ergeben würde. Deshalb wird der Griff um einen Bund breiter</figcaption></figure>
+<div class="tip"><strong>Die B-Saiten-Verschiebung.</strong> Jede Saite ist eine Quarte höher gestimmt als die darunter, <strong>außer G → B</strong>: Dort ist es eine Terz. Jeder Griff, der über die Lücke G–B geht, verschiebt sich um einen Bund nach oben. Tonleiter- und Akkordgriffe, die von G nach B wechseln, zeigen dieselbe Verschiebung.</div>
+
+<h3>Tiefe E-Saite ↔ hohe E-Saite: gleicher Bund</h3>
+<p>Beide sind E-Saiten, zwei Oktaven auseinander. G im 3. Bund der tiefen E-Saite = G im 3. Bund der hohen E-Saite.</p>
+
+<h2>Einen Ton auf jeder Saite finden</h2>
+<p>Beispiel: Finde jedes G, ausgehend von den Grundtonsaiten.</p>
+<figure class="figure">${fretboard({ dots: allOf(7), to: 12 })}<figcaption>Jedes G von Bund 0 bis 12</figcaption></figure>
+<ol>
+  <li>Finde den Ton auf einer Grundtonsaite (tiefe E-Saite Bund 3 oder A-Saite Bund 10).</li>
+  <li>Verschiebe ihn mit einem Oktavgriff (D-Saite Bund 5, B-Saite Bund 8).</li>
+  <li>Übertrage den Ton der tiefen E-Saite auf die hohe E-Saite (Bund 3).</li>
+</ol>
+
+<div class="tip"><strong>Tägliche Übung (5 Min.):</strong> Wähle einen Ton. Sag seinen Namen laut und spiel ihn auf jeder Saite, von tief nach hoch und zurück. Nimm jeden Tag einen neuen Ton. Teste dich im Modus „Üben“.</div>`;
+}
+
 function allOf(p) {
   const d = [];
   for (let s = 0; s < 6; s++) {
@@ -83,17 +144,17 @@ function explore(el) {
   let tapped = null;
   const render = () => {
     el.innerHTML = `
-<p class="muted small">Pick a note to see all its positions on the neck. Red dots are on the root strings. Tap any fret to hear it and see its name.</p>
-<div class="control"><div class="control-label">Note</div>
+<p class="muted small">${t('Pick a note to see all its positions on the neck. Red dots are on the root strings. Tap any fret to hear it and see its name.', 'Wähle einen Ton, um alle seine Positionen auf dem Griffbrett zu sehen. Rote Punkte liegen auf den Grundtonsaiten. Tippe auf einen Bund, um ihn zu hören und seinen Namen zu sehen.')}</p>
+<div class="control"><div class="control-label">${t('Note', 'Ton')}</div>
 <div class="chips">${SHARP_NAMES.map((n, i) => `<button class="chip ${i === note ? 'active' : ''}" data-n="${i}">${plainName(i)}</button>`).join('')}</div></div>
 <div class="figure tapboard">${fretboard({ dots: [...allOf(note), ...(tapped ? [{ ...tapped, tone: fretPc(tapped.string, tapped.fret) === note ? 'root' : 'amber', label: SHARP_NAMES[fretPc(tapped.string, tapped.fret)] }] : [])], to: 12, hit: true })}</div>
-<div class="out">${tapped ? `<div class="big">${plainName(fretPc(tapped.string, tapped.fret), true)}</div><div class="muted">${STRINGS[tapped.string].label} string, fret ${tapped.fret}</div>` : `<div class="big">${plainName(note, true)}</div><div class="muted">Low E fret ${fretOf(0, note)} · A string fret ${fretOf(1, note)}</div>`}</div>
-<div class="row"><button class="btn secondary" id="playall">▶ Play this note on every string</button></div>`;
+<div class="out">${tapped ? `<div class="big">${plainName(fretPc(tapped.string, tapped.fret), true)}</div><div class="muted">${strName(tapped.string)}, ${t('fret', 'Bund')} ${tapped.fret}</div>` : `<div class="big">${plainName(note, true)}</div><div class="muted">${t('Low E fret', 'Tiefe E-Saite Bund')} ${fretOf(0, note)} · ${t('A string fret', 'A-Saite Bund')} ${fretOf(1, note)}</div>`}</div>
+<div class="row"><button class="btn secondary" id="playall">▶ ${t('Play this note on every string', 'Diesen Ton auf jeder Saite spielen')}</button></div>`;
     el.querySelectorAll('.chip').forEach(b => (b.onclick = () => { note = +b.dataset.n; tapped = null; render(); }));
     el.querySelector('.tapboard').onclick = e => {
-      const t = e.target.closest('.hit');
-      if (!t) return;
-      tapped = { string: +t.dataset.string, fret: +t.dataset.fret };
+      const hit = e.target.closest('.hit');
+      if (!hit) return;
+      tapped = { string: +hit.dataset.string, fret: +hit.dataset.fret };
       playNote(fretMidi(tapped.string, tapped.fret));
       render();
     };
@@ -116,11 +177,11 @@ function qNameFret() {
   while (opts.size < 4) opts.add(plainName(randInt(0, 11), true));
   return {
     kind: 'choice',
-    prompt: `Which note is at <strong>fret ${f}</strong> on the <strong>${STRINGS[s].label} string</strong>?`,
+    prompt: t(`Which note is at <strong>fret ${f}</strong> on the <strong>${STRINGS[s].label} string</strong>?`, `Welcher Ton liegt in <strong>Bund ${f}</strong> der <strong>${saiteDat(s)}</strong>?`),
     visual: fretboard({ dots: [{ string: s, fret: f, tone: 'amber', label: '?' }], to: 12 }),
     options: [...opts],
     answer,
-    explain: `${s === 0 ? 'Low E string landmarks: G=3, A=5, B=7, C=8, D=10' : 'A string landmarks: B=2, C=3, D=5, E=7, F=8, G=10'}.`,
+    explain: `${s === 0 ? t('Low E string landmarks', 'Markierungen auf der tiefen E-Saite') + ': G=3, A=5, B=7, C=8, D=10' : t('A string landmarks', 'Markierungen auf der A-Saite') + ': B=2, C=3, D=5, E=7, F=8, G=10'}.`,
   };
 }
 
@@ -133,12 +194,12 @@ function qFindNote() {
   if (f + 12 <= 12) sol.push({ string: s, fret: f + 12, label: n });
   return {
     kind: 'fret',
-    prompt: `Tap <strong>${n}</strong> on the <strong>${STRINGS[s].label} string</strong>.`,
+    prompt: t(`Tap <strong>${n}</strong> on the <strong>${STRINGS[s].label} string</strong>.`, `Tippe auf der <strong>${saiteDat(s)}</strong> auf <strong>${n}</strong>.`),
     board: { to: 12 },
     check: (ts, tf) => ts === s && fretPc(ts, tf) === p,
     solution: sol,
     tapLabel: (ts, tf) => SHARP_NAMES[fretPc(ts, tf)],
-    explain: `${n} is at fret ${f}${f === 0 ? ' (open) and 12' : ''} on the ${STRINGS[s].label} string.`,
+    explain: t(`${n} is at fret ${f}${f === 0 ? ' (open) and 12' : ''} on the ${STRINGS[s].label} string.`, `${n} liegt in Bund ${f}${f === 0 ? ' (Leersaite) und 12' : ''} der ${saiteDat(s)}.`),
   };
 }
 
@@ -150,12 +211,14 @@ function qOctave() {
   const o = octaveOf(s, f);
   return {
     kind: 'fret',
-    prompt: `This is <strong>${plainName(p)}</strong> on the ${STRINGS[s].label} string. Tap its <strong>octave two strings higher</strong>.`,
+    prompt: t(`This is <strong>${plainName(p)}</strong> on the ${STRINGS[s].label} string. Tap its <strong>octave two strings higher</strong>.`, `Das ist <strong>${plainName(p)}</strong> auf der ${saiteDat(s)}. Tippe auf seine <strong>Oktave zwei Saiten höher</strong>.`),
     board: { to: 12, dots: [{ string: s, fret: f, label: plainName(p), tone: 'root' }] },
     check: (ts, tf) => ts === o.string && tf === o.fret,
     solution: [{ ...o, label: plainName(p) }],
     tapLabel: (ts, tf) => plainName(fretPc(ts, tf)),
-    explain: s <= 1 ? 'From the low E or A string: two strings up, +2 frets.' : 'From the D or G string: two strings up, +3 frets (the B-string shift).',
+    explain: s <= 1
+      ? t('From the low E or A string: two strings up, +2 frets.', 'Von der tiefen E- oder A-Saite: zwei Saiten höher, +2 Bünde.')
+      : t('From the D or G string: two strings up, +3 frets (the B-string shift).', 'Von der D- oder G-Saite: zwei Saiten höher, +3 Bünde (die B-Saiten-Verschiebung).'),
   };
 }
 
@@ -163,34 +226,36 @@ function qHalfSteps() {
   const pairs = [['E', 'F'], ['B', 'C'], ['C', 'D'], ['F', 'G'], ['A', 'B'], ['G', 'A'], ['D', 'E']];
   const [a, b] = rand(pairs);
   const one = (a === 'E' && b === 'F') || (a === 'B' && b === 'C');
+  const options = [t('1 fret', '1 Bund'), t('2 frets', '2 Bünde')];
   return {
     kind: 'choice',
-    prompt: `How many frets from <strong>${a}</strong> up to <strong>${b}</strong>?`,
-    options: ['1 fret', '2 frets'],
+    prompt: t(`How many frets from <strong>${a}</strong> up to <strong>${b}</strong>?`, `Wie viele Bünde sind es von <strong>${a}</strong> aufwärts bis <strong>${b}</strong>?`),
+    options,
     keepOrder: true,
-    answer: one ? '1 fret' : '2 frets',
-    explain: 'Only B–C and E–F are one fret apart. All other neighbouring letters have a sharp/flat between them.',
+    answer: one ? options[0] : options[1],
+    explain: t('Only B–C and E–F are one fret apart. All other neighbouring letters have a sharp/flat between them.', 'Nur B–C und E–F liegen einen Bund auseinander. Zwischen allen anderen benachbarten Buchstaben liegt ein Ton mit ♯/♭.'),
   };
 }
 
 function qHighE() {
   const f = randInt(1, 11);
   const p = fretPc(0, f);
-  const answer = `Fret ${f}`;
-  const opts = shuffle([answer, `Fret ${f + 1}`, `Fret ${Math.max(0, f - 2)}`, `Fret ${f + 5}`].filter((v, i, a) => a.indexOf(v) === i));
+  const fl = n => t(`Fret ${n}`, `Bund ${n}`);
+  const answer = fl(f);
+  const opts = shuffle([answer, fl(f + 1), fl(Math.max(0, f - 2)), fl(f + 5)].filter((v, i, a) => a.indexOf(v) === i));
   return {
     kind: 'choice',
-    prompt: `${plainName(p)} is at fret ${f} on the low E string. Where is it on the <strong>high E</strong> string?`,
+    prompt: t(`${plainName(p)} is at fret ${f} on the low E string. Where is it on the <strong>high E</strong> string?`, `${plainName(p)} liegt in Bund ${f} der tiefen E-Saite. Wo liegt der Ton auf der <strong>hohen E-Saite</strong>?`),
     options: opts,
     answer,
-    explain: 'The low and high E strings have the same note at every fret, two octaves apart.',
+    explain: t('The low and high E strings have the same note at every fret, two octaves apart.', 'Tiefe und hohe E-Saite haben in jedem Bund denselben Ton, zwei Oktaven auseinander.'),
   };
 }
 
 export default {
   id: 'fretboard',
-  title: 'Fretboard notes',
-  blurb: 'Root strings low E and A, landmarks, octave shapes',
+  get title() { return t('Fretboard notes', 'Töne auf dem Griffbrett'); },
+  get blurb() { return t('Root strings low E and A, landmarks, octave shapes', 'Grundtonsaiten tiefe E und A, Markierungen, Oktavgriffe'); },
   read,
   explore,
   questions: [qNameFret, qNameFret, qFindNote, qFindNote, qOctave, qOctave, qHalfSteps, qHighE],

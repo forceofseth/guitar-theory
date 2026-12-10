@@ -1,5 +1,6 @@
 // SVG builders: fretboard, chord chart, note strip. All return SVG markup strings.
 import { STRINGS } from './theory.js';
+import { t } from './i18n.js';
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
@@ -75,7 +76,7 @@ export function fretboard(opts = {}) {
     }
     g += '</g>';
   }
-  return `<svg class="fretboard" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.aria || 'Fretboard diagram')}">${g}</svg>`;
+  return `<svg class="fretboard" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(opts.aria || t('Fretboard diagram', 'Griffbrett-Diagramm'))}">${g}</svg>`;
 }
 
 /**
@@ -101,7 +102,7 @@ export function chordChart(c) {
     const nut = r === 0 && base === 1;
     g += `<line class="${nut ? 'nut' : 'fret'}" x1="${xOf(0) - (nut ? 1 : 0)}" y1="${top + r * fh}" x2="${xOf(5) + (nut ? 1 : 0)}" y2="${top + r * fh}"/>`;
   }
-  if (base > 1) g += `<text class="fnum" x="${xOf(0) - 10}" y="${top + fh / 2}" text-anchor="end" dominant-baseline="central">${base}fr</text>`;
+  if (base > 1) g += `<text class="fnum" x="${xOf(0) - 10}" y="${top + fh / 2}" text-anchor="end" dominant-baseline="central">${t(`${base}fr`, `${base}. Bd.`)}</text>`;
   c.frets.forEach((f, s) => {
     const x = xOf(s);
     const isHl = hl.includes(s);
@@ -127,7 +128,7 @@ export function chordChart(c) {
       g += `<text class="${hl.includes(s) ? 'nlabel hl' : 'nlabel'}" x="${xOf(s)}" y="${top + fh * rows + 20}" text-anchor="middle">${esc(n)}</text>`;
     });
   }
-  return `<svg class="chordchart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(c.name)} chord chart">${g}</svg>`;
+  return `<svg class="chordchart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${t(`${esc(c.name)} chord chart`, `Akkorddiagramm ${esc(c.name)}`)}">${g}</svg>`;
 }
 
 /**
@@ -153,5 +154,5 @@ export function strip(cells, gaps = []) {
     const xb = left + b * (w + gap) + w / 2;
     g += `<text class="gap ${gp.tone || ''}" x="${(xa + xb) / 2}" y="${gy}" text-anchor="middle">${esc(gp.text)}</text>`;
   });
-  return `<svg class="strip" viewBox="0 0 ${width} ${height}" role="img" aria-label="Note strip">${g}</svg>`;
+  return `<svg class="strip" viewBox="0 0 ${width} ${height}" role="img" aria-label="${t('Note strip', 'Tonleiste')}">${g}</svg>`;
 }
